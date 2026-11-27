@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADLIB: Agentic Motion Execution with On-Demand Reasoning for Humanoid Loco-Manipulation</title>
+  <meta name="description" content="ADLIB: a language model decides what a humanoid does; a fast decision model decides how, edits each whole-body motion to the scene, and re-edits it in flight. The language model is called only when a motion no longer fits.">
+  <meta name="keywords" content="humanoid, loco-manipulation, agentic control, LLM agent, motion editing, on-demand reasoning, robot learning">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- Social cards -->
+  <!-- full addresses: link previews ignore relative ones. Change all three if the repository is renamed (GitHub Pages
+       does not redirect the old address) or the page moves to its own domain. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dnjsxor999.github.io/Agentic-Motion-Control/">
+  <meta property="og:title" content="ADLIB: Agentic Motion Execution with On-Demand Reasoning">
+  <meta property="og:description" content="The LLM decides what. A fast decision model decides how, and re-edits the motion in flight.">
+  <meta property="og:image" content="https://dnjsxor999.github.io/Agentic-Motion-Control/static/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ADLIB: Agentic Motion Execution with On-Demand Reasoning">
+  <meta name="twitter:description" content="The LLM decides what. A fast decision model decides how, and re-edits the motion in flight.">
+  <meta name="twitter:image" content="https://dnjsxor999.github.io/Agentic-Motion-Control/static/images/og.png">
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+
+  <!-- Fonts: Inter for the interface and the figure, Source Serif 4 for prose, JetBrains Mono for data -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+
+<body>
+
+<!-- ══════════ TOP BAR ══════════ -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="ADLIB, back to top">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">ADLIB</span>
+    </a>
+    <nav class="toplinks" aria-label="Sections">
+      <a href="#real-robot">Real robot</a>
+      <a href="#overview">Overview</a>
+      <a href="#method">Method</a>
+      <a href="#edit">Edit</a>
+      <a href="#simulation">Simulation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="wrap">
+    <h1 class="title">
+      <span class="title-name">ADLIB</span><span class="title-colon">:</span>
+      <span class="title-rest">Agentic Motion Execution with On&#8209;Demand Reasoning for Humanoid Loco&#8209;Manipulation</span>
+    </h1>
+
+    <div class="authors">
+      <span class="author">Wontaek Kim</span>
+      <span class="author">Minjung Kim</span>
+      <span class="author">Daesol Cho</span>
+      <span class="author">Jeongeun Park</span>
+      <span class="author">Jennifer G. Kim</span>
+      <span class="author">Sehoon Ha</span>
+    </div>
+    <div class="affiliation">Georgia Institute of Technology</div>
+
+    <div class="links">
+      <span class="pill pill-soon" aria-disabled="true" title="The paper will be linked here">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+        <span>Paper</span><em>coming soon</em>
+      </span>
+      <span class="pill pill-soon pill-dark" aria-disabled="true" title="The code will be linked here">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z" fill="currentColor" stroke="none"/></svg>
+        <span>GitHub</span><em>coming soon</em>
+      </span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ REAL-ROBOT EXPERIMENTS ══════════ -->
+<section class="section section-tight" id="real-robot">
+  <div class="wrap wrap-wide">
+    <div class="eyebrow">ADLIB on a real humanoid</div>
+
+    <div class="showcase" id="showcase">
+      <div class="sc-rail" role="tablist" aria-label="Real-world tasks" id="sc-rail"></div>
+
+      <div class="sc-stage">
+        <div class="sc-head">
+          <div class="sc-kicker" id="sc-kicker"></div>
+          <h2 class="sc-title" id="sc-title"></h2>
+          <p class="sc-desc" id="sc-desc"></p>
+        </div>
+        <div class="sc-tools">
+          <div class="seg" id="sc-takes" role="group" aria-label="Take"></div>
+          <span class="sc-tools-gap"></span>
+          <div class="seg seg-speed" id="sc-speed" role="group" aria-label="Playback speed">
+            <button type="button" data-speed="1" aria-pressed="true">1×</button>
+            <button type="button" data-speed="2" aria-pressed="false">2×</button>
+            <button type="button" data-speed="4" aria-pressed="false">4×</button>
+          </div>
+        </div>
+        <div class="sc-video">
+          <video id="sc-video" muted playsinline loop controls preload="metadata"></video>
+          <span class="vbadge" id="sc-badge">1× · real time</span>
+        </div>
+        <p class="sc-note">The Sprout humanoid; sound removed. The longer clips are easier to watch at 2× or 4×.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ OVERVIEW ══════════ -->
+<section class="section" id="overview">
+  <div class="wrap">
+    <h2 class="h-center">Overview</h2>
+    <p class="lede">
+      ADLIB splits the control of a humanoid between two models. A language model decides <em>what</em> to do: it picks a whole-body motion from a library and binds it to what the robot sees. A fast decision model decides <em>how</em>: it edits the motion to the scene, keeps watching while it runs, re-edits it whenever the scene shifts, and calls the language model back only when the motion no longer fits.
+    </p>
+  </div>
+</section>
+
+
+<!-- ══════════ METHOD ══════════ -->
+<section class="section section-soft" id="method">
+  <div class="wrap wrap-wide">
+    <h2 class="h-center">Method</h2>
+    <p class="sub-center">The LLM decides <span class="tok tok-llm">what</span>, the decision model (DM) decides <span class="tok tok-dm">how</span>, and the robot's own controllers <span class="tok tok-eng">execute</span>.</p>
+
+    <figure class="figure-card" id="method-card">
+      <div class="method-fig" id="method-fig" aria-live="off">
+        <img src="static/figure/method.svg" alt="The ADLIB pipeline" class="method-fallback">
+      </div>
+
+      <div class="method-player" id="method-player">
+        <button type="button" class="play-btn" id="method-play" aria-label="Pause the animation">
+          <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg>
+        </button>
+        <ol class="steps" id="method-steps"></ol>
+      </div>
+      <div class="method-caption">
+        <span class="mc-num" id="mc-num">1</span>
+        <p class="mc-text" id="mc-text"></p>
+      </div>
+      <figcaption class="fig-note">
+        The task, LLM and Execute blocks show the window-and-crawl task (B1). The decision model's panels and the timeline below them follow one recorded episode of the wandering-target task (A3), replayed on the figure in sync.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<!-- ══════════ EDIT ══════════ -->
+<section class="section" id="edit">
+  <div class="wrap wrap-wide">
+    <div class="edit-grid">
+      <div class="edit-demo-card">
+        <div class="edit-demo" id="edit-demo">
+          <canvas id="edit-canvas" aria-label="A recorded reach: the decision model re-edits the motion's curve while the object moves"></canvas>
+          <div class="ed-hud ed-tl"><span class="ed-clock mono" id="ed-clock">t = 0.0 s</span><span class="ed-rt">real time</span></div>
+          <div class="ed-hud ed-tr mono" id="ed-count"></div>
+          <button type="button" class="ed-toggle" id="ed-toggle" aria-label="Pause the demo">
+            <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+            <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg>
+          </button>
+          <div class="ed-progress"><i id="ed-progress"></i></div>
+        </div>
+        <div class="ed-legend">
+          <span><i class="lg lg-stored"></i>as stored</span>
+          <span><i class="lg lg-edited"></i>edited by the DM</span>
+          <span><i class="lg lg-cp"></i>control points</span>
+          <span><i class="lg lg-reedit"></i>re-edit</span>
+        </div>
+      </div>
+
+      <div class="edit-text">
+        <div class="eyebrow eyebrow-left">The core of ADLIB</div>
+        <h2>Edit: the motion bends to the scene</h2>
+        <p class="prose">
+          A motion in the library is a curve shaped by a handful of control points. The decision model infers where those points belong in the scene in front of it: which side to come in from, how high to grip, where the goal lies. The whole-body motion is then solved around them. While the motion plays, the DM keeps looking; when the target drifts, it moves the goal and re-edits the rest of the curve in mid-reach. The hand follows the object without a pause, and the language model is not called.
+        </p>
+        <div class="facts">
+          <div class="fact"><b>5</b><span>re-edits in one 11 s reach</span></div>
+          <div class="fact"><b>~250&nbsp;ms</b><span>per look of the DM</span></div>
+          <div class="fact"><b>0</b><span>calls to the LLM meanwhile</span></div>
+        </div>
+        <p class="small-note">The demo replays the recorded reach of the wandering-target task (A3, seed 9001) at its real speed: the object's track, the motion as stored, and each of the DM's edits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ SIMULATION (HUD) ══════════ -->
+<section class="section section-soft" id="simulation">
+  <div class="wrap wrap-xwide">
+    <h2 class="h-center">Every simulated task, replayed</h2>
+    <p class="sub-center">
+      Pick a task and watch a recorded episode in our pipeline HUD: the simulated world in 3-D, the LLM, the DM and the controllers at work, the motion library, and the timeline. Drag to orbit, scroll to zoom, scrub the time bar.
+      <a class="inline-link" id="hud-home" href="https://dnjsxor999.github.io/sprout-sim-hud/" target="_blank" rel="noopener">Open the HUD on its own&nbsp;↗</a>
+    </p>
+
+    <div class="hud-layout">
+      <aside class="hud-rail" id="hud-rail" aria-label="Simulated tasks"></aside>
+
+      <div class="hud-shell" id="hud-shell">
+        <div class="hud-bar">
+          <span class="hud-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="hud-meta">
+            <span class="hud-code mono" id="hud-code"></span>
+            <span class="hud-name" id="hud-name"></span>
+            <span class="hud-what" id="hud-what"></span>
+          </div>
+          <a class="hud-btn" id="hud-open" href="#" target="_blank" rel="noopener" title="Open this replay full size in a new tab">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M12 9.5V13a.5.5 0 0 1-.5.5h-8A.5.5 0 0 1 3 13V5a.5.5 0 0 1 .5-.5H7"/></svg><span>New tab</span>
+          </a>
+          <button type="button" class="hud-btn" id="hud-fs" title="Full screen">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg><span>Full screen</span>
+          </button>
+        </div>
+        <div class="hud-view" id="hud-view">
+          <div class="hud-scaler" id="hud-scaler">
+            <iframe id="hud-frame" title="Pipeline HUD replay" allow="fullscreen" loading="lazy"></iframe>
+          </div>
+          <div class="hud-loading" id="hud-loading"><span class="spinner" aria-hidden="true"></span><span>Loading the replay&hellip;</span></div>
+          <button type="button" class="hud-cover" id="hud-cover">
+            <span class="hud-cover-pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5v6.2l-1.6-1.2a1 1 0 0 0-1.4 1.4l3.6 4.6h6.4l.9-4.6a1 1 0 0 0-.8-1.2l-3.6-.7V2.5a1 1 0 0 0-2 0z"/></svg>Click to interact</span>
+          </button>
+          <div class="hud-small" id="hud-small">
+            <p>The interactive replay needs a larger screen.</p>
+            <a class="pill" id="hud-small-open" href="#" target="_blank" rel="noopener">Open the replay&nbsp;↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>ADLIB &middot; Georgia Institute of Technology</span>
+    </div>
+    <p class="footer-legal">
+      Page built on the <a href="https://github.com/seemandhar/paper-template" target="_blank" rel="noopener">paper-template</a> by Seemandhar Jain, under
+      <a href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+    </p>
+  </div>
+</footer>
+
+
+<!-- PDF viewer (from the template; used once the paper is out: openPDF('static/pdfs/paper.pdf', 'ADLIB')) -->
+<div class="pdf-overlay" id="pdfOverlay">
+  <div class="pdf-toolbar">
+    <div class="pdf-title" id="pdfTitle">Paper</div>
+    <div class="pdf-toolbar-actions">
+      <a class="pdf-toolbar-btn" id="pdfDownload" href="#" download>Download</a>
+      <a class="pdf-toolbar-btn" id="pdfNewTab" href="#" target="_blank" rel="noopener">Open in tab</a>
+      <button class="pdf-toolbar-btn close-btn" onclick="closePDF()" aria-label="Close">&times;</button>
+    </div>
+  </div>
+  <iframe class="pdf-viewer-frame" id="pdfFrame" src="" title="Paper"></iframe>
+</div>
+
+<script src="static/js/main.js"></script>
+<script src="static/js/showcase.js"></script>
+<script src="static/js/method.js"></script>
+<script src="static/js/edit.js"></script>
+<script src="static/js/hud.js"></script>
+</body>
+</html>
