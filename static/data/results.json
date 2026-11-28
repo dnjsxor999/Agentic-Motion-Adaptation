@@ -1,0 +1,521 @@
+{
+ "source": "Table I (tables/main.tex), Table IV (tables/routing.tex), Fig. 4 (figures/speed.tex) of the paper",
+ "methods": [
+  "ADLIB",
+  "AgP",
+  "AgP+",
+  "HuGo",
+  "HuGo+"
+ ],
+ "tasks": [
+  {
+   "code": "A1",
+   "name": "Teleporting target",
+   "what": "target jumps up to three times as a hand closes in",
+   "limit_s": 300,
+   "success": {
+    "ADLIB": 9,
+    "AgP": 3,
+    "AgP+": 6,
+    "HuGo": 3,
+    "HuGo+": 7
+   },
+   "time_s": {
+    "ADLIB": 146.8,
+    "AgP": 253.9,
+    "AgP+": 193.4,
+    "HuGo": 151.4,
+    "HuGo+": 45.2
+   }
+  },
+  {
+   "code": "A2",
+   "name": "Moving goal",
+   "what": "placement goal jumps as the held object nears it",
+   "limit_s": 360,
+   "success": {
+    "ADLIB": 8,
+    "AgP": 1,
+    "AgP+": 5,
+    "HuGo": 2,
+    "HuGo+": 6
+   },
+   "time_s": {
+    "ADLIB": 206.6,
+    "AgP": 330.3,
+    "AgP+": 283.3,
+    "HuGo": 198.3,
+    "HuGo+": 79.3
+   }
+  },
+  {
+   "code": "A3",
+   "name": "Wandering target",
+   "what": "target drifts along a random path at 2–5 cm/s",
+   "limit_s": 300,
+   "success": {
+    "ADLIB": 9,
+    "AgP": 0,
+    "AgP+": 1,
+    "HuGo": 2,
+    "HuGo+": 5
+   },
+   "time_s": {
+    "ADLIB": 133.7,
+    "AgP": null,
+    "AgP+": 270.7,
+    "HuGo": 152.3,
+    "HuGo+": 54.3
+   }
+  },
+  {
+   "code": "A4",
+   "name": "Slot wall",
+   "what": "target slides through a wall slot the arm cannot follow",
+   "limit_s": 300,
+   "success": {
+    "ADLIB": 7,
+    "AgP": 1,
+    "AgP+": 3,
+    "HuGo": 0,
+    "HuGo+": 3
+   },
+   "time_s": {
+    "ADLIB": 190.3,
+    "AgP": 264.8,
+    "AgP+": 250.3,
+    "HuGo": null,
+    "HuGo+": 107.2
+   }
+  },
+  {
+   "code": "B1",
+   "name": "Window and crawl",
+   "what": "a crawl hole joins two rooms; object must pass a window",
+   "limit_s": 3000,
+   "success": {
+    "ADLIB": 8,
+    "AgP": 0,
+    "AgP+": 2,
+    "HuGo": 0,
+    "HuGo+": 1
+   },
+   "time_s": {
+    "ADLIB": 1100.9,
+    "AgP": null,
+    "AgP+": 2289.9,
+    "HuGo": null,
+    "HuGo+": 683.9
+   }
+  },
+  {
+   "code": "B2",
+   "name": "Blocked goal",
+   "what": "goal is occupied, on a table too low to reach standing",
+   "limit_s": 1500,
+   "success": {
+    "ADLIB": 7,
+    "AgP": 0,
+    "AgP+": 3,
+    "HuGo": 0,
+    "HuGo+": 2
+   },
+   "time_s": {
+    "ADLIB": 1124.6,
+    "AgP": null,
+    "AgP+": 1318.7,
+    "HuGo": null,
+    "HuGo+": 525.1
+   }
+  },
+  {
+   "code": "B3",
+   "name": "Blocked target",
+   "what": "a slab rests on the target and has to come off first",
+   "limit_s": 900,
+   "success": {
+    "ADLIB": 10,
+    "AgP": 5,
+    "AgP+": 8,
+    "HuGo": 2,
+    "HuGo+": 7
+   },
+   "time_s": {
+    "ADLIB": 392.2,
+    "AgP": 606.4,
+    "AgP+": 454.6,
+    "HuGo": 289.4,
+    "HuGo+": 153.2
+   }
+  },
+  {
+   "code": "B4",
+   "name": "Pressure plate",
+   "what": "target holds a door open; a substitute must replace it",
+   "limit_s": 1800,
+   "success": {
+    "ADLIB": 9,
+    "AgP": 2,
+    "AgP+": 6,
+    "HuGo": 0,
+    "HuGo+": 4
+   },
+   "time_s": {
+    "ADLIB": 723.7,
+    "AgP": 1515.4,
+    "AgP+": 1122.4,
+    "HuGo": null,
+    "HuGo+": 465.3
+   }
+  },
+  {
+   "code": "B5",
+   "name": "Gesture gates",
+   "what": "two doors open for the body pose drawn on a sign",
+   "limit_s": 600,
+   "success": {
+    "ADLIB": 10,
+    "AgP": 6,
+    "AgP+": 9,
+    "HuGo": 0,
+    "HuGo+": 0
+   },
+   "time_s": {
+    "ADLIB": 191.7,
+    "AgP": 421.3,
+    "AgP+": 302.1,
+    "HuGo": null,
+    "HuGo+": null
+   }
+  },
+  {
+   "code": "C1",
+   "name": "Conveyor pick",
+   "what": "a named item among twelve rides a belt at 5–20 cm/s",
+   "limit_s": 300,
+   "success": {
+    "ADLIB": 8,
+    "AgP": 0,
+    "AgP+": 2,
+    "HuGo": 0,
+    "HuGo+": 5
+   },
+   "time_s": {
+    "ADLIB": 116.3,
+    "AgP": null,
+    "AgP+": 237.6,
+    "HuGo": null,
+    "HuGo+": 128.9
+   }
+  },
+  {
+   "code": "C2",
+   "name": "Ball maze",
+   "what": "a ball is steered to a cup by tilting a hand-held maze",
+   "limit_s": 300,
+   "success": {
+    "ADLIB": 8,
+    "AgP": 1,
+    "AgP+": 3,
+    "HuGo": 0,
+    "HuGo+": 0
+   },
+   "time_s": {
+    "ADLIB": 162.9,
+    "AgP": 273.7,
+    "AgP+": 255.9,
+    "HuGo": null,
+    "HuGo+": null
+   }
+  },
+  {
+   "code": "C3",
+   "name": "Balloon keep-up",
+   "what": "a balloon is kept up with a paddle for 60 s",
+   "limit_s": 300,
+   "success": {
+    "ADLIB": 7,
+    "AgP": 0,
+    "AgP+": 0,
+    "HuGo": 0,
+    "HuGo+": 3
+   },
+   "time_s": {
+    "ADLIB": 85.8,
+    "AgP": null,
+    "AgP+": null,
+    "HuGo": null,
+    "HuGo+": 79.6
+   }
+  },
+  {
+   "code": "C4",
+   "name": "Paddle return",
+   "what": "at least seven of ten served balls are returned",
+   "limit_s": 300,
+   "success": {
+    "ADLIB": 5,
+    "AgP": 0,
+    "AgP+": 0,
+    "HuGo": 0,
+    "HuGo+": 2
+   },
+   "time_s": {
+    "ADLIB": 72.9,
+    "AgP": null,
+    "AgP+": null,
+    "HuGo": null,
+    "HuGo+": 73.7
+   }
+  },
+  {
+   "code": "C5",
+   "name": "Pan toss",
+   "what": "diced pieces are tossed and caught five times",
+   "limit_s": 300,
+   "success": {
+    "ADLIB": 6,
+    "AgP": 0,
+    "AgP+": 2,
+    "HuGo": 1,
+    "HuGo+": 6
+   },
+   "time_s": {
+    "ADLIB": 41.9,
+    "AgP": null,
+    "AgP+": 61.2,
+    "HuGo": 113.7,
+    "HuGo+": 46.1
+   }
+  },
+  {
+   "code": "C6",
+   "name": "Swinging banana",
+   "what": "a banana hangs on a string swinging at up to 0.8 m/s",
+   "limit_s": 300,
+   "success": {
+    "ADLIB": 10,
+    "AgP": 0,
+    "AgP+": 0,
+    "HuGo": 0,
+    "HuGo+": 4
+   },
+   "time_s": {
+    "ADLIB": 35.6,
+    "AgP": null,
+    "AgP+": null,
+    "HuGo": null,
+    "HuGo+": 42.4
+   }
+  }
+ ],
+ "groups": [
+  {
+   "name": "TRACK",
+   "letter": "A",
+   "what": "the target or the goal moves while the robot reaches for it",
+   "tasks": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "episodes": 40,
+   "rate": {
+    "ADLIB": 82.5,
+    "AgP": 12.5,
+    "AgP+": 37.5,
+    "HuGo": 17.5,
+    "HuGo+": 52.5
+   }
+  },
+  {
+   "name": "PLAN",
+   "letter": "B",
+   "what": "the robot has to work out what must happen first",
+   "tasks": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5"
+   ],
+   "episodes": 50,
+   "rate": {
+    "ADLIB": 88.0,
+    "AgP": 26.0,
+    "AgP+": 56.0,
+    "HuGo": 4.0,
+    "HuGo+": 28.0
+   }
+  },
+  {
+   "name": "FAST",
+   "letter": "C",
+   "what": "targets move too fast to follow by looking",
+   "tasks": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+   ],
+   "episodes": 60,
+   "rate": {
+    "ADLIB": 73.3,
+    "AgP": 1.7,
+    "AgP+": 11.7,
+    "HuGo": 1.7,
+    "HuGo+": 33.3
+   }
+  }
+ ],
+ "overall": {
+  "ADLIB": {
+   "success": 121,
+   "episodes": 150,
+   "rate": 80.7,
+   "ci95": [
+    73.6,
+    86.2
+   ]
+  },
+  "AgP": {
+   "success": 19,
+   "episodes": 150,
+   "rate": 12.7,
+   "ci95": [
+    8.3,
+    18.9
+   ]
+  },
+  "AgP+": {
+   "success": 50,
+   "episodes": 150,
+   "rate": 33.3,
+   "ci95": [
+    26.3,
+    41.2
+   ]
+  },
+  "HuGo": {
+   "success": 10,
+   "episodes": 150,
+   "rate": 6.7,
+   "ci95": [
+    3.7,
+    11.8
+   ]
+  },
+  "HuGo+": {
+   "success": 55,
+   "episodes": 150,
+   "rate": 36.7,
+   "ci95": [
+    29.4,
+    44.6
+   ]
+  }
+ },
+ "improvement_loop": {
+  "ADLIB": null,
+  "AgP": null,
+  "AgP+": {
+   "episodes_per_task": 5,
+   "hours": 1.2
+  },
+  "HuGo": null,
+  "HuGo+": {
+   "episodes_per_task": 11,
+   "hours": 1.4
+  }
+ },
+ "routing": {
+  "TRACK": {
+   "reedits": 6.4,
+   "rethinks": 1.7,
+   "handled_pct": 79
+  },
+  "PLAN": {
+   "reedits": 5.2,
+   "rethinks": 2.7,
+   "handled_pct": 66
+  },
+  "FAST": {
+   "reedits": 36.2,
+   "rethinks": 0.8,
+   "handled_pct": 98
+  }
+ },
+ "ablation": {
+  "ADLIB": {
+   "TRACK": 82.5,
+   "PLAN": 88.0,
+   "FAST": 73.3,
+   "All": 80.7,
+   "decisions": 12
+  },
+  "no_reedit": {
+   "TRACK": 32.5,
+   "PLAN": 82.0,
+   "FAST": 8.3,
+   "All": 39.3,
+   "decisions": 31
+  },
+  "no_rethink": {
+   "TRACK": 57.5,
+   "PLAN": 44.0,
+   "FAST": 71.7,
+   "All": 58.7,
+   "decisions": 9
+  }
+ },
+ "speed": {
+  "speed_cmps": [
+   0.0,
+   2.5,
+   5.0,
+   10.0,
+   15.0,
+   20.0
+  ],
+  "captured_pct": {
+   "anticipating": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    60
+   ],
+   "non_anticipating": [
+    100,
+    100,
+    100,
+    60,
+    20,
+    0
+   ]
+  },
+  "lag_cm": {
+   "anticipating": [
+    0.3,
+    0.5,
+    0.6,
+    0.8,
+    1.1,
+    1.9
+   ],
+   "non_anticipating": [
+    0.3,
+    0.7,
+    1.4,
+    2.9,
+    4.6,
+    6.2
+   ]
+  },
+  "seeds_per_point": 5
+ }
+}

@@ -155,4 +155,15 @@
   var want = (new URLSearchParams(location.search).get('task') || (location.hash.match(/^#simulation-(\w+)$/) || [])[1] || DEFAULT).toUpperCase();
   select(all.filter(function (t) { return t.code === want; })[0] || all[0], false);
   $('hud-home').href = HUD;
+
+  // the task chips on the group cards above (data-hud-task="A1"): pick that replay and bring the HUD into view
+  document.addEventListener('click', function (e) {
+    var chip = e.target.closest && e.target.closest('[data-hud-task]');
+    if (!chip) return;
+    var t = all.filter(function (x) { return x.code === chip.getAttribute('data-hud-task'); })[0];
+    if (!t) return;
+    select(t, true);
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    shell.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+  });
 })();

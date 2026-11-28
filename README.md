@@ -16,9 +16,15 @@ Sections, top to bottom:
    the recorded A3 episode in sync. The **Animation** switch turns it off: the figure as in the paper.
 5. **Edit**: a canvas replays the recorded A3 reach at its real speed: the motion as stored, the DM's edit, the five
    re-edits that follow the moving object, and the catch.
-6. **Playable sim tasks in changing scenes**: the pipeline HUD (`dnjsxor999.github.io/sprout-sim-hud`) embedded with
-   `?embed=1` (no episode picker, Record or Connect), scaled to the page, with the paper's tasks in a list beside it
-   (TRACK A1-A4, PLAN B1 and B3-B5, FAST C1-C6; B2 has no recorded replay yet).
+6. **Playable sim tasks in changing scenes**: three cards introduce the task groups (TRACK, PLAN, FAST: what changes,
+   the tasks; a task's chip opens its replay), then the pipeline HUD (`dnjsxor999.github.io/sprout-sim-hud`) embedded
+   with `?embed=1` (no episode picker, Record or Connect), scaled to the page, with the paper's tasks in a list beside it
+   (TRACK A1-A4, PLAN B1 and B3-B5, FAST C1-C6; B2 has no recorded replay yet), and a note that no privileged
+   information is used.
+7. **Results**: the problem, then three findings, each a takeaway above a chart: task success (Table I: all 150
+   episodes, or per task by group, warm or cold baselines), silent re-editing and the two ablations (Table IV), and
+   anticipation against target speed (Fig. 4). Charts grow in when scrolled into view, have tooltips, and a table view.
+8. **Citation**: coming soon.
 
 ## Files
 
@@ -30,10 +36,13 @@ static/js/showcase.js       the real-robot videos: TASKS at the top of the file 
 static/js/method.js         the figure's animation: STEPS at the top (what lights, what travels, the captions)
 static/js/edit.js           the Edit demo (canvas)
 static/js/hud.js            the HUD embed: GROUPS at the top (task names and the episode shown for each)
+static/js/results.js        the Results charts (SVG, no library), drawn from static/data/results.json
 static/figure/method.svg    the figure (built by ADLIB-figures/src/site_figure.py) and its pictures (img/)
 static/data/edit_demo.json  the recorded reach for the Edit demo (built by tools/edit_demo_data.py)
+static/data/results.json    the numbers of Table I, Table IV and Fig. 4 (built by tools/results_data.py)
 static/videos/              the clips (H.264, no sound) and their posters (built by tools/encode_videos.sh)
-static/images/              favicon, og.png (the link preview, built from tools/og.html)
+static/images/              favicon, og.png (the link preview, built from tools/og.html), tasks/ (the group cards:
+                            A4 rendered from its replay with MuJoCo, B1 and C6 from the paper's figures/sim)
 tools/                      the scripts that build the above
 ```
 
@@ -68,6 +77,9 @@ have it for the embedded replays to hide the picker, Record and Connect.
 * **Videos**: `tools/encode_videos.sh <folder> [name ...]` (the list of clips, poster times and end times is in the
   script; the moving plate ends at 2:08 and the hand-over at 1:57); the texts and starting speeds are in
   `static/js/showcase.js`.
+* **The results**: when the paper's tables change, `python3 tools/results_data.py /path/to/the/paper` rewrites
+  `static/data/results.json` (it checks Table I's printed rates against its counts); the takeaways are in `index.html`
+  and the per-group notes in `GROUP_NOTE` at the top of `static/js/results.js`.
 * **The figure**: rebuild it in ADLIB-figures (`.venv/bin/python src/site_figure.py /path/to/ADLIB-website`); its ids
   stay the same, so the animation keeps working.
 * **Paper and code links**: in `index.html`, replace a `pill pill-soon` span by a link, e.g.

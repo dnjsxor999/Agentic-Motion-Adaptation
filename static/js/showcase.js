@@ -12,7 +12,7 @@
               { src: 'static/videos/banana_2.mp4', poster: 'static/videos/banana_2.jpg' }]
     },
     {
-      id: 'maze', tag: 'Reasoning + control', name: 'Ball maze', sub: 'Tilt a maze to roll a ball home',
+      id: 'maze', tag: 'Reasoning + control', name: 'Balance ball maze puzzle', sub: 'Tilt a maze to roll a ball home',
       title: 'Solve a ball maze',
       desc: 'The robot holds a ball-maze board. It reads the maze through its camera, then balances and tilts the board to roll the ball to the goal.',
       takes: [{ src: 'static/videos/maze_1.mp4', poster: 'static/videos/maze_1.jpg' },

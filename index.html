@@ -47,6 +47,8 @@
       <a href="#method">Method</a>
       <a href="#edit">Edit</a>
       <a href="#simulation">Simulation</a>
+      <a href="#results">Results</a>
+      <a href="#citation">Citation</a>
     </nav>
   </div>
 </header>
@@ -211,6 +213,72 @@
   <div class="wrap wrap-xwide">
     <h2 class="h-center">Playable sim tasks in changing scenes</h2>
     <p class="sub-center">
+      Fifteen tasks in three groups, each named for what it asks of the robot. In every task, something the first plan relied on stops being true while the robot acts, or cannot be known until the robot has looked and tried.
+    </p>
+
+    <div class="groups">
+      <article class="gcard">
+        <div class="gc-art">
+          <img src="static/images/tasks/track_a4.jpg" alt="Slot wall (A4): the target has slid through the slot to the far side of the wall, away from the reaching hand" loading="lazy">
+          <span class="gc-stats"><span>4 tasks</span><span>5&ndash;6 min each</span></span>
+          <div class="gc-name"><small>Group A</small>TRACK</div>
+        </div>
+        <div class="gc-body">
+          <p class="gc-tag">The target moves while the hand is on its way.</p>
+          <p class="gc-text">The geometry changes in the middle of a motion. The target jumps as a hand closes in, the placement goal jumps as the held object nears it, the target wanders off at 2&ndash;5&nbsp;cm/s, or it slides through a wall slot the reaching arm cannot follow. The motion has to stay on it, and once the arm can no longer reach, the robot has to switch hands or step.</p>
+          <p class="gc-change"><b>What changes</b>where the target or the goal is</p>
+          <div class="gc-tasks">
+            <button type="button" class="gc-task" data-hud-task="A1"><span class="code">A1</span>Teleporting target</button>
+            <button type="button" class="gc-task" data-hud-task="A2"><span class="code">A2</span>Moving goal</button>
+            <button type="button" class="gc-task" data-hud-task="A3"><span class="code">A3</span>Wandering target</button>
+            <button type="button" class="gc-task" data-hud-task="A4"><span class="code">A4</span>Slot wall</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="gcard">
+        <div class="gc-art">
+          <img src="static/images/tasks/plan_b1.jpg" alt="Window and crawl (B1): the object waits on the window ledge while the robot crawls through the hole" loading="lazy">
+          <span class="gc-stats"><span>5 tasks</span><span>10&ndash;50 min each</span></span>
+          <div class="gc-name"><small>Group B</small>PLAN</div>
+        </div>
+        <div class="gc-body">
+          <p class="gc-tag">Work out what has to happen first.</p>
+          <p class="gc-text">The way to the goal is blocked, and the instruction does not say how to unblock it. The only passage between two rooms is a crawl hole and the robot cannot crawl holding anything, so the object has to go over the window ledge first; a slab has to come off the target; what a pressure plate does has to be found out; a sign shows the pose that opens a door.</p>
+          <p class="gc-change"><b>What changes</b>what the robot can do next</p>
+          <div class="gc-tasks">
+            <button type="button" class="gc-task" data-hud-task="B1"><span class="code">B1</span>Window and crawl</button>
+            <span class="gc-task is-off" title="No replay of this task is recorded yet"><span class="code">B2</span>Blocked goal</span>
+            <button type="button" class="gc-task" data-hud-task="B3"><span class="code">B3</span>Blocked target</button>
+            <button type="button" class="gc-task" data-hud-task="B4"><span class="code">B4</span>Pressure plate</button>
+            <button type="button" class="gc-task" data-hud-task="B5"><span class="code">B5</span>Gesture gates</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="gcard">
+        <div class="gc-art">
+          <img src="static/images/tasks/fast_c6.jpg" alt="Swinging banana (C6): the robot reaches for a banana that swings on a string" loading="lazy">
+          <span class="gc-stats"><span>6 tasks</span><span>5 min each</span></span>
+          <div class="gc-name"><small>Group C</small>FAST</div>
+        </div>
+        <div class="gc-body">
+          <p class="gc-tag">Too fast to follow by looking.</p>
+          <p class="gc-text">Targets move faster than a look-then-react loop can follow: a named item rides a belt at up to 20&nbsp;cm/s, served balls come over a net, a balloon has to stay up for a minute, a banana swings on a string at up to 0.8&nbsp;m/s. The DM has to aim each motion at where the target will be, not where it was.</p>
+          <p class="gc-change"><b>What changes</b>where the target will be by the time the hand arrives</p>
+          <div class="gc-tasks">
+            <button type="button" class="gc-task" data-hud-task="C1"><span class="code">C1</span>Conveyor pick</button>
+            <button type="button" class="gc-task" data-hud-task="C2"><span class="code">C2</span>Ball maze</button>
+            <button type="button" class="gc-task" data-hud-task="C3"><span class="code">C3</span>Balloon keep-up</button>
+            <button type="button" class="gc-task" data-hud-task="C4"><span class="code">C4</span>Paddle return</button>
+            <button type="button" class="gc-task" data-hud-task="C5"><span class="code">C5</span>Pan toss</button>
+            <button type="button" class="gc-task" data-hud-task="C6"><span class="code">C6</span>Swinging banana</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="sub-center hud-intro">
       Pick a task and watch a recorded episode in our pipeline HUD: the simulated world in 3-D, the LLM, the DM and the controllers at work, the motion library, and the timeline. Drag to orbit, scroll to zoom, scrub the time bar.
       <a class="inline-link" id="hud-home" href="https://dnjsxor999.github.io/sprout-sim-hud/" target="_blank" rel="noopener">Open the HUD on its own&nbsp;↗</a>
     </p>
@@ -247,6 +315,60 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <p class="no-priv">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10S4.6 4.5 10 4.5 18.5 10 18.5 10 15.4 15.5 10 15.5 1.5 10 1.5 10z"/><circle cx="10" cy="10" r="2.6"/></svg>
+      <span><b>No privileged information.</b> In every replay, the LLM and the DM see the scene only through the robot&rsquo;s head camera: the RGB-D image and the 3-D boxes detected in it, plus the robot&rsquo;s own state. Neither reads the simulator&rsquo;s true object poses, and the instruction never lists the steps. What the camera does not see is not perceived.</span>
+    </p>
+  </div>
+</section>
+
+
+<!-- ══════════ RESULTS (charts drawn by static/js/results.js from static/data/results.json) ══════════ -->
+<section class="section" id="results">
+  <div class="wrap">
+    <h2 class="h-center">Results</h2>
+    <p class="sub-center">Fifteen simulated tasks, ten seeds each: 150 episodes. The simulation runs in real time and never pauses while a model thinks, and the environment judges success.</p>
+
+    <div class="r-block">
+      <div class="r-kicker">The problem</div>
+      <h3 class="r-h">In a changing scene, a robot has to adapt while it moves</h3>
+      <p class="r-p">A humanoid rarely meets the scene it planned for. While a hand is on its way, the target is moved; halfway through a task, the way ahead turns out to be blocked. Most such changes call only for an adjustment of the motion under way, but within a fraction of a second. A few call for a new decision, and call for it at once. Agentic robots today handle one kind or the other. A program written in advance reacts at control rate, but only in the ways it was written to. An agent in the loop can reconsider anything, but each decision takes seconds of inference, and by the time the answer arrives the target has moved again. What both lack is a way to decide <em>when to reason</em>: to tell the two kinds of change apart while the robot is moving, and to spend the slow reasoning only on the second.</p>
+    </div>
+
+    <div class="r-block">
+      <div class="r-kicker">Result 1 &middot; Task success</div>
+      <h3 class="r-h">ADLIB completes 80.7% of the episodes zero-shot; the best baseline reaches 36.7% only after practice</h3>
+      <p class="r-p">ADLIB is zero-shot. It reads the instruction when the episode begins, keeps nothing from earlier episodes, and when a motion stops fitting it halts and decides again within the same episode. It completes 121 of the 150 episodes. We run the two code-generating agents, AgP and HuGo, twice each. <em>Cold</em> is a first attempt, as ADLIB&rsquo;s always is: they complete 12.7% and 6.7%. <em>Warm</em> (+) first runs the agent&rsquo;s own improvement loop on separate development seeds, 5 to 11 episodes and over an hour per task, and then freezes it: they reach 33.3% and 36.7%. Practice helps with what stays the same from one episode to the next, such as a room&rsquo;s layout or a grasp that works. It does not help with what is drawn anew in every episode, such as where the target jumps or how the maze runs, and that is what makes a scene a changing one.</p>
+    </div>
+    <figure class="r-card" id="r-success"></figure>
+
+    <div class="r-block">
+      <div class="r-kicker">Result 2 &middot; Silent re-editing</div>
+      <h3 class="r-h">Most of the gain comes from silent re-editing; rethinking covers what no edit can fix</h3>
+      <p class="r-p">While a motion runs, the DM either re-edits it in place or halts it and asks the LLM to rethink. It handles 79% of the changes in TRACK, 66% in PLAN and 98% in FAST by itself. Each of these re-edits is an LLM call that was not needed: an answer from the LLM takes a median of 6.5&nbsp;s, so the 36 re-edits of a FAST episode would add about four minutes of waiting to episodes that take under three.</p>
+      <p class="r-p">Switching silent re-editing off, so that the DM still watches but every change goes to the LLM, drops success from 80.7% to 39.3%, the level of the best baseline, and the LLM is called 2.6 times as often. The loss is where targets move: TRACK falls from 82.5% to 32.5% and FAST from 73.3% to 8.3%, because the target has moved again by the time the LLM answers. Switching rethinking off instead costs 22 points, most of them in PLAN (88.0% to 44.0%), where a missing prerequisite often shows up exactly when a motion cannot proceed. Re-editing keeps the robot on a moving target; rethinking is needed where no edit can help.</p>
+    </div>
+    <figure class="r-card" id="r-routing"></figure>
+
+    <div class="r-block">
+      <div class="r-kicker">Result 3 &middot; Anticipation</div>
+      <h3 class="r-h">Above about 5&nbsp;cm/s, the DM has to anticipate</h3>
+      <p class="r-p">The DM looks about every 0.25&nbsp;s, and the open fingers leave about a centimeter of slack, so a target moving faster than about 4&ndash;8&nbsp;cm/s is already elsewhere when the hand closes. We rerun A3 with the target driven at constant speeds from 0 to 20&nbsp;cm/s. Without anticipation, capture is reliable up to 5&nbsp;cm/s and gone by 20&nbsp;cm/s, and the lag at closure grows in proportion to speed. Asked to anticipate, the DM places the goal where the target will be: the lag stays near 1&nbsp;cm up to 15&nbsp;cm/s, and every capture up to 15&nbsp;cm/s succeeds. This is what puts the FAST tasks, from the conveyor belt to the swinging banana, within reach of the same loop.</p>
+    </div>
+    <figure class="r-card" id="r-speed"></figure>
+  </div>
+</section>
+
+
+<!-- ══════════ CITATION ══════════ -->
+<section class="section section-soft" id="citation">
+  <div class="wrap">
+    <h2 class="h-center">Citation</h2>
+    <div class="cite-card">
+      <span class="cite-soon">Coming soon!</span>
+      <p>The BibTeX entry will be here once the paper is out.</p>
     </div>
   </div>
 </section>
@@ -287,5 +409,6 @@
 <script src="static/js/method.js"></script>
 <script src="static/js/edit.js"></script>
 <script src="static/js/hud.js"></script>
+<script src="static/js/results.js"></script>
 </body>
 </html>
