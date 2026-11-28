@@ -5,7 +5,7 @@
 
   var TASKS = [
     {
-      id: 'banana', tag: 'Dynamic', name: 'Banana snatch', sub: 'A banana on a swinging string',
+      id: 'banana', tag: 'Dynamic', name: 'Snatch swinging banana', sub: 'A banana on a swinging string',
       title: 'Snatch a swinging banana',
       desc: 'A banana hangs on a string and swings in front of the robot in an irregular, pendulum-like motion. The robot has to snatch it off the string.',
       takes: [{ src: 'static/videos/banana_1.mp4', poster: 'static/videos/banana_1.jpg' },
@@ -19,19 +19,19 @@
               { src: 'static/videos/maze_2.mp4', poster: 'static/videos/maze_2.jpg' }]
     },
     {
-      id: 'crawl', tag: 'Loco-manipulation', name: 'Crawl and grasp', sub: 'A toy closed off on every side',
+      id: 'crawl', tag: 'Loco-manipulation', name: 'Crawl and grasp', sub: 'A toy closed off on every side', speed: 2,
       title: 'Crawl under a table to fetch a toy',
       desc: 'The robot has to pick up a plush toy, but every way to it is blocked. It crawls under a table to reach it, picks it up, and places it.',
       takes: [{ src: 'static/videos/crawl.mp4', poster: 'static/videos/crawl.jpg' }]
     },
     {
-      id: 'plate', tag: 'Moving target', name: 'Moving plate', sub: 'Place onto a plate that keeps moving',
+      id: 'plate', tag: 'Moving target', name: 'Moving plate', sub: 'Place onto a plate that keeps moving', speed: 2,
       title: 'Place onto a moving plate',
       desc: 'The robot picks up a pill bottle from a bench and sets it down on a plate that a person keeps moving.',
       takes: [{ src: 'static/videos/moving_plate.mp4', poster: 'static/videos/moving_plate.jpg' }]
     },
     {
-      id: 'handover', tag: 'Loco-manipulation', name: 'Fetch and hand over', sub: 'Bring a pill bottle to a person',
+      id: 'handover', tag: 'Loco-manipulation', name: 'Fetch and hand over', sub: 'Bring a pill bottle to a person', speed: 2,
       title: 'Find the person, hand it over',
       desc: 'The robot picks up a pill bottle from a bench, finds the person, and brings it to them.',
       takes: [{ src: 'static/videos/handover.mp4', poster: 'static/videos/handover.jpg' }]
@@ -41,7 +41,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var rail = $('sc-rail'), video = $('sc-video'), takesEl = $('sc-takes'), speedEl = $('sc-speed'), badge = $('sc-badge');
   if (!rail || !video) return;
-  var state = { task: 0, take: 0, speed: 1, inView: false, userPaused: false };
+  // speed: each task starts at its own (the loco-manipulation clips at 2x, the rest at 1x); a take keeps the one chosen
+  var state = { task: 0, take: 0, speed: 1, shown: -1, inView: false, userPaused: false };
 
   function fmt(s) {
     if (!isFinite(s)) return '';
@@ -79,10 +80,21 @@
     }
   }
 
+  function setSpeed(v) {
+    state.speed = v;
+    video.defaultPlaybackRate = v;
+    video.playbackRate = v;
+    Array.prototype.forEach.call(speedEl.querySelectorAll('button'), function (x) {
+      x.setAttribute('aria-pressed', Number(x.dataset.speed) === v ? 'true' : 'false');
+    });
+    updateBadge();
+  }
+
   function select(i, take, byUser) {
     state.task = i;
     state.take = take;
     var t = TASKS[i];
+    if (i !== state.shown) { state.shown = i; setSpeed(t.speed || 1); }
     Array.prototype.forEach.call(rail.children, function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
     $('sc-kicker').textContent = String(i + 1).padStart(2, '0') + ' / ' + t.tag;
     $('sc-title').textContent = t.title;
@@ -104,13 +116,7 @@
 
   speedEl.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-speed]');
-    if (!b) return;
-    state.speed = Number(b.dataset.speed);
-    video.playbackRate = state.speed;
-    Array.prototype.forEach.call(speedEl.querySelectorAll('button'), function (x) {
-      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
-    });
-    updateBadge();
+    if (b) setSpeed(Number(b.dataset.speed));
   });
 
   video.addEventListener('loadedmetadata', function () { video.playbackRate = state.speed; updateBadge(); });

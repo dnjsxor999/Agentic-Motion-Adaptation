@@ -104,7 +104,7 @@ button { font: inherit; color: inherit; }
   padding: 0 .02em 0 .06em;
 }
 .title-colon { margin-right: 0; }
-.title-rest { color: var(--ink); }
+.title-line { display: block; text-wrap: balance; }   /* three lines: the name, "with ...", "for ..." */
 .authors {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px;
   font-size: 17.5px; font-weight: 500; color: var(--ink);
@@ -135,6 +135,7 @@ button { font: inherit; color: inherit; }
 .section h2 { margin: 0; font-size: clamp(26px, 3vw, 34px); font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
 .h-center { text-align: center; }
 .sub-center { margin: 12px auto 0; max-width: 780px; text-align: center; color: var(--ink-2); font-size: 17px; }
+.sub-one-line { max-width: none; white-space: nowrap; }   /* kept on one line where it fits (see the narrow screens) */
 .eyebrow {
   margin-bottom: 14px; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
 }
@@ -254,20 +255,41 @@ button { font: inherit; color: inherit; }
 .mc-text b { font-family: var(--sans); font-weight: 650; font-size: 15.5px; }
 .fig-note { margin: 12px 2px 0; font-size: 13px; color: var(--muted); }
 
-/* the figure's parts while the animation runs (method.js toggles the classes; ids are the figure's own) */
+/* the switch: the animation (on, the default) or the figure as in the paper (off) */
+.anim-switch {
+  flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+  height: 34px; padding: 0 13px 0 9px; border-radius: 999px; border: 1px solid var(--hair-2); background: var(--surface);
+  font-size: 13px; font-weight: 600; color: var(--ink-2); cursor: pointer; white-space: nowrap;
+}
+.anim-switch:hover { border-color: var(--ink-2); color: var(--ink); }
+.anim-switch .sw {
+  position: relative; width: 28px; height: 16px; border-radius: 999px; background: var(--hair-2);
+  transition: background-color .2s ease;
+}
+.anim-switch .sw i {
+  position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .2s ease;
+}
+.anim-switch[aria-checked="true"] .sw { background: var(--accent); }
+.anim-switch[aria-checked="true"] .sw i { transform: translateX(12px); }
+.figure-card.static .play-btn, .figure-card.static .steps, .figure-card.static .method-caption { display: none; }
+
+/* the figure's parts while the animation runs (method.js toggles the classes; ids are the figure's own). Without
+   .animated (the switch off) none of it applies: the figure is as in the paper. */
 #method-svg .fx { transition: opacity .45s ease, filter .45s ease; }
 #method-svg.still .fx, #method-svg.still .tl-future { transition: none; }
-#method-svg.playing .fx.dim { opacity: .26; }
-#method-svg.playing .fx.half { opacity: .55; }
-#method-svg .fx.lit-llm { filter: drop-shadow(0 0 3px rgba(167, 139, 250, .85)); }
-#method-svg .fx.lit-dm { filter: drop-shadow(0 0 3px rgba(45, 212, 191, .9)); }
-#method-svg .fx.lit-eng { filter: drop-shadow(0 0 3px rgba(245, 158, 11, .85)); }
-#method-svg .fx.lit-mem { filter: drop-shadow(0 0 2.5px rgba(100, 116, 139, .7)); }
-#method-svg .fx.lit-ok { filter: drop-shadow(0 0 3px rgba(52, 211, 153, .95)); }
-#method-svg .fx.lit-fail { filter: drop-shadow(0 0 2.5px rgba(248, 113, 113, .95)); }
+#method-svg.animated .fx.dim { opacity: .26; }
+#method-svg.animated .fx.half { opacity: .55; }
+#method-svg.animated .fx.lit-llm { filter: drop-shadow(0 0 3px rgba(167, 139, 250, .85)); }
+#method-svg.animated .fx.lit-dm { filter: drop-shadow(0 0 3px rgba(45, 212, 191, .9)); }
+#method-svg.animated .fx.lit-eng { filter: drop-shadow(0 0 3px rgba(245, 158, 11, .85)); }
+#method-svg.animated .fx.lit-mem { filter: drop-shadow(0 0 2.5px rgba(100, 116, 139, .7)); }
+#method-svg.animated .fx.lit-ok { filter: drop-shadow(0 0 3px rgba(52, 211, 153, .95)); }
+#method-svg.animated .fx.lit-fail { filter: drop-shadow(0 0 2.5px rgba(248, 113, 113, .95)); }
 #method-svg .pulse-dot { pointer-events: none; }
 #method-svg .playhead { pointer-events: none; }
-#method-svg .tl-future { opacity: .28; transition: opacity .3s ease; }
+#method-svg:not(.animated) .playhead, #method-svg:not(.animated) .anim-layer { display: none; }
+#method-svg.animated .tl-future { opacity: .28; transition: opacity .3s ease; }
 #method-svg .pop { transform-box: fill-box; transform-origin: center; animation: pop .5s cubic-bezier(.2, 1.6, .4, 1); }
 #method-svg .label-pill text { font-family: var(--mono); }
 @keyframes pop { 0% { transform: scale(.2); } 60% { transform: scale(1.6); } 100% { transform: scale(1); } }
@@ -403,6 +425,7 @@ button { font: inherit; color: inherit; }
 
 /* ════════ narrow screens ════════ */
 @media (max-width: 1100px) {
+  .sub-one-line { white-space: normal; max-width: 780px; }
   .edit-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .hud-layout { grid-template-columns: minmax(0, 1fr); }
   .hud-rail { position: static; max-height: none; display: flex; gap: 6px; overflow-x: auto; padding: 8px; }

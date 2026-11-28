@@ -12,16 +12,16 @@
   <!-- full addresses: link previews ignore relative ones. Change all three if the repository is renamed (GitHub Pages
        does not redirect the old address) or the page moves to its own domain. -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://dnjsxor999.github.io/Agentic-Motion-Control/">
+  <meta property="og:url" content="https://dnjsxor999.github.io/Agentic-Motion-Execution/">
   <meta property="og:title" content="ADLIB: Agentic Motion Execution with On-Demand Reasoning">
   <meta property="og:description" content="The LLM decides what. A fast decision model decides how, and re-edits the motion in flight.">
-  <meta property="og:image" content="https://dnjsxor999.github.io/Agentic-Motion-Control/static/images/og.png">
+  <meta property="og:image" content="https://dnjsxor999.github.io/Agentic-Motion-Execution/static/images/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ADLIB: Agentic Motion Execution with On-Demand Reasoning">
   <meta name="twitter:description" content="The LLM decides what. A fast decision model decides how, and re-edits the motion in flight.">
-  <meta name="twitter:image" content="https://dnjsxor999.github.io/Agentic-Motion-Control/static/images/og.png">
+  <meta name="twitter:image" content="https://dnjsxor999.github.io/Agentic-Motion-Execution/static/images/og.png">
   <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
 
   <!-- Fonts: Inter for the interface and the figure, Source Serif 4 for prose, JetBrains Mono for data -->
@@ -57,8 +57,9 @@
 <section class="hero">
   <div class="wrap">
     <h1 class="title">
-      <span class="title-name">ADLIB</span><span class="title-colon">:</span>
-      <span class="title-rest">Agentic Motion Execution with On&#8209;Demand Reasoning for Humanoid Loco&#8209;Manipulation</span>
+      <span class="title-line"><span class="title-name">ADLIB</span><span class="title-colon">:</span> Agentic Motion Execution</span>
+      <span class="title-line">with On&#8209;Demand Reasoning</span>
+      <span class="title-line">for Humanoid Loco&#8209;Manipulation</span>
     </h1>
 
     <div class="authors">
@@ -112,7 +113,7 @@
           <video id="sc-video" muted playsinline loop controls preload="metadata"></video>
           <span class="vbadge" id="sc-badge">1× · real time</span>
         </div>
-        <p class="sc-note">The Sprout humanoid; sound removed. The longer clips are easier to watch at 2× or 4×.</p>
+        <p class="sc-note">The Sprout humanoid. The longer clips are easier to watch at 2× or 4×.</p>
       </div>
     </div>
   </div>
@@ -134,7 +135,7 @@
 <section class="section section-soft" id="method">
   <div class="wrap wrap-wide">
     <h2 class="h-center">Method</h2>
-    <p class="sub-center">The LLM decides <span class="tok tok-llm">what</span>, the decision model (DM) decides <span class="tok tok-dm">how</span>, and the robot's own controllers <span class="tok tok-eng">execute</span>.</p>
+    <p class="sub-center sub-one-line">The LLM decides <span class="tok tok-llm">what</span>, the decision model (DM) decides <span class="tok tok-dm">how</span>, and the robot's own controllers <span class="tok tok-eng">execute</span>.</p>
 
     <figure class="figure-card" id="method-card">
       <div class="method-fig" id="method-fig" aria-live="off">
@@ -147,6 +148,10 @@
           <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg>
         </button>
         <ol class="steps" id="method-steps"></ol>
+        <button type="button" class="anim-switch" id="method-anim" role="switch" aria-checked="true"
+                title="Turn the animation off to see the figure as in the paper">
+          <span class="sw" aria-hidden="true"><i></i></span><span>Animation</span>
+        </button>
       </div>
       <div class="method-caption">
         <span class="mc-num" id="mc-num">1</span>
@@ -204,7 +209,7 @@
 <!-- ══════════ SIMULATION (HUD) ══════════ -->
 <section class="section section-soft" id="simulation">
   <div class="wrap wrap-xwide">
-    <h2 class="h-center">Every simulated task, replayed</h2>
+    <h2 class="h-center">Playable sim tasks in changing scenes</h2>
     <p class="sub-center">
       Pick a task and watch a recorded episode in our pipeline HUD: the simulated world in 3-D, the LLM, the DM and the controllers at work, the motion library, and the timeline. Drag to orbit, scroll to zoom, scrub the time bar.
       <a class="inline-link" id="hud-home" href="https://dnjsxor999.github.io/sprout-sim-hud/" target="_blank" rel="noopener">Open the HUD on its own&nbsp;↗</a>

@@ -1,7 +1,9 @@
-/* The method figure, animated: the pipeline in eight steps (~13 s, then it loops), in the pipeline HUD's manner. A step
-   lights the parts that act (the others dim); a message travels its arrow as a dot with two fainter dots trailing it,
-   in the sender's colour; the Edit panel's confidence grows and its curve is drawn; the Watch panel's curves re-edit
-   one after another; and the timeline's playhead runs over the recorded episode (A3), in sync with the steps.
+/* The method figure, animated: the pipeline in eight steps (~53 s at PACE 4, then it loops), in the pipeline HUD's
+   manner. A step lights the parts that act (the others dim); a message travels its arrow as a dot with two fainter dots
+   trailing it, in the sender's colour; the Edit panel's confidence grows and its curve is drawn; the Watch panel's
+   curves re-edit one after another; and the timeline's playhead runs over the recorded episode (A3), in sync with the
+   steps. The Animation switch turns all of it off: the figure as in the paper, every part shown, nothing moving (the
+   default under prefers-reduced-motion).
    The figure is static/figure/method.svg (built by ADLIB-figures/src/site_figure.py); its ids are fig1.py's. */
 (function () {
   'use strict';
@@ -13,7 +15,10 @@
   var C = { mem: '#64748b', llm: '#7c3aed', dm: '#0f766e', dmHue: '#14b8a6', eng: '#d97706', ok: '#059669', fail: '#dc2626' };
   // a pulse: a dot with two fainter dots trailing it -- [lag behind the head (fraction of the travel), radius, opacity]
   var TRAIL = [[0, 1.9, 1], [0.05, 1.5, 0.55], [0.1, 1.2, 0.3]];
-  var PULSE_MS = 720;
+  // the pace: STEPS below are timed in figure seconds (the whole pipeline in ~13 s); PACE stretches all of it -- the
+  // steps, the messages on the arrows, the curves being drawn -- so 4 plays the pipeline in ~53 s
+  var PACE = 4;
+  var PULSE_MS = 720 * PACE;
 
   // ---- the steps: what lights, what travels, what the caption says, and the episode time the playhead covers ----
   var STEPS = [
@@ -63,7 +68,8 @@
   var stepsEl = document.getElementById('method-steps');
   var capNum = document.getElementById('mc-num'), capText = document.getElementById('mc-text');
   var card = document.getElementById('method-card'), playBtn = document.getElementById('method-play');
-  var state = { t: 0, playing: !REDUCED, inView: false, step: -1, last: null, fired: {} };
+  var animBtn = document.getElementById('method-anim');
+  var state = { t: 0, animated: !REDUCED, playing: !REDUCED, inView: false, step: -1, last: null, fired: {} };
 
   fetch('static/figure/method.svg').then(function (r) {
     if (!r.ok) throw new Error(r.status);
@@ -99,7 +105,6 @@
       var len = p.getTotalLength();
       [p, halo].forEach(function (q) {
         if (!q) return;
-        q.style.strokeDasharray = len + ' ' + len;
         q.dataset.len = len;
         q.dataset.op = q.getAttribute('opacity') || '1';
       });
@@ -117,17 +122,48 @@
     E.layer = el('g', { 'class': 'anim-layer' });
     svg.appendChild(E.layer);
     buildSteps();
-    svg.classList.add('playing');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { state.inView = e.isIntersecting; });
     }, { threshold: 0.25 });
     io.observe(host);
     playBtn.addEventListener('click', function () { setPlaying(!state.playing); });
-    if (REDUCED) { setPlaying(false); seek(STEPS[STEPS.length - 1].t0 + 0.01); render(true); finalState(); return; }
-    var dbg = parseFloat(new URLSearchParams(location.search).get('method_t'));   // a still at that time (checks)
-    if (isFinite(dbg)) { svg.classList.add('still'); setPlaying(false); state.inView = true; seek(0); for (var k = 0; k <= dbg * 20; k++) { state.t = k / 20; render(false); } requestAnimationFrame(frame); return; }
-    seek(0);
+    animBtn.addEventListener('click', function () { setAnimated(!state.animated); });
+    // ?method_t=6.3: a still at that time, in figure seconds (checks); ?method=paper: the switch off
+    var q = new URLSearchParams(location.search), dbg = parseFloat(q.get('method_t'));
+    if (isFinite(dbg)) {
+      setAnimated(true);
+      svg.classList.add('still');
+      setPlaying(false);
+      state.inView = true;
+      seek(0);
+      for (var k = 0; k <= dbg * 20; k++) { state.t = k / 20; render(false); }
+      requestAnimationFrame(frame);
+      return;
+    }
+    setAnimated(q.get('method') === 'paper' ? false : state.animated);
     requestAnimationFrame(frame);
+  }
+
+  // the switch: the animation from its start, or the figure as in the paper
+  function setAnimated(on) {
+    state.animated = on;
+    card.classList.toggle('static', !on);
+    animBtn.setAttribute('aria-checked', on ? 'true' : 'false');
+    animBtn.title = on ? 'Turn the animation off to see the figure as in the paper' : 'Turn the animation on';
+    clearPulses();
+    if (on) {
+      svg.classList.add('animated');
+      Object.keys(E.curves).forEach(function (id) {
+        var cv = E.curves[id];
+        [cv.p, cv.halo].forEach(function (q) { if (q) q.style.strokeDasharray = cv.len + ' ' + cv.len; });
+      });
+      seek(0);
+      setPlaying(true);
+    } else {
+      setPlaying(false);
+      svg.classList.remove('animated');
+      paperView();
+    }
   }
 
   function buildSteps() {
@@ -192,7 +228,7 @@
   var live = [];
   function pulse(id, color) {
     var g = E[id];
-    if (!g || REDUCED) return;
+    if (!g || !state.animated) return;
     var path = g.tagName.toLowerCase() === 'path' ? g : g.querySelector('path');
     if (!path) return;
     var len = path.getTotalLength();
@@ -261,14 +297,25 @@
     state.fired = {};
   }
 
-  // the everything-shown state (reduced motion, or the end of the loop)
-  function finalState() {
-    BLOCKS.concat(SUBS, FLOWS).forEach(function (id) { if (E[id]) E[id].classList.remove('dim', 'half'); });
-    Object.keys(E.curves).forEach(function (id) { setDraw(E.curves[id], 1, id === 'watch-curve-now' ? 1 : null); });
+  // the figure as in the paper: every class and inline style the animation set is taken off again
+  function paperView() {
+    Object.keys(E).forEach(function (k) {
+      var n = E[k];
+      if (n && n.classList) {
+        n.classList.remove('dim', 'half', 'lit-flow', 'lit-llm', 'lit-dm', 'lit-eng', 'lit-mem', 'lit-ok', 'lit-fail');
+      }
+    });
+    Object.keys(E.curves).forEach(function (id) {
+      var cv = E.curves[id];
+      [cv.p, cv.halo].forEach(function (q) {
+        if (q) { q.style.strokeDasharray = ''; q.style.strokeDashoffset = ''; q.style.opacity = ''; }
+      });
+    });
     E.bars.forEach(function (b) { b.r.setAttribute('width', b.w); });
-    if (E.goalShift) E.goalShift.style.opacity = 1;
-    E.goals.forEach(function (g) { if (g) g.style.opacity = 1; });
-    setTimelineAt(76.2);
+    [E.goalShift, E.optA].concat(E.goals).forEach(function (n) { if (n) n.style.opacity = ''; });
+    if (E.trail) E.trail.style.strokeDashoffset = '';
+    (E.tlItems || []).forEach(function (it) { it.n.classList.remove('tl-future'); });
+    (E.reeditMarks || []).forEach(function (m) { m.classList.remove('pop'); });
   }
 
   function setDraw(cv, f, fade) {
@@ -320,7 +367,7 @@
         if (g) g.style.opacity = k === 0 ? 1 : k === 1 ? clamp(f1 * 1.5, 0, 1) : clamp(f2 * 1.5, 0, 1);
       });
     }
-    if (E.trail) E.trail.style.strokeDashoffset = s.key === 'watch' ? String(-(performance.now() / 160) % 1.4) : '';
+    if (E.trail) E.trail.style.strokeDashoffset = s.key === 'watch' ? String(-(performance.now() / (160 * PACE)) % 1.4) : '';
     // the re-edits: as the playhead passes one, its diamond on the timeline pops and a pulse runs the re-edit loop
     if (s.key === 'watch') {
       REEDITS.forEach(function (tr, k) {
@@ -368,8 +415,8 @@
     if (state.last == null) state.last = now;
     var dt = Math.min(0.1, (now - state.last) / 1000);
     state.last = now;
-    if (state.playing && state.inView && !document.hidden) {
-      state.t += dt;
+    if (state.animated && state.playing && state.inView && !document.hidden) {
+      state.t += dt / PACE;
       if (state.t >= TOTAL) {          // loop: a breath with everything shown, then from the start
         state.t = 0;
         state.step = -1;
