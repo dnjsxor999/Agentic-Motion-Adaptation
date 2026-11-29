@@ -13,7 +13,9 @@ Sections, top to bottom:
    the ball maze), with a playback-speed switch (the three loco-manipulation clips start at 2×, the others at 1×). The
    clips are muted, so they start on their own when in view.
 4. **Overview**: three sentences, then the figure's three blocks in a line each, in their colours (LLM: decides what;
-   DM: decides how, Edit and Watch; Execute: the robot's controllers).
+   DM: decides how, Edit and Watch; Execute: the robot's controllers), each with a short key to the figure's own terms
+   and marks for that block (a_k = (m, b, h), I_t and G_t, Ground and confidence, as stored / edited, carry on /
+   re-edit / rethink, x_t, kept on success), taken from the paper's caption of the figure.
 5. **Method**: Figure 1 (window-and-crawl variant), animated in eight steps (~53 s, looping; `PACE` in `method.js`
    sets the speed) in the style of the pipeline HUD: the acting block lights up, messages travel the arrows as dots,
    the Edit panel's confidence and curve draw themselves, the Watch panel re-edits, and a playhead runs the timeline of
@@ -23,10 +25,10 @@ Sections, top to bottom:
    the moving object, and the catch.
 7. **Playable sim tasks in changing scenes**: three cards introduce the task groups (TRACK, PLAN, FAST: a looping clip of
    what changes in their scenes, with the task on screen named in the corner and its chip lit; what changes; the
-   tasks, whose chips open their replays), then the pipeline HUD (`dnjsxor999.github.io/sprout-sim-hud`) embedded
-   with `?embed=1` (no episode picker, Record or Connect), scaled to the page, with the paper's tasks in a list beside it
-   (TRACK A1-A4, PLAN B1 and B3-B5, FAST C1-C6; B2 has no recorded replay yet), and a note that no privileged
-   information is used.
+   tasks, whose chips open their replays), a note that no privileged information is used, then the pipeline HUD
+   (`dnjsxor999.github.io/sprout-sim-hud`) embedded with `?embed=1` (no episode picker, Record or Connect), scaled to the
+   page, with the paper's tasks in a list beside it (TRACK A1-A4, PLAN B1 and B3-B5, FAST C1-C6; B2 has no recorded
+   replay yet).
 8. **Results**: the problem, then three findings, each a takeaway above a chart: task success (Table I: all 150
    episodes, or per task by group, warm or cold baselines), silent re-editing and the two ablations (Table IV), and
    anticipation against target speed (Fig. 4). Charts grow in when scrolled into view, have tooltips, and a table view.

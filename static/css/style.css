@@ -216,6 +216,30 @@ button { font: inherit; color: inherit; }
               color-mix(in srgb, var(--c) 40%, transparent) 94%, transparent 94%);
 }
 .roles-next { margin: 14px 0 0; text-align: center; font-size: 14px; font-weight: 600; }
+.roles-next span { display: block; margin-top: 2px; font-weight: 400; color: var(--muted); }
+/* the figure's own terms and marks, one block at a time: a key on the left, its meaning on the right */
+.role-body { min-width: 0; }
+.role-terms {
+  list-style: none; margin: 10px 0 0; padding: 10px 0 0; display: grid; gap: 7px;
+  border-top: 1px dashed color-mix(in srgb, var(--c) 45%, transparent);
+}
+.role-terms li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: baseline; font: 400 14.5px/1.5 var(--sans); color: var(--ink-2); }
+.role-terms b { font-weight: 650; color: var(--ink); }
+.role-terms i { font-family: var(--serif); font-size: 1.06em; }
+.role-terms sub { font-size: .7em; line-height: 0; }
+.role-terms .mono { font-size: 12.5px; color: var(--ok-ink); white-space: nowrap; }
+.rt-k { font-weight: 650; color: var(--c-ink); white-space: nowrap; }
+.rt-k i { color: var(--c-ink); font-weight: 400; }
+.rt-arrow { display: inline-block; width: 24px; height: 10px; margin-right: 6px; vertical-align: 0; }
+.role-terms .lg { vertical-align: middle; margin: 0 2px 0 1px; }
+.mk { display: inline-block; vertical-align: -1px; margin: 0 4px 0 2px; }
+.mk-carry { width: 9px; height: 9px; border-radius: 50%; border: 1.6px solid var(--dm-ink); background: #fff; }
+.mk-reedit { width: 8px; height: 8px; background: var(--dm); transform: rotate(45deg); }
+svg.mk-rethink { width: 12px; height: 12px; vertical-align: -2px; }
+.role-terms .nw { white-space: nowrap; }
+.fpill { display: inline-block; padding: 0 6px; border-radius: 5px; font: 500 12px/1.55 var(--mono); }
+.fpill-kept { border: 1.5px solid var(--ok); color: var(--ok-ink); background: #fff; }
+.fpill-run { background: var(--eng); color: #fff; }
 
 /* fade in on scroll (from the template) */
 .fade-in { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
@@ -570,7 +594,7 @@ button { font: inherit; color: inherit; }
 .gc-task.is-off .code { background: var(--bg-soft); color: var(--faint); }
 .hud-intro { margin-top: 46px !important; }
 
-/* no privileged information: the line under the HUD */
+/* no privileged information: the line under the task-group cards */
 .no-priv {
   display: flex; align-items: flex-start; gap: 12px; max-width: 1240px; margin: 22px auto 0; padding: 14px 18px;
   border: 1px solid #bfe8df; border-radius: 12px; background: var(--dm-soft); color: #0b5d55;
@@ -727,6 +751,7 @@ button { font: inherit; color: inherit; }
   .reel-speed { display: inline-flex; }
   .role { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; }
   .role p { font-size: 15.5px; }
+  .role-terms li { grid-template-columns: minmax(0, 1fr); gap: 1px; }
   .ed-where { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 30px; }
   .ed-where-fig { width: 78%; }
   .ed-where-note { order: -1; }   /* above the small figure, so that the zoom does not cross it */
