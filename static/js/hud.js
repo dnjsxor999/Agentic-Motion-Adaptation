@@ -25,6 +25,8 @@
     { name: 'PLAN', what: 'the robot has to work out what must happen first', tasks: [
       { code: 'B1', name: 'Window and crawl', what: 'a crawl hole joins two rooms; the object must pass a window',
         ep: 'paper_sweep_4/013_papers-b1_window_crawl_s9006_claude' },
+      { code: 'B2', name: 'Blocked goal', what: 'the goal is occupied, on a table too low to reach standing',
+        ep: 'paper_sweep_4/015_papers-b2a_clear_goal_s9002_claude' },
       { code: 'B3', name: 'Blocked target', what: 'a slab rests on the target and has to come off first',
         ep: 'paper_sweep_4/018_papers-b2b_clear_access_s9001_claude' },
       { code: 'B4', name: 'Pressure plate', what: 'the target holds a door open; a substitute must replace it',

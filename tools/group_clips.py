@@ -43,6 +43,8 @@ FOVY = 40                        # the HUD's field of view
 #   was when it jumps or opens; ('trail', object, seconds) draws the path the object took over the last seconds on the
 #   table; ('trail3d', object, seconds) a short streak behind a flying object.
 # hide: geom names (prefixes) not drawn, e.g. a ceiling the camera would look through.
+# floor='light_gray': the floor drawn in the plain light grey of B1 and B5 (B4's rooms have a wood floor; the HUD draws
+#   its own light floor for every scene).
 CLIPS = {
     'track': [
         dict(code='A1', name='Teleporting target', what='the target jumps as the hand closes in',
@@ -65,6 +67,9 @@ CLIPS = {
         dict(code='B1', name='Window and crawl', what='the robot crawls through the hole',
              ep='paper_sweep_4/013_papers-b1_window_crawl_s9006_claude', t=(566.2, 574.3), speed=3,
              cam=dict(look=(0.45, 1.4, 0.35), dist=3.4, az=-30, el=24)),
+        dict(code='B4', name='Pressure plate', what='two rooms; the target on a plate holds the door between them open',
+             ep='paper_sweep_4/022_papers-b3_pressure_plate_s9002_claude', t=(0.0, 4.0), speed=1,
+             cam=dict(look=(-0.3, 0.55, 0.3), dist=5.8, az=(250, 530), el=62, ease=False), floor='light_gray'),
         dict(code='B5', name='Gesture gates', what='the pose on the sign opens the door',
              ep='paper_sweep_4/025_papers-b4_gesture_gates_s9002_claude', t=(49.0, 52.6), speed=1,
              cam=dict(look=(-2.25, -0.05, 1.05), dist=3.3, az=172, el=14), fx=[('ghost', 'door_1')]),
@@ -134,6 +139,19 @@ class Episode:
                 g = self.regions[r['object']]['geom_id']
                 self.changes.append((r['t_wall'] - t0, g, r['to'], None))
         self.changes.sort(key=lambda c: c[0])
+
+    def light_floor(self):
+        """Draw the floor as B1 and B5 have it: their 'floor_light_gray' texture (140 grey), not reflective."""
+        m = self.m
+        g = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, 'floor')
+        mat = m.geom_matid[g] if g >= 0 else -1
+        if mat < 0:
+            return
+        m.mat_reflectance[mat] = 0.0
+        for t_id in m.mat_texid[mat]:
+            if t_id >= 0:
+                a, n = m.tex_adr[t_id], m.tex_width[t_id] * m.tex_height[t_id] * m.tex_nchannel[t_id]
+                m.tex_data[a:a + n] = 140
 
     def frame_index(self, t):
         return int(min(len(self.F) - 1, max(0, round(t * self.hz))))
@@ -316,6 +334,8 @@ def clip_frames(root, c, cache):
         cache.clear()
         cache[c['ep']] = Episode(root, c['ep'])
     ep = cache[c['ep']]
+    if c.get('floor') == 'light_gray':
+        ep.light_floor()
     rend = Renderer(ep, c.get('hide', ()))
     t0, t1 = c['t']
     n = max(1, round((t1 - t0) / c['speed'] * FPS))
@@ -422,6 +442,8 @@ def main():
         c = [c for g in CLIPS.values() for c in g if c['code'] == base][int(nth or 0)]
         os.makedirs(scratch, exist_ok=True)
         ep = Episode(root, c['ep'])
+        if c.get('floor') == 'light_gray':
+            ep.light_floor()
         rend = Renderer(ep, c.get('hide', ()))
         t0, t1 = c['t']
         fx = c.get('fx', [])

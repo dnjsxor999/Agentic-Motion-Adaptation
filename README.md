@@ -27,8 +27,7 @@ Sections, top to bottom:
    what changes in their scenes, with the task on screen named in the corner and its chip lit; what changes; the
    tasks, whose chips open their replays), a note that no privileged information is used, then the pipeline HUD
    (`dnjsxor999.github.io/sprout-sim-hud`) embedded with `?embed=1` (no episode picker, Record or Connect), scaled to the
-   page, with the paper's tasks in a list beside it (TRACK A1-A4, PLAN B1 and B3-B5, FAST C1-C6; B2 has no recorded
-   replay yet).
+   page, with the paper's tasks in a list beside it (TRACK A1-A4, PLAN B1-B5, FAST C1-C6).
 8. **Results**: the problem, then three findings, each a takeaway above a chart: task success (Table I: all 150
    episodes, or per task by group, warm or cold baselines), silent re-editing and the two ablations (Table IV), and
    anticipation against target speed (Fig. 4). Charts grow in when scrolled into view, have tooltips, and a table view.

@@ -51,18 +51,26 @@
    "what": "the robot crawls through the hole"
   },
   {
+   "code": "B4",
+   "name": "Pressure plate",
+   "start": 6.48,
+   "end": 10.16,
+   "speed": 1,
+   "what": "two rooms; the target on a plate holds the door between them open"
+  },
+  {
    "code": "B5",
    "name": "Gesture gates",
-   "start": 6.48,
-   "end": 9.76,
+   "start": 10.16,
+   "end": 13.44,
    "speed": 1,
    "what": "the pose on the sign opens the door"
   },
   {
    "code": "B5",
    "name": "Gesture gates",
-   "start": 9.76,
-   "end": 12.8,
+   "start": 13.44,
+   "end": 16.48,
    "speed": 3,
    "what": "through the open door, hand still raised"
   }
