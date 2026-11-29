@@ -586,6 +586,12 @@ button { font: inherit; color: inherit; }
 .r-h { margin: 8px 0 0; font: 700 clamp(20px, 2.1vw, 24px)/1.3 var(--sans); letter-spacing: -.01em; color: var(--ink); }
 .r-p { margin: 12px 0 0; font: 400 18px/1.65 var(--serif); color: var(--ink-2); }
 .r-p em { font-style: italic; color: var(--ink); }
+/* the key sentences of a takeaway: darker, on Sprout's yellow, as if marked with a highlighter */
+.r-p b {
+  font-weight: 600; color: var(--ink); padding: 0 .06em;
+  background: linear-gradient(transparent 60%, var(--sprout-soft) 60%, var(--sprout-soft) 94%, transparent 94%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
 .r-nodata .r-card { display: none; }
 
 .r-card {

@@ -9,7 +9,7 @@ Sections, top to bottom:
 2. **Highlights**: a one-minute reel cut from the real-robot clips (the banana snatch, the ball maze, the crawl and the
    moving plate), muted and playing while in view, with a speed badge burned in (×2 on yellow where sped up, ×1 where
    real time) and a chapter bar below it (one tab per task: a click jumps there).
-3. **ADLIB on a real humanoid**: five tasks in a list, the selected one's video beside it (two takes for the banana and
+3. **Full videos of ADLIB on a real humanoid**: five tasks in a list, the selected one's video beside it (two takes for the banana and
    the ball maze), with a playback-speed switch (the three loco-manipulation clips start at 2×, the others at 1×). The
    clips are muted, so they start on their own when in view.
 4. **Overview**: three sentences, then the figure's three blocks in a line each, in their colours (LLM: decides what;
@@ -70,10 +70,10 @@ frame; `?method=paper` opens the figure with its animation off.
 
 ## Deploy (GitHub Pages)
 
-The repository is `github.com/dnjsxor999/Agentic-Motion-Execution`, branch `main`.
+The repository is `github.com/dnjsxor999/Agentic-Motion-Adaptation`, branch `main`.
 
 1. Repository **Settings → Pages → Build and deployment → Source: Deploy from a branch, Branch: `main`, folder `/ (root)`**.
-   The page is then at `https://dnjsxor999.github.io/Agentic-Motion-Execution/`, about a minute after each push.
+   The page is then at `https://dnjsxor999.github.io/Agentic-Motion-Adaptation/`, about a minute after each push.
 2. The link preview (`og:url`, `og:image`, `twitter:image` in `index.html`) uses that full address, since social sites
    ignore relative ones. GitHub Pages does not redirect a renamed repository's old address: if the repository is
    renamed (or the page gets its own domain), change those three tags, and rename before the link is shared.

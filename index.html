@@ -12,16 +12,16 @@
   <!-- full addresses: link previews ignore relative ones. Change all three if the repository is renamed (GitHub Pages
        does not redirect the old address) or the page moves to its own domain. -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://dnjsxor999.github.io/Agentic-Motion-Execution/">
+  <meta property="og:url" content="https://dnjsxor999.github.io/Agentic-Motion-Adaptation/">
   <meta property="og:title" content="ADLIB: Agentic Motion Adaptation with On-Demand Reasoning">
   <meta property="og:description" content="The LLM decides what. A fast decision model decides how, and re-edits the motion in flight.">
-  <meta property="og:image" content="https://dnjsxor999.github.io/Agentic-Motion-Execution/static/images/og.png">
+  <meta property="og:image" content="https://dnjsxor999.github.io/Agentic-Motion-Adaptation/static/images/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ADLIB: Agentic Motion Adaptation with On-Demand Reasoning">
   <meta name="twitter:description" content="The LLM decides what. A fast decision model decides how, and re-edits the motion in flight.">
-  <meta name="twitter:image" content="https://dnjsxor999.github.io/Agentic-Motion-Execution/static/images/og.png">
+  <meta name="twitter:image" content="https://dnjsxor999.github.io/Agentic-Motion-Adaptation/static/images/og.png">
   <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
 
   <!-- Fonts: Inter for the interface and the figure, Source Serif 4 for prose, JetBrains Mono for data -->
@@ -109,7 +109,7 @@
 <!-- ══════════ REAL-ROBOT EXPERIMENTS ══════════ -->
 <section class="section section-tight" id="real-robot">
   <div class="wrap wrap-wide">
-    <div class="eyebrow">ADLIB on a real humanoid</div>
+    <div class="eyebrow">Full videos of ADLIB on a real humanoid</div>
 
     <div class="showcase" id="showcase">
       <div class="sc-rail" role="tablist" aria-label="Real-world tasks" id="sc-rail"></div>
@@ -269,7 +269,7 @@
         </div>
         <div class="gc-body">
           <p class="gc-tag">The target moves while the hand is on its way.</p>
-          <p class="gc-text">The geometry changes in the middle of a motion. The target jumps as a hand closes in, the placement goal jumps as the held object nears it, the target wanders off at 2&ndash;5&nbsp;cm/s, or it slides through a wall slot the reaching arm cannot follow. The motion has to stay on it, and once the arm can no longer reach, the robot has to switch hands or step.</p>
+          <p class="gc-text">The target or the goal jumps, drifts, or slides out of reach mid-motion. The motion must stay on it, or the robot must switch hands or step.</p>
           <p class="gc-change"><b>What changes</b>where the target or the goal is</p>
           <div class="gc-tasks">
             <button type="button" class="gc-task" data-hud-task="A1"><span class="code">A1</span>Teleporting target</button>
@@ -290,7 +290,7 @@
         </div>
         <div class="gc-body">
           <p class="gc-tag">Work out what has to happen first.</p>
-          <p class="gc-text">The way to the goal is blocked, and the instruction does not say how to unblock it. The only passage between two rooms is a crawl hole and the robot cannot crawl holding anything, so the object has to go over the window ledge first; a slab has to come off the target; what a pressure plate does has to be found out; a sign shows the pose that opens a door.</p>
+          <p class="gc-text">The way is blocked, and the instruction does not say how to clear it. The robot must find the step that has to come first.</p>
           <p class="gc-change"><b>What changes</b>what the robot can do next</p>
           <div class="gc-tasks">
             <button type="button" class="gc-task" data-hud-task="B1"><span class="code">B1</span>Window and crawl</button>
@@ -312,7 +312,7 @@
         </div>
         <div class="gc-body">
           <p class="gc-tag">Too fast to follow by looking.</p>
-          <p class="gc-text">Targets move faster than a look-then-react loop can follow: a named item rides a belt at up to 20&nbsp;cm/s, served balls come over a net, a balloon has to stay up for a minute, a banana swings on a string at up to 0.8&nbsp;m/s. The DM has to aim each motion at where the target will be, not where it was.</p>
+          <p class="gc-text">Belts, served balls, a falling balloon and a swinging banana move faster than a look-then-react loop. The DM must aim where the target will be.</p>
           <p class="gc-change"><b>What changes</b>where the target will be by the time the hand arrives</p>
           <div class="gc-tasks">
             <button type="button" class="gc-task" data-hud-task="C1"><span class="code">C1</span>Conveyor pick</button>
@@ -381,29 +381,28 @@
 
     <div class="r-block">
       <div class="r-kicker">The problem</div>
-      <h3 class="r-h">In a changing scene, a robot has to adapt while it moves</h3>
-      <p class="r-p">A humanoid rarely meets the scene it planned for. While a hand is on its way, the target is moved; halfway through a task, the way ahead turns out to be blocked. Most such changes call only for an adjustment of the motion under way, but within a fraction of a second. A few call for a new decision, and call for it at once. Agentic robots today handle one kind or the other. A program written in advance reacts at control rate, but only in the ways it was written to. An agent in the loop can reconsider anything, but each decision takes seconds of inference, and by the time the answer arrives the target has moved again. What both lack is a way to decide <em>when to reason</em>: to tell the two kinds of change apart while the robot is moving, and to spend the slow reasoning only on the second.</p>
+      <h3 class="r-h">When should a robot reason, in a scene that keeps changing?</h3>
+      <p class="r-p">A hand reaches for a bottle, and someone slides it aside: <b>the hand should simply follow.</b> Push it behind a wall this arm cannot reach past, and <b>the robot needs a new decision.</b> The two look alike as they happen, and most changes are of the first kind. Agentic robots today handle one or the other. A program written in advance reacts fast, but only as written. An agent in the loop can reconsider anything, but each decision takes seconds, and by then the target has moved again. <b>What both lack is a way to decide <em>when to reason</em>.</b></p>
     </div>
 
     <div class="r-block">
       <div class="r-kicker">Result 1 &middot; Task success</div>
       <h3 class="r-h">ADLIB completes 80.7% of the episodes zero-shot; the best baseline reaches 36.7% only after practice</h3>
-      <p class="r-p">ADLIB is zero-shot. It reads the instruction when the episode begins, keeps nothing from earlier episodes, and when a motion stops fitting it halts and decides again within the same episode. It completes 121 of the 150 episodes. We run the two code-generating agents, AgP and HuGo, twice each. <em>Cold</em> is a first attempt, as ADLIB&rsquo;s always is: they complete 12.7% and 6.7%. <em>Warm</em> (+) first runs the agent&rsquo;s own improvement loop on separate development seeds, 5 to 11 episodes and over an hour per task, and then freezes it: they reach 33.3% and 36.7%. Practice helps with what stays the same from one episode to the next, such as a room&rsquo;s layout or a grasp that works. It does not help with what is drawn anew in every episode, such as where the target jumps or how the maze runs, and that is what makes a scene a changing one.</p>
+      <p class="r-p"><b>Zero-shot, ADLIB completes 121 of the 150 episodes.</b> It reads the instruction when the episode begins, keeps nothing from earlier episodes, and when a motion stops fitting, it halts and decides again within the same episode. The code-generating agents AgP and HuGo complete 12.7% and 6.7% on a first attempt (<em>cold</em>, as ADLIB&rsquo;s always is), and 33.3% and 36.7% after their own improvement loop (<em>warm</em>, +: 5 to 11 practice episodes on separate seeds, over an hour per task). <b>Practice helps with what stays the same across episodes, such as a room&rsquo;s layout. It cannot help with what is drawn anew every time, such as where the target jumps, and that is what makes a scene a changing one.</b></p>
     </div>
     <figure class="r-card" id="r-success"></figure>
 
     <div class="r-block">
       <div class="r-kicker">Result 2 &middot; Silent re-editing</div>
-      <h3 class="r-h">Most of the gain comes from silent re-editing; rethinking covers what no edit can fix</h3>
-      <p class="r-p">While a motion runs, the DM either re-edits it in place or halts it and asks the LLM to rethink. It handles 79% of the changes in TRACK, 66% in PLAN and 98% in FAST by itself. Each of these re-edits is an LLM call that was not needed: an answer from the LLM takes a median of 6.5&nbsp;s, so the 36 re-edits of a FAST episode would add about four minutes of waiting to episodes that take under three.</p>
-      <p class="r-p">Switching silent re-editing off, so that the DM still watches but every change goes to the LLM, drops success from 80.7% to 39.3%, the level of the best baseline, and the LLM is called 2.6 times as often. The loss is where targets move: TRACK falls from 82.5% to 32.5% and FAST from 73.3% to 8.3%, because the target has moved again by the time the LLM answers. Switching rethinking off instead costs 22 points, most of them in PLAN (88.0% to 44.0%), where a missing prerequisite often shows up exactly when a motion cannot proceed. Re-editing keeps the robot on a moving target; rethinking is needed where no edit can help.</p>
+      <h3 class="r-h">Most changes must never reach the LLM</h3>
+      <p class="r-p"><b>The DM absorbs most changes itself,</b> re-editing the running motion: 79% of them in TRACK, 66% in PLAN, 98% in FAST. Sent to the LLM instead, each would cost a median 6.5&nbsp;s; a FAST episode&rsquo;s 36 re-edits alone would add four minutes to an episode that takes under three. <b>Switch silent re-editing off, and ADLIB falls to the baselines&rsquo; level:</b> 80.7% to 39.3%, with 2.6&times; the LLM calls. TRACK drops to 32.5% and FAST to 8.3%, because the target moves again before the LLM answers. <b>Rethinking remains essential where no edit can help:</b> without it, PLAN halves, from 88% to 44%.</p>
     </div>
     <figure class="r-card" id="r-routing"></figure>
 
     <div class="r-block">
       <div class="r-kicker">Result 3 &middot; Anticipation</div>
-      <h3 class="r-h">Above about 5&nbsp;cm/s, the DM has to anticipate</h3>
-      <p class="r-p">The DM looks about every 0.25&nbsp;s, and the open fingers leave about a centimeter of slack, so a target moving faster than about 4&ndash;8&nbsp;cm/s is already elsewhere when the hand closes. We rerun A3 with the target driven at constant speeds from 0 to 20&nbsp;cm/s. Without anticipation, capture is reliable up to 5&nbsp;cm/s and gone by 20&nbsp;cm/s, and the lag at closure grows in proportion to speed. Asked to anticipate, the DM places the goal where the target will be: the lag stays near 1&nbsp;cm up to 15&nbsp;cm/s, and every capture up to 15&nbsp;cm/s succeeds. This is what puts the FAST tasks, from the conveyor belt to the swinging banana, within reach of the same loop.</p>
+      <h3 class="r-h">Above 5&nbsp;cm/s, reacting falls behind; anticipation catches every target up to 15&nbsp;cm/s</h3>
+      <p class="r-p"><b>A DM that only reacts cannot keep up with fast targets.</b> It looks every 0.25&nbsp;s and the open fingers leave about 1&nbsp;cm of slack, so above about 5&nbsp;cm/s the target has moved on by the time the hand closes: at 15&nbsp;cm/s, reacting alone captures 20%. <b>Aimed at where the target will be, the same loop keeps the lag near 1&nbsp;cm and captures every target up to 15&nbsp;cm/s.</b> This is what puts the FAST tasks, from the conveyor to the swinging banana, within reach.</p>
     </div>
     <figure class="r-card" id="r-speed"></figure>
   </div>

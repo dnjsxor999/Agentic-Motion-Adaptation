@@ -23,13 +23,13 @@
     'HuGo': { c: C.hugoCold, run: 'cold' }, 'HuGo+': { c: C.hugo, run: 'warm' }
   };
   var GROUP_NOTE = {
-    TRACK: 'HuGo+ is the strongest baseline here: its program moves the hand toward the detected box fifty times a ' +
-      'second, so it follows a jumping or drifting target without thinking (A1–A3). When the target slides out ' +
-      'of the arm’s reach (A4), it keeps sending the same hand.',
-    PLAN: 'AgP+ is the strongest baseline here: in a still scene with enough time, it reasons its way through ' +
-      'B3–B5. HuGo+’s program looks at no image while it runs, so it cannot read the sign of B5 (0 of 10).',
-    FAST: 'This group needs both abilities at once. AgP+ aims each move at where the target was when it last looked ' +
-      '(11.7%); HuGo+ cannot read the maze of C2 (0 of 10) and completes 33.3%. ADLIB completes 73.3%.'
+    TRACK: 'HuGo+ is the strongest baseline here: its program steers the hand toward the detected box 50 times a ' +
+      'second, so it follows a jumping or drifting target (A1–A3), but keeps sending the same hand when the target ' +
+      'slides out of reach (A4).',
+    PLAN: 'AgP+ is the strongest baseline here: in a still scene with time to think, it reasons through B3–B5. ' +
+      'HuGo+’s program looks at no image while it runs, so it cannot read the sign of B5 (0 of 10).',
+    FAST: 'This group needs both at once. AgP+ aims where the target was at its last look (11.7%); HuGo+ cannot read ' +
+      'the maze of C2 (0 of 10) and completes 33.3%. ADLIB completes 73.3%.'
   };
   var D;
 
@@ -296,10 +296,9 @@
       var W = Math.max(300, ui.body.clientWidth), narrow = W < 620;
       ui.sub.textContent = '15 tasks × 10 seeds, judged by the environment. Bars: share of episodes completed; whiskers: 95% intervals.';
       legendItems(ui.legend, []);
-      ui.cap.textContent = 'Cold is a first attempt; ADLIB is always cold. Warm (+) first runs the baseline’s own ' +
-        'improvement loop on development seeds that are not used for evaluation, then freezes it; that practice is not ' +
-        'counted in any episode. The two baselines use the same language model, sensors, controllers, seeds and time ' +
-        'limits as ADLIB.';
+      ui.cap.textContent = 'Cold: a first attempt; ADLIB is always cold. Warm (+): after the baseline’s own improvement ' +
+        'loop on separate development seeds, then frozen; that practice is not counted. Same language model, sensors, ' +
+        'controllers, seeds and time limits as ADLIB.';
       var labW = narrow ? 58 : 238, valW = narrow ? 58 : 150, x0 = labW + 10, x1 = W - valW;
       var x = lin(0, 100, x0, x1);
       var layout = [
@@ -409,8 +408,8 @@
     var A = [['ADLIB', 'ADLIB', C.adlib], ['no_reedit', 'without silent re-editing', C.noReedit],
       ['no_rethink', 'without rethinking', C.noRethink]];
     ui.sub.textContent = 'Per episode, on the same ten seeds as above.';
-    ui.cap.textContent = 'Without silent re-editing, the DM still watches and can stop a motion, but every change goes ' +
-      'to the LLM. Without rethinking, the DM keeps editing, and a motion that no longer fits simply fails.';
+    ui.cap.textContent = 'Without silent re-editing: the DM still watches, but every change goes to the LLM. ' +
+      'Without rethinking: the DM keeps editing, and a motion that no longer fits simply fails.';
     var rows = G.map(function (g) {
       var r = D.routing[g];
       return { cells: [g, String(r.reedits), String(r.rethinks), r.handled_pct + '%'] };
@@ -524,9 +523,8 @@
     var SER = [['anticipating', 'anticipating', C.antic], ['non_anticipating', 'not anticipating', C.naive]];
     ui.sub.textContent = 'A3, the target driven at a constant speed; ' + D.speed.seeds_per_point + ' seeds per point.';
     legendItems(ui.legend, SER.map(function (s) { return { c: s[2], t: 'DM ' + s[1], line: true }; }));
-    ui.cap.textContent = 'Lag at closure: the distance between the grasp point and the target when the fingers close. ' +
-      'Shaded: 4–8 cm/s, where a target moves farther between two looks of the DM (about 0.25 s apart) than the ' +
-      'slack the open fingers leave (about 1 cm).';
+    ui.cap.textContent = 'Lag: the distance from the grasp point to the target when the fingers close. Shaded, ' +
+      '4–8 cm/s: the target moves farther between two looks of the DM (about 0.25 s) than the fingers’ slack (about 1 cm).';
     tableFrom(ui.table, ['Target speed (cm/s)', 'Captured, anticipating', 'Captured, not anticipating',
       'Lag at closure, anticipating (cm)', 'Lag at closure, not anticipating (cm)'], V.map(function (v, i) {
       return { cells: [String(v), D.speed.captured_pct.anticipating[i] + '%', D.speed.captured_pct.non_anticipating[i] + '%',
