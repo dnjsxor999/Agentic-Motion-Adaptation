@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ADLIB: Agentic Motion Execution with On-Demand Reasoning for Humanoid Loco-Manipulation</title>
+  <title>ADLIB: Agentic Motion Adaptation with On-Demand Reasoning for Humanoid Loco-Manipulation</title>
   <meta name="description" content="ADLIB: a language model decides what a humanoid does; a fast decision model decides how, edits each whole-body motion to the scene, and re-edits it in flight. The language model is called only when a motion no longer fits.">
   <meta name="keywords" content="humanoid, loco-manipulation, agentic control, LLM agent, motion editing, on-demand reasoning, robot learning">
   <meta name="theme-color" content="#ffffff">
@@ -13,13 +13,13 @@
        does not redirect the old address) or the page moves to its own domain. -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dnjsxor999.github.io/Agentic-Motion-Execution/">
-  <meta property="og:title" content="ADLIB: Agentic Motion Execution with On-Demand Reasoning">
+  <meta property="og:title" content="ADLIB: Agentic Motion Adaptation with On-Demand Reasoning">
   <meta property="og:description" content="The LLM decides what. A fast decision model decides how, and re-edits the motion in flight.">
   <meta property="og:image" content="https://dnjsxor999.github.io/Agentic-Motion-Execution/static/images/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ADLIB: Agentic Motion Execution with On-Demand Reasoning">
+  <meta name="twitter:title" content="ADLIB: Agentic Motion Adaptation with On-Demand Reasoning">
   <meta name="twitter:description" content="The LLM decides what. A fast decision model decides how, and re-edits the motion in flight.">
   <meta name="twitter:image" content="https://dnjsxor999.github.io/Agentic-Motion-Execution/static/images/og.png">
   <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
@@ -59,7 +59,7 @@
 <section class="hero">
   <div class="wrap">
     <h1 class="title">
-      <span class="title-line"><span class="title-name">ADLIB</span><span class="title-colon">:</span> Agentic Motion Execution</span>
+      <span class="title-line"><span class="title-name">ADLIB</span><span class="title-colon">:</span> Agentic Motion Adaptation</span>
       <span class="title-line">with On&#8209;Demand Reasoning</span>
       <span class="title-line">for Humanoid Loco&#8209;Manipulation</span>
     </h1>
@@ -78,6 +78,29 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z" fill="currentColor" stroke="none"/></svg>
         <span>GitHub</span><em>coming soon</em>
       </span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ HIGHLIGHTS: one minute of the real-robot clips (built by tools/make_highlights.py; the chapter bar is
+     drawn by static/js/highlights.js from static/data/highlights.json) ══════════ -->
+<section class="section-reel" id="highlights" aria-label="Highlights">
+  <div class="wrap wrap-wide">
+    <div class="reel" id="reel">
+      <div class="reel-video">
+        <video id="reel-video" muted playsinline loop preload="auto" poster="static/videos/highlights.jpg"
+               aria-label="One minute of ADLIB on the real robot: snatching a swinging banana, a ball-maze puzzle, crawling under a table to fetch a toy, and placing a pill bottle onto a plate that keeps moving">
+          <source src="static/videos/highlights.mp4" type="video/mp4">
+        </video>
+        <span class="reel-speed" id="reel-speed" aria-hidden="true"></span>
+        <button type="button" class="reel-toggle" id="reel-toggle" aria-label="Pause the highlights">
+          <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg>
+        </button>
+      </div>
+      <div class="reel-bar" id="reel-chapters" role="group" aria-label="Jump to a task"></div>
+      <p class="reel-note">Highlights from the real-robot runs; <b class="reel-x2">×2</b> in the corner marks the parts shown at double speed. The full video of each task is below.</p>
     </div>
   </div>
 </section>
@@ -124,6 +147,23 @@
     <p class="lede">
       ADLIB splits the control of a humanoid between two models. A language model decides <em>what</em> to do: it picks a whole-body motion from a library and binds it to what the robot sees. A fast decision model decides <em>how</em>: it edits the motion to the scene, keeps watching while it runs, re-edits it whenever the scene shifts, and calls the language model back only when the motion no longer fits.
     </p>
+
+    <!-- the three blocks of the figure below, one line each, in the figure's colours -->
+    <ul class="roles" aria-label="The three parts of ADLIB">
+      <li class="role role-llm">
+        <span class="role-tag">LLM</span>
+        <p><b class="role-what">decides what.</b> Picks the next <mark>motion</mark> from the library (reach, carry, crawl, &hellip;) and <mark>binds it</mark> to something the camera sees.</p>
+      </li>
+      <li class="role role-dm">
+        <span class="role-tag">DM</span>
+        <p><b class="role-what">decides how.</b> <mark>Edit</mark> fits the motion to the scene as it is now. <mark>Watch</mark> looks again every ~0.25&nbsp;s: re-edits the motion in flight when the scene shifts, and calls the LLM only when no edit can help.</p>
+      </li>
+      <li class="role role-eng">
+        <span class="role-tag">Execute</span>
+        <p><b class="role-what">moves the body.</b> The robot&rsquo;s own <mark>controllers</mark> play the edited motion as joint targets, 50 times a second.</p>
+      </li>
+    </ul>
+    <p class="roles-next"><a href="#method">See the three at work in the figure below&nbsp;&darr;</a></p>
   </div>
 </section>
 
@@ -166,7 +206,14 @@
 <section class="section" id="edit">
   <div class="wrap wrap-wide">
     <div class="edit-grid">
-      <div class="edit-demo-card">
+      <div class="edit-demo-card" id="edit-card">
+        <!-- where the demo sits in the method figure: a small copy of it with the DM's two panels lit (static/js/edit.js)
+             and a zoom from them down to the demo -->
+        <a class="ed-where" id="ed-where" href="#method" title="Back to the figure">
+          <span class="ed-where-fig" id="ed-where-fig" aria-hidden="true"></span>
+          <span class="ed-where-note"><b>In the figure above:</b> the DM&rsquo;s <span class="tok tok-dm">Edit</span> and <span class="tok tok-dm">Watch</span> panels. Below, the same reach, replayed up close.</span>
+        </a>
+        <svg class="ed-zoom" id="ed-zoom" aria-hidden="true" focusable="false"></svg>
         <div class="edit-demo" id="edit-demo">
           <canvas id="edit-canvas" aria-label="A recorded reach: the decision model re-edits the motion's curve while the object moves"></canvas>
           <div class="ed-hud ed-tl"><span class="ed-clock mono" id="ed-clock">t = 0.0 s</span><span class="ed-rt">real time</span></div>
@@ -189,14 +236,14 @@
         <div class="eyebrow eyebrow-left">The core of ADLIB</div>
         <h2>Edit: the motion bends to the scene</h2>
         <p class="prose">
-          A motion in the library is a curve shaped by a handful of control points. The decision model infers where those points belong in the scene in front of it: which side to come in from, how high to grip, where the goal lies. The whole-body motion is then solved around them. While the motion plays, the DM keeps looking; when the target drifts, it moves the goal and re-edits the rest of the curve in mid-reach. The hand follows the object without a pause, and the language model is not called.
+          A motion is a curve through a few control points. The DM places them in the scene: which side to come in from, where to grip. When the target drifts mid-reach, the DM re-edits the rest of the curve: no pause, no call to the LLM.
         </p>
         <div class="facts">
           <div class="fact"><b>5</b><span>re-edits in one 11 s reach</span></div>
           <div class="fact"><b>~250&nbsp;ms</b><span>per look of the DM</span></div>
           <div class="fact"><b>0</b><span>calls to the LLM meanwhile</span></div>
         </div>
-        <p class="small-note">The demo replays the recorded reach of the wandering-target task (A3, seed 9001) at its real speed: the object's track, the motion as stored, and each of the DM's edits.</p>
+        <p class="small-note">A recorded reach from the wandering-target task (A3), replayed at real speed.</p>
       </div>
     </div>
   </div>
@@ -214,7 +261,9 @@
     <div class="groups">
       <article class="gcard">
         <div class="gc-art">
-          <img src="static/images/tasks/track_a4.jpg" alt="Slot wall (A4): the target has slid through the slot to the far side of the wall, away from the reaching hand" loading="lazy">
+          <video class="gc-clip" data-group="track" muted playsinline loop preload="none" poster="static/videos/groups/track.jpg"
+                 aria-label="TRACK scenes: the target jumps (A1), the placement goal jumps (A2), the target drifts along a random path (A3) and slides through a wall slot (A4), each while the hand is on its way"><source src="static/videos/groups/track.mp4" type="video/mp4"></video>
+          <span class="gc-now" aria-hidden="true"></span>
           <span class="gc-stats"><span>4 tasks</span><span>5&ndash;6 min each</span></span>
           <div class="gc-name"><small>Group A</small>TRACK</div>
         </div>
@@ -233,7 +282,9 @@
 
       <article class="gcard">
         <div class="gc-art">
-          <img src="static/images/tasks/plan_b1.jpg" alt="Window and crawl (B1): the object waits on the window ledge while the robot crawls through the hole" loading="lazy">
+          <video class="gc-clip" data-group="plan" muted playsinline loop preload="none" poster="static/videos/groups/plan.jpg"
+                 aria-label="PLAN scenes: a view around the two rooms of the window-and-crawl task (B1), the robot crawling through the hole, and the gesture gates (B5)"><source src="static/videos/groups/plan.mp4" type="video/mp4"></video>
+          <span class="gc-now" aria-hidden="true"></span>
           <span class="gc-stats"><span>5 tasks</span><span>10&ndash;50 min each</span></span>
           <div class="gc-name"><small>Group B</small>PLAN</div>
         </div>
@@ -253,7 +304,9 @@
 
       <article class="gcard">
         <div class="gc-art">
-          <img src="static/images/tasks/fast_c6.jpg" alt="Swinging banana (C6): the robot reaches for a banana that swings on a string" loading="lazy">
+          <video class="gc-clip" data-group="fast" muted playsinline loop preload="none" poster="static/videos/groups/fast.jpg"
+                 aria-label="FAST scenes: a banana swinging on a string (C6), items riding a conveyor (C1), the ball maze (C2), a balloon falling (C3), and a served ball flying in (C4)"><source src="static/videos/groups/fast.mp4" type="video/mp4"></video>
+          <span class="gc-now" aria-hidden="true"></span>
           <span class="gc-stats"><span>6 tasks</span><span>5 min each</span></span>
           <div class="gc-name"><small>Group C</small>FAST</div>
         </div>
@@ -400,10 +453,12 @@
 </div>
 
 <script src="static/js/main.js"></script>
+<script src="static/js/highlights.js"></script>
 <script src="static/js/showcase.js"></script>
 <script src="static/js/method.js"></script>
 <script src="static/js/edit.js"></script>
 <script src="static/js/hud.js"></script>
+<script src="static/js/groups.js"></script>
 <script src="static/js/results.js"></script>
 </body>
 </html>

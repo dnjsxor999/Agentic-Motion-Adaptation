@@ -1,0 +1,113 @@
+{
+ "duration": 59.4,
+ "chapters": [
+  {
+   "name": "Snatch swinging banana",
+   "start": 0.0,
+   "end": 4.75,
+   "speeds": [
+    1
+   ]
+  },
+  {
+   "name": "Balance ball maze puzzle",
+   "start": 4.75,
+   "end": 22.25,
+   "speeds": [
+    1
+   ]
+  },
+  {
+   "name": "Crawl and grasp",
+   "start": 22.25,
+   "end": 38.95,
+   "speeds": [
+    2,
+    1
+   ]
+  },
+  {
+   "name": "Moving plate",
+   "start": 38.95,
+   "end": 59.4,
+   "speeds": [
+    2,
+    1
+   ]
+  }
+ ],
+ "cuts": [
+  {
+   "task": "Snatch swinging banana",
+   "start": 0.0,
+   "end": 4.75,
+   "speed": 1,
+   "source": "snatch_banana_2.MOV",
+   "in": "1:51",
+   "out": "1:56"
+  },
+  {
+   "task": "Balance ball maze puzzle",
+   "start": 4.75,
+   "end": 22.25,
+   "speed": 1,
+   "source": "ball_maze_2.MOV",
+   "in": "1:58",
+   "out": "2:16"
+  },
+  {
+   "task": "Crawl and grasp",
+   "start": 22.25,
+   "end": 30.3,
+   "speed": 2,
+   "source": "loco_manipulation_crawl_and_grasp.mov",
+   "in": "0:55",
+   "out": "1:12"
+  },
+  {
+   "task": "Crawl and grasp",
+   "start": 30.3,
+   "end": 34.4,
+   "speed": 2,
+   "source": "loco_manipulation_crawl_and_grasp.mov",
+   "in": "3:17",
+   "out": "3:26"
+  },
+  {
+   "task": "Crawl and grasp",
+   "start": 34.4,
+   "end": 38.95,
+   "speed": 1,
+   "source": "loco_manipulation_crawl_and_grasp.mov",
+   "in": "4:20",
+   "out": "4:25"
+  },
+  {
+   "task": "Moving plate",
+   "start": 38.95,
+   "end": 44.0,
+   "speed": 2,
+   "source": "loco_manipulation_moving_target.MOV",
+   "in": "0:13",
+   "out": "0:24"
+  },
+  {
+   "task": "Moving plate",
+   "start": 44.0,
+   "end": 52.6,
+   "speed": 2,
+   "source": "loco_manipulation_moving_target.MOV",
+   "in": "0:45",
+   "out": "1:03"
+  },
+  {
+   "task": "Moving plate",
+   "start": 52.6,
+   "end": 59.4,
+   "speed": 1,
+   "source": "loco_manipulation_moving_target.MOV",
+   "in": "1:13",
+   "out": "1:20"
+  }
+ ]
+}

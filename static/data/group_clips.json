@@ -1,0 +1,112 @@
+{
+ "track": [
+  {
+   "code": "A1",
+   "name": "Teleporting target",
+   "start": 0.0,
+   "end": 2.52,
+   "speed": 1,
+   "what": "the target jumps as the hand closes in"
+  },
+  {
+   "code": "A2",
+   "name": "Moving goal",
+   "start": 2.52,
+   "end": 5.4,
+   "speed": 1,
+   "what": "the goal jumps as the object nears it"
+  },
+  {
+   "code": "A3",
+   "name": "Wandering target",
+   "start": 5.4,
+   "end": 8.08,
+   "speed": 2,
+   "what": "the target drifts along a random path"
+  },
+  {
+   "code": "A4",
+   "name": "Slot wall",
+   "start": 8.08,
+   "end": 11.72,
+   "speed": 1,
+   "what": "the target slides through the wall slot"
+  }
+ ],
+ "plan": [
+  {
+   "code": "B1",
+   "name": "Window and crawl",
+   "start": 0.0,
+   "end": 4.12,
+   "speed": 1,
+   "what": "two rooms joined by a window and a crawl hole"
+  },
+  {
+   "code": "B1",
+   "name": "Window and crawl",
+   "start": 4.12,
+   "end": 6.48,
+   "speed": 3,
+   "what": "the robot crawls through the hole"
+  },
+  {
+   "code": "B5",
+   "name": "Gesture gates",
+   "start": 6.48,
+   "end": 9.76,
+   "speed": 1,
+   "what": "the pose on the sign opens the door"
+  },
+  {
+   "code": "B5",
+   "name": "Gesture gates",
+   "start": 9.76,
+   "end": 12.8,
+   "speed": 3,
+   "what": "through the open door, hand still raised"
+  }
+ ],
+ "fast": [
+  {
+   "code": "C1",
+   "name": "Conveyor pick",
+   "start": 0.0,
+   "end": 2.12,
+   "speed": 1,
+   "what": "items stream past at 20 cm/s"
+  },
+  {
+   "code": "C2",
+   "name": "Ball maze",
+   "start": 2.12,
+   "end": 4.6,
+   "speed": 1,
+   "what": "the ball rolls as the board tilts"
+  },
+  {
+   "code": "C3",
+   "name": "Balloon keep-up",
+   "start": 4.6,
+   "end": 6.88,
+   "speed": 1,
+   "what": "the balloon keeps coming down"
+  },
+  {
+   "code": "C4",
+   "name": "Paddle return",
+   "start": 6.88,
+   "end": 8.76,
+   "speed": 1,
+   "what": "a served ball flies in"
+  },
+  {
+   "code": "C6",
+   "name": "Swinging banana",
+   "start": 8.76,
+   "end": 11.6,
+   "speed": 1,
+   "what": "the banana swings on its string"
+  }
+ ]
+}

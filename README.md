@@ -1,30 +1,36 @@
 # ADLIB project page
 
-The project page of *ADLIB: Agentic Motion Execution with On-Demand Reasoning for Humanoid Loco-Manipulation*
+The project page of *ADLIB: Agentic Motion Adaptation with On-Demand Reasoning for Humanoid Loco-Manipulation*
 (Georgia Institute of Technology). A static site: no build step, any static host serves it as it is.
 
 Sections, top to bottom:
 
 1. **Title, authors, links** (Paper and GitHub marked *coming soon*).
-2. **ADLIB on a real humanoid**: five tasks in a list, the selected one's video beside it (two takes for the banana and
+2. **Highlights**: a one-minute reel cut from the real-robot clips (the banana snatch, the ball maze, the crawl and the
+   moving plate), muted and playing while in view, with a speed badge burned in (×2 on yellow where sped up, ×1 where
+   real time) and a chapter bar below it (one tab per task: a click jumps there).
+3. **ADLIB on a real humanoid**: five tasks in a list, the selected one's video beside it (two takes for the banana and
    the ball maze), with a playback-speed switch (the three loco-manipulation clips start at 2×, the others at 1×). The
    clips are muted, so they start on their own when in view.
-3. **Overview**: three sentences.
-4. **Method**: Figure 1 (window-and-crawl variant), animated in eight steps (~53 s, looping; `PACE` in `method.js`
+4. **Overview**: three sentences, then the figure's three blocks in a line each, in their colours (LLM: decides what;
+   DM: decides how, Edit and Watch; Execute: the robot's controllers).
+5. **Method**: Figure 1 (window-and-crawl variant), animated in eight steps (~53 s, looping; `PACE` in `method.js`
    sets the speed) in the style of the pipeline HUD: the acting block lights up, messages travel the arrows as dots,
    the Edit panel's confidence and curve draw themselves, the Watch panel re-edits, and a playhead runs the timeline of
    the recorded A3 episode in sync. The **Animation** switch turns it off: the figure as in the paper.
-5. **Edit**: a canvas replays the recorded A3 reach at its real speed: the motion as stored, the DM's edit, the five
-   re-edits that follow the moving object, and the catch.
-6. **Playable sim tasks in changing scenes**: three cards introduce the task groups (TRACK, PLAN, FAST: what changes,
-   the tasks; a task's chip opens its replay), then the pipeline HUD (`dnjsxor999.github.io/sprout-sim-hud`) embedded
+6. **Edit**: a small copy of the figure with the DM's Edit and Watch panels lit and a zoom from them to a canvas that
+   replays the recorded A3 reach at its real speed: the motion as stored, the DM's edit, the five re-edits that follow
+   the moving object, and the catch.
+7. **Playable sim tasks in changing scenes**: three cards introduce the task groups (TRACK, PLAN, FAST: a looping clip of
+   what changes in their scenes, with the task on screen named in the corner and its chip lit; what changes; the
+   tasks, whose chips open their replays), then the pipeline HUD (`dnjsxor999.github.io/sprout-sim-hud`) embedded
    with `?embed=1` (no episode picker, Record or Connect), scaled to the page, with the paper's tasks in a list beside it
    (TRACK A1-A4, PLAN B1 and B3-B5, FAST C1-C6; B2 has no recorded replay yet), and a note that no privileged
    information is used.
-7. **Results**: the problem, then three findings, each a takeaway above a chart: task success (Table I: all 150
+8. **Results**: the problem, then three findings, each a takeaway above a chart: task success (Table I: all 150
    episodes, or per task by group, warm or cold baselines), silent re-editing and the two ablations (Table IV), and
    anticipation against target speed (Fig. 4). Charts grow in when scrolled into view, have tooltips, and a table view.
-8. **Citation**: coming soon.
+9. **Citation**: coming soon.
 
 ## Files
 
@@ -32,18 +38,22 @@ Sections, top to bottom:
 index.html                  the page
 static/css/style.css        all styles (tokens on :root: the HUD's actor colours, Sprout's yellow)
 static/js/main.js           top bar, section links, PDF viewer and BibTeX copy (from the template), fade-in
+static/js/highlights.js     the highlight reel: play while in view, the chapter bar (from static/data/highlights.json)
 static/js/showcase.js       the real-robot videos: TASKS at the top of the file (names, texts, files)
 static/js/method.js         the figure's animation: STEPS at the top (what lights, what travels, the captions)
-static/js/edit.js           the Edit demo (canvas)
+static/js/edit.js           the Edit demo (canvas), and the small copy of the figure above it
 static/js/hud.js            the HUD embed: GROUPS at the top (task names and the episode shown for each)
+static/js/groups.js         the task-group cards' clips: play while in view, name the task on screen, light its chip
 static/js/results.js        the Results charts (SVG, no library), drawn from static/data/results.json
 static/figure/method.svg    the figure (built by ADLIB-figures/src/site_figure.py) and its pictures (img/)
 static/data/edit_demo.json  the recorded reach for the Edit demo (built by tools/edit_demo_data.py)
 static/data/results.json    the numbers of Table I, Table IV and Fig. 4 (built by tools/results_data.py)
-static/videos/              the clips (H.264, no sound) and their posters (built by tools/encode_videos.sh)
-static/images/              favicon, og.png (the link preview, built from tools/og.html), tasks/ (the group cards:
-                            A4 rendered from its replay with MuJoCo, B1 and C6 from the paper's figures/sim)
-tools/                      the scripts that build the above
+static/data/highlights.json the reel's chapters and cuts, in reel seconds (built by tools/make_highlights.py)
+static/data/group_clips.json  the cards' clips: which task is on screen when (built by tools/group_clips.py)
+static/videos/              the real-robot clips (H.264, no sound) and their posters (built by tools/encode_videos.sh),
+                            highlights.mp4 (tools/make_highlights.py), groups/ (the cards' clips, tools/group_clips.py)
+static/images/              favicon, og.png (the link preview, built from tools/og.html)
+tools/                      the scripts that build the above (tools/reel/: the reel's speed badges)
 ```
 
 ## Preview locally
@@ -74,6 +84,10 @@ have it for the embedded replays to hide the picker, Record and Connect.
 ## Change things
 
 * **A task's replay**: `static/js/hud.js`, `GROUPS` → `ep` is the episode id as in the HUD's `episodes/index.json`.
+* **The highlight reel**: `python3 tools/make_highlights.py [/path/to/Agentic_Motion_Control_Real_Exps]`. Its cuts
+  (task, file, in, out, speed) are in `CUTS` at the top; the reel, its poster and the chapters are rebuilt together.
+* **The cards' clips**: `MUJOCO_GL=egl ~/sprout-sim/.venv/bin/python tools/group_clips.py ~/sprout-sim-hud/episodes`
+  renders them from the HUD's recorded episodes (the list of sub-clips is at the top of the script).
 * **Videos**: `tools/encode_videos.sh <folder> [name ...]` (the list of clips, poster times and end times is in the
   script; the moving plate ends at 2:08 and the hand-over at 1:57); the texts and starting speeds are in
   `static/js/showcase.js`.

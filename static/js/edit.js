@@ -415,3 +415,71 @@
     requestAnimationFrame(frame);
   }
 })();
+
+/* Where the demo sits in the method figure: a small second copy of the figure above the demo, everything veiled but the
+   DM's Edit and Watch panels (the two pictures the demo replays), and a zoom from those panels down to the demo. */
+(function () {
+  'use strict';
+
+  var link = document.getElementById('ed-where'), host = document.getElementById('ed-where-fig');
+  var zoom = document.getElementById('ed-zoom'), card = document.getElementById('edit-card');
+  var demo = document.getElementById('edit-demo');
+  if (!link || !host || !zoom || !card || !demo || !window.fetch) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var PANELS = ['dm-edit-panel', 'dm-watch'], PAD = 2.5, BOTTOM = 163;   // figure units; the timeline below is left out
+  var hl = null;
+
+  fetch('static/figure/method.svg').then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.text();
+  }).then(function (text) {
+    // the copy's ids get a prefix, so they clash with nothing in the figure above
+    host.innerHTML = text.replace(/\bid="/g, 'id="ew-').replace(/url\(#/g, 'url(#ew-').replace(/href="#/g, 'href="#ew-');
+    var svg = host.querySelector('svg');
+    if (!svg) throw new Error('no svg');
+    svg.removeAttribute('width');
+    svg.removeAttribute('height');
+    svg.setAttribute('focusable', 'false');
+    var vb = svg.viewBox.baseVal, box = null;
+    PANELS.forEach(function (id) {
+      var n = svg.querySelector('#ew-' + id);
+      if (!n) return;
+      var b = n.getBBox();
+      box = box ? { x0: Math.min(box.x0, b.x), y0: Math.min(box.y0, b.y), x1: Math.max(box.x1, b.x + b.width), y1: Math.max(box.y1, b.y + b.height) }
+                : { x0: b.x, y0: b.y, x1: b.x + b.width, y1: b.y + b.height };
+    });
+    if (!box) throw new Error('no panels');
+    var h = Math.min(vb.height, BOTTOM - vb.y);
+    svg.setAttribute('viewBox', [vb.x, vb.y, vb.width, h].join(' '));
+    var x0 = box.x0 - PAD, y0 = box.y0 - PAD, x1 = box.x1 + PAD, y1 = box.y1 + PAD;
+    var veil = document.createElementNS(NS, 'path');
+    veil.setAttribute('class', 'ew-veil');
+    veil.setAttribute('fill-rule', 'evenodd');
+    veil.setAttribute('d', 'M' + vb.x + ' ' + vb.y + 'h' + vb.width + 'v' + h + 'h' + (-vb.width) + 'Z' +
+      'M' + x0 + ' ' + y0 + 'V' + y1 + 'H' + x1 + 'V' + y0 + 'Z');
+    svg.appendChild(veil);
+    hl = document.createElementNS(NS, 'rect');
+    hl.setAttribute('class', 'ew-hl');
+    [['x', x0], ['y', y0], ['width', x1 - x0], ['height', y1 - y0], ['rx', 3]].forEach(function (a) { hl.setAttribute(a[0], a[1]); });
+    svg.appendChild(hl);
+    draw();
+  }).catch(function () { link.hidden = true; zoom.hidden = true; });
+
+  // the zoom: from the lit panels' lower corners to the demo's upper corners
+  function draw() {
+    if (!hl) return;
+    var c = card.getBoundingClientRect(), r = hl.getBoundingClientRect(), d = demo.getBoundingClientRect();
+    if (!c.width || !r.width) return;
+    var f = function (v) { return Math.round(v * 10) / 10; };
+    var ax = f(r.left - c.left), bx = f(r.right - c.left), ay = f(r.bottom - c.top);
+    var cx = f(d.left - c.left + 1), dx = f(d.right - c.left - 1), cy = f(d.top - c.top + 1);
+    zoom.setAttribute('width', f(c.width));
+    zoom.setAttribute('height', f(c.height));
+    zoom.setAttribute('viewBox', '0 0 ' + f(c.width) + ' ' + f(c.height));
+    zoom.innerHTML = '<path class="ez-fill" d="M' + ax + ' ' + ay + 'L' + cx + ' ' + cy + 'H' + dx + 'L' + bx + ' ' + ay + 'Z"/>' +
+      '<path class="ez-line" d="M' + ax + ' ' + ay + 'L' + cx + ' ' + cy + 'M' + bx + ' ' + ay + 'L' + dx + ' ' + cy + '"/>';
+  }
+  window.addEventListener('resize', draw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  if ('ResizeObserver' in window) new ResizeObserver(draw).observe(card);
+})();
