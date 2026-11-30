@@ -14,21 +14,21 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# task (chapter), source file, in, out (m:ss of the source = of the clip on the page), playback speed
+# task (chapter), source file, in, out (m:ss of the source file), playback speed
 CUTS = [
+    ('Balance ball maze puzzle', 'ball_maze_take3.MOV', '0:00', '0:21.5', 1),              # take 3, whole: the ball rolls home
     ('Snatch swinging banana', 'snatch_banana_2.MOV', '1:51', '1:56', 1),                   # take 2: the snatch
-    ('Balance ball maze puzzle', 'ball_maze_2.MOV', '1:58', '2:16', 1),                     # take 2: the ball rolls home
     ('Crawl and grasp', 'loco_manipulation_crawl_and_grasp.mov', '0:55', '1:12', 2),        # crawls under the table
     ('Crawl and grasp', 'loco_manipulation_crawl_and_grasp.mov', '3:17', '3:26', 2),        # grasps the toy
     ('Crawl and grasp', 'loco_manipulation_crawl_and_grasp.mov', '4:20', '4:25', 1),        # sets it on the table
-    ('Moving plate', 'loco_manipulation_moving_target.MOV', '0:13', '0:24', 2),             # picks up the pill bottle
-    ('Moving plate', 'loco_manipulation_moving_target.MOV', '0:45', '1:03', 2),             # walks to find the person
-    ('Moving plate', 'loco_manipulation_moving_target.MOV', '1:13', '1:20', 1),             # follows the plate to place
+    ('Handheld plate', 'loco_manipulation_moving_target.MOV', '0:13', '0:24', 2),           # picks up the pill bottle
+    ('Handheld plate', 'loco_manipulation_moving_target.MOV', '0:45', '1:03', 2),           # walks to find the person
+    ('Handheld plate', 'loco_manipulation_moving_target.MOV', '1:13', '1:20', 1),           # places it on the plate
 ]
 DISSOLVE = 0.4      # s, between two cuts of one task
 DIP = 0.5           # s, between tasks (through black)
 FADE_IN, FADE_OUT = 0.3, 0.45
-POSTER_AT = 2.9     # reel s: the hand closes on the banana
+POSTER_AT = 7.0     # reel s: the board tilted, the ball in the maze's left lane
 W, H, FPS = 1280, 720, 30
 BADGE_MARGIN = 26   # px from the top and right edges
 CRF = 23            # the reel's quality: ~1 Mb/s, about 7 MB for the minute

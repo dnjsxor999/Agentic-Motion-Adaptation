@@ -6,12 +6,13 @@ The project page of *ADLIB: Agentic Motion Adaptation with On-Demand Reasoning f
 Sections, top to bottom:
 
 1. **Title, authors, links** (Paper and GitHub marked *coming soon*).
-2. **Highlights**: a one-minute reel cut from the real-robot clips (the banana snatch, the ball maze, the crawl and the
-   moving plate), muted and playing while in view, with a speed badge burned in (×2 on yellow where sped up, ×1 where
-   real time) and a chapter bar below it (one tab per task: a click jumps there).
-3. **Full videos of ADLIB on a real humanoid**: five tasks in a list, the selected one's video beside it (two takes for the banana and
-   the ball maze), with a playback-speed switch (the three loco-manipulation clips start at 2×, the others at 1×). The
-   clips are muted, so they start on their own when in view.
+2. **Highlights**: a one-minute reel cut from the real-robot clips (the ball maze, its third take shown whole; the
+   banana snatch; the crawl; the handheld plate), muted and playing while in view, with a speed badge burned in (×2 on
+   yellow where sped up, ×1 where real time) and a chapter bar below it (one tab per task: a click jumps there).
+3. **Videos of ADLIB on real hardware (Sprout Humanoid)**: five tasks in a list, the selected one's video beside it (two
+   takes for the banana and the ball maze, each starting where the run does), with a playback-speed switch (the three
+   loco-manipulation clips start at 4×, the others at 1×) and the speed in large type in the video's corner. The clips
+   are muted, so they start on their own when in view.
 4. **Overview**: three sentences, then the figure's three blocks in a line each, in their colours (LLM: decides what;
    DM: decides how, Edit and Watch; Execute: the robot's controllers), each with a short key to the figure's own terms
    and marks for that block (a_k = (m, b, h), I_t and G_t, Ground and confidence, as stored / edited, carry on /
@@ -23,7 +24,7 @@ Sections, top to bottom:
 6. **Edit**: a small copy of the figure with the DM's Edit and Watch panels lit and a zoom from them to a canvas that
    replays the recorded A3 reach at its real speed: the motion as stored, the DM's edit, the five re-edits that follow
    the moving object, and the catch.
-7. **Playable sim tasks in changing scenes**: three cards introduce the task groups (TRACK, PLAN, FAST: a looping clip of
+7. **Sim tasks in changing scenes**: three cards introduce the task groups (TRACK, PLAN, FAST: a looping clip of
    what changes in their scenes, with the task on screen named in the corner and its chip lit; what changes; the
    tasks, whose chips open their replays), a note that no privileged information is used, then the pipeline HUD
    (`dnjsxor999.github.io/sprout-sim-hud`) embedded with `?embed=1` (no episode picker, Record or Connect), scaled to the
@@ -89,9 +90,9 @@ have it for the embedded replays to hide the picker, Record and Connect.
   (task, file, in, out, speed) are in `CUTS` at the top; the reel, its poster and the chapters are rebuilt together.
 * **The cards' clips**: `MUJOCO_GL=egl ~/sprout-sim/.venv/bin/python tools/group_clips.py ~/sprout-sim-hud/episodes`
   renders them from the HUD's recorded episodes (the list of sub-clips is at the top of the script).
-* **Videos**: `tools/encode_videos.sh <folder> [name ...]` (the list of clips, poster times and end times is in the
-  script; the moving plate ends at 2:08 and the hand-over at 1:57); the texts and starting speeds are in
-  `static/js/showcase.js`.
+* **Videos**: `tools/encode_videos.sh <folder> [name ...]` (the list of clips with their start, poster and end times
+  is in the script: the banana's takes start at 0:28 and 1:25 of the recordings, the maze's at 1:50 and 1:58; the
+  handheld plate ends at 2:08 and the hand-over at 1:57); the texts and starting speeds are in `static/js/showcase.js`.
 * **The results**: when the paper's tables change, `python3 tools/results_data.py /path/to/the/paper` rewrites
   `static/data/results.json` (it checks Table I's printed rates against its counts); the takeaways are in `index.html`
   and the per-group notes in `GROUP_NOTE` at the top of `static/js/results.js`.

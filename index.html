@@ -90,7 +90,7 @@
     <div class="reel" id="reel">
       <div class="reel-video">
         <video id="reel-video" muted playsinline loop preload="auto" poster="static/videos/highlights.jpg"
-               aria-label="One minute of ADLIB on the real robot: snatching a swinging banana, a ball-maze puzzle, crawling under a table to fetch a toy, and placing a pill bottle onto a plate that keeps moving">
+               aria-label="One minute of ADLIB on the real robot: a ball-maze puzzle, snatching a swinging banana, crawling under a table to fetch a toy, and placing a pill bottle onto a plate that a person holds out">
           <source src="static/videos/highlights.mp4" type="video/mp4">
         </video>
         <span class="reel-speed" id="reel-speed" aria-hidden="true"></span>
@@ -100,7 +100,6 @@
         </button>
       </div>
       <div class="reel-bar" id="reel-chapters" role="group" aria-label="Jump to a task"></div>
-      <p class="reel-note">Highlights from the real-robot runs; <b class="reel-x2">×2</b> in the corner marks the parts shown at double speed. The full video of each task is below.</p>
     </div>
   </div>
 </section>
@@ -109,7 +108,7 @@
 <!-- ══════════ REAL-ROBOT EXPERIMENTS ══════════ -->
 <section class="section section-tight" id="real-robot">
   <div class="wrap wrap-wide">
-    <div class="eyebrow">Full videos of ADLIB on a real humanoid</div>
+    <div class="eyebrow">Videos of ADLIB on real hardware (Sprout Humanoid)</div>
 
     <div class="showcase" id="showcase">
       <div class="sc-rail" role="tablist" aria-label="Real-world tasks" id="sc-rail"></div>
@@ -131,7 +130,7 @@
         </div>
         <div class="sc-video">
           <video id="sc-video" muted playsinline loop controls preload="metadata"></video>
-          <span class="vbadge" id="sc-badge">1× · real time</span>
+          <span class="vbadge" id="sc-badge"><b class="vb-speed">1×</b></span>
         </div>
         <p class="sc-note">The Sprout humanoid. The longer clips are easier to watch at 2× or 4×.</p>
       </div>
@@ -183,7 +182,6 @@
         </div>
       </li>
     </ul>
-    <p class="roles-next"><a href="#method">See the three at work in the figure below&nbsp;&darr;</a><span>Under it, a timeline of one episode gives each of the three a lane: who is busy, and when.</span></p>
   </div>
 </section>
 
@@ -273,7 +271,7 @@
 <!-- ══════════ SIMULATION (HUD) ══════════ -->
 <section class="section section-soft" id="simulation">
   <div class="wrap wrap-xwide">
-    <h2 class="h-center">Playable sim tasks in changing scenes</h2>
+    <h2 class="h-center">Sim tasks in changing scenes</h2>
     <p class="sub-center">
       Fifteen tasks in three groups, each named for what it asks of the robot. In every task, something the first plan relied on stops being true while the robot acts, or cannot be known until the robot has looked and tried.
     </p>

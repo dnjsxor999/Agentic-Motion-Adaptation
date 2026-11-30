@@ -1,35 +1,35 @@
 {
- "duration": 59.4,
+ "duration": 62.9,
  "chapters": [
   {
-   "name": "Snatch swinging banana",
+   "name": "Balance ball maze puzzle",
    "start": 0.0,
-   "end": 4.75,
+   "end": 21.25,
    "speeds": [
     1
    ]
   },
   {
-   "name": "Balance ball maze puzzle",
-   "start": 4.75,
-   "end": 22.25,
+   "name": "Snatch swinging banana",
+   "start": 21.25,
+   "end": 25.75,
    "speeds": [
     1
    ]
   },
   {
    "name": "Crawl and grasp",
-   "start": 22.25,
-   "end": 38.95,
+   "start": 25.75,
+   "end": 42.45,
    "speeds": [
     2,
     1
    ]
   },
   {
-   "name": "Moving plate",
-   "start": 38.95,
-   "end": 59.4,
+   "name": "Handheld plate",
+   "start": 42.45,
+   "end": 62.9,
    "speeds": [
     2,
     1
@@ -38,27 +38,27 @@
  ],
  "cuts": [
   {
-   "task": "Snatch swinging banana",
+   "task": "Balance ball maze puzzle",
    "start": 0.0,
-   "end": 4.75,
+   "end": 21.25,
+   "speed": 1,
+   "source": "ball_maze_take3.MOV",
+   "in": "0:00",
+   "out": "0:21.5"
+  },
+  {
+   "task": "Snatch swinging banana",
+   "start": 21.25,
+   "end": 25.75,
    "speed": 1,
    "source": "snatch_banana_2.MOV",
    "in": "1:51",
    "out": "1:56"
   },
   {
-   "task": "Balance ball maze puzzle",
-   "start": 4.75,
-   "end": 22.25,
-   "speed": 1,
-   "source": "ball_maze_2.MOV",
-   "in": "1:58",
-   "out": "2:16"
-  },
-  {
    "task": "Crawl and grasp",
-   "start": 22.25,
-   "end": 30.3,
+   "start": 25.75,
+   "end": 33.8,
    "speed": 2,
    "source": "loco_manipulation_crawl_and_grasp.mov",
    "in": "0:55",
@@ -66,8 +66,8 @@
   },
   {
    "task": "Crawl and grasp",
-   "start": 30.3,
-   "end": 34.4,
+   "start": 33.8,
+   "end": 37.9,
    "speed": 2,
    "source": "loco_manipulation_crawl_and_grasp.mov",
    "in": "3:17",
@@ -75,35 +75,35 @@
   },
   {
    "task": "Crawl and grasp",
-   "start": 34.4,
-   "end": 38.95,
+   "start": 37.9,
+   "end": 42.45,
    "speed": 1,
    "source": "loco_manipulation_crawl_and_grasp.mov",
    "in": "4:20",
    "out": "4:25"
   },
   {
-   "task": "Moving plate",
-   "start": 38.95,
-   "end": 44.0,
+   "task": "Handheld plate",
+   "start": 42.45,
+   "end": 47.5,
    "speed": 2,
    "source": "loco_manipulation_moving_target.MOV",
    "in": "0:13",
    "out": "0:24"
   },
   {
-   "task": "Moving plate",
-   "start": 44.0,
-   "end": 52.6,
+   "task": "Handheld plate",
+   "start": 47.5,
+   "end": 56.1,
    "speed": 2,
    "source": "loco_manipulation_moving_target.MOV",
    "in": "0:45",
    "out": "1:03"
   },
   {
-   "task": "Moving plate",
-   "start": 52.6,
-   "end": 59.4,
+   "task": "Handheld plate",
+   "start": 56.1,
+   "end": 62.9,
    "speed": 1,
    "source": "loco_manipulation_moving_target.MOV",
    "in": "1:13",
