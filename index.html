@@ -87,19 +87,19 @@
      drawn by static/js/highlights.js from static/data/highlights.json) ══════════ -->
 <section class="section-reel" id="highlights" aria-label="Highlights">
   <div class="wrap wrap-wide">
-    <div class="reel" id="reel">
+    <div class="reel" data-reel="static/data/highlights.json" data-name="the highlights">
       <div class="reel-video">
-        <video id="reel-video" muted playsinline loop preload="auto" poster="static/videos/highlights.jpg"
+        <video muted playsinline loop preload="auto" poster="static/videos/highlights.jpg"
                aria-label="One minute of ADLIB on the real robot: a ball-maze puzzle, snatching a swinging banana, crawling under a table to fetch a toy, and placing a pill bottle onto a plate that a person holds out">
           <source src="static/videos/highlights.mp4" type="video/mp4">
         </video>
-        <span class="reel-speed" id="reel-speed" aria-hidden="true"></span>
-        <button type="button" class="reel-toggle" id="reel-toggle" aria-label="Pause the highlights">
+        <span class="reel-speed" aria-hidden="true"></span>
+        <button type="button" class="reel-toggle" aria-label="Pause the highlights">
           <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
           <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg>
         </button>
       </div>
-      <div class="reel-bar" id="reel-chapters" role="group" aria-label="Jump to a task"></div>
+      <div class="reel-bar" role="group" aria-label="Jump to a task"></div>
     </div>
   </div>
 </section>
@@ -348,6 +348,25 @@
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10S4.6 4.5 10 4.5 18.5 10 18.5 10 15.4 15.5 10 15.5 1.5 10 1.5 10z"/><circle cx="10" cy="10" r="2.6"/></svg>
       <span><b>No privileged information.</b> In every replay, the LLM and the DM see the scene only through the robot&rsquo;s head camera: the RGB-D image and the 3-D boxes detected in it, plus the robot&rsquo;s own state. Neither reads the simulator&rsquo;s true object poses, and the instruction never lists the steps. What the camera does not see is not perceived.</span>
     </p>
+
+    <!-- the key moment of each task, replayed from the HUD's recorded episodes (built by tools/sim_highlights.py; the
+         chapters, the task on screen and its speed come from static/data/sim_highlights.json, static/js/highlights.js) -->
+    <div class="reel reel-sim" data-reel="static/data/sim_highlights.json" data-num="letter" data-name="the task highlights">
+      <div class="eyebrow">Highlights from each task</div>
+      <div class="reel-video">
+        <video muted playsinline loop preload="none" poster="static/videos/sim_highlights.jpg"
+               aria-label="About a minute and a half of ADLIB in the fifteen simulated tasks: hands that follow a jumping target, a moving goal, a wandering target and a target sliding out of reach; an object passed through a window before a crawl, a blocker cleared off a goal, a slab lifted off a target, a pressure plate swapped, a gesture that opens a door; and a conveyor, a ball maze, a balloon, a served ball, a pan toss and a swinging banana">
+          <source src="static/videos/sim_highlights.mp4" type="video/mp4">
+        </video>
+        <span class="reel-task" aria-hidden="true"></span>
+        <span class="reel-speed" aria-hidden="true"></span>
+        <button type="button" class="reel-toggle" aria-label="Pause the task highlights">
+          <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg>
+        </button>
+      </div>
+      <div class="reel-bar" role="group" aria-label="Jump to a group of tasks"></div>
+    </div>
 
     <p class="sub-center hud-intro">
       Pick a task and watch a recorded episode in our pipeline HUD: the simulated world in 3-D, the LLM, the DM and the controllers at work, the motion library, and the timeline. Drag to orbit, scroll to zoom, scrub the time bar.
