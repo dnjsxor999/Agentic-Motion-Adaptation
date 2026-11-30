@@ -1,4 +1,4 @@
-/* Results: three findings of the paper, each a takeaway above a chart. The charts are drawn here as SVG from
+/* Results: three findings of the paper, each a takeaway, a chart, then a short explanation. The charts are drawn here as SVG from
    static/data/results.json, which tools/results_data.py reads off the paper's own sources (Table I, Table IV, Fig. 4).
    After MeMoREval's page: a chart waits until it scrolls into view, then its bars grow from the baseline and its lines
    draw; every mark has a hover and keyboard-focus tooltip; every card has a table view with all of its numbers.
@@ -23,12 +23,12 @@
     'HuGo': { c: C.hugoCold, run: 'cold' }, 'HuGo+': { c: C.hugo, run: 'warm' }
   };
   var GROUP_NOTE = {
-    TRACK: 'HuGo+ is the strongest baseline here: its program steers the hand toward the detected box 50 times a ' +
-      'second, so it follows a jumping or drifting target (A1–A3), but keeps sending the same hand when the target ' +
+    TRACK: 'HuGo+ is the strongest baseline here. Its program steers the hand toward the detected box 50 times a ' +
+      'second, so it follows a jumping or drifting target (A1–A3). But it keeps sending the same hand when the target ' +
       'slides out of reach (A4).',
-    PLAN: 'AgP+ is the strongest baseline here: in a still scene with time to think, it reasons through B3–B5. ' +
+    PLAN: 'AgP+ is the strongest baseline here. In a still scene with time to think, it reasons through B3–B5. ' +
       'HuGo+’s program looks at no image while it runs, so it cannot read the sign of B5 (0 of 10).',
-    FAST: 'This group needs both at once. AgP+ aims where the target was at its last look (11.7%); HuGo+ cannot read ' +
+    FAST: 'This group needs both at once. AgP+ aims where the target was at its last look (11.7%). HuGo+ cannot read ' +
       'the maze of C2 (0 of 10) and completes 33.3%. ADLIB completes 73.3%.'
   };
   var D;
@@ -296,13 +296,13 @@
       var W = Math.max(300, ui.body.clientWidth), narrow = W < 620;
       ui.sub.textContent = '15 tasks × 10 seeds, judged by the environment. Bars: share of episodes completed; whiskers: 95% intervals.';
       legendItems(ui.legend, []);
-      ui.cap.textContent = 'Cold: a first attempt; ADLIB is always cold. Warm (+): after the baseline’s own improvement ' +
-        'loop on separate development seeds, then frozen; that practice is not counted. Same language model, sensors, ' +
-        'controllers, seeds and time limits as ADLIB.';
+      ui.cap.textContent = 'Cold: a first attempt. ADLIB always runs cold. Warm (+): after the baseline’s own improvement ' +
+        'loop on separate development seeds, then frozen. That practice is not counted. All methods share the language ' +
+        'model, sensors, controllers, seeds and time limits.';
       var labW = narrow ? 58 : 238, valW = narrow ? 58 : 150, x0 = labW + 10, x1 = W - valW;
       var x = lin(0, 100, x0, x1);
       var layout = [
-        { head: 'First attempt (cold)' }, { m: 'ADLIB', sub: 'ours · zero-shot' }, { m: 'AgP' }, { m: 'HuGo' },
+        { head: 'First attempt (cold)' }, { m: 'ADLIB', sub: 'ours · on the fly' }, { m: 'AgP' }, { m: 'HuGo' },
         { head: 'After an improvement loop (warm)' },
         { m: 'AgP+', sub: loopText('AgP+') }, { m: 'HuGo+', sub: loopText('HuGo+') }
       ];

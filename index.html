@@ -396,34 +396,35 @@
 <section class="section" id="results">
   <div class="wrap">
     <h2 class="h-center">Results</h2>
-    <p class="sub-center">Fifteen simulated tasks, ten seeds each: 150 episodes. The simulation runs in real time and never pauses while a model thinks, and the environment judges success.</p>
+    <p class="sub-center">Fifteen simulated tasks, ten seeds each: 150 episodes. The simulation runs in real time and does not pause while a model thinks. The environment judges success.</p>
 
     <div class="r-block">
       <div class="r-kicker">The problem</div>
-      <h3 class="r-h">When should a robot reason, in a scene that keeps changing?</h3>
-      <p class="r-p">A hand reaches for a bottle, and someone slides it aside: <b>the hand should simply follow.</b> Push it behind a wall this arm cannot reach past, and <b>the robot needs a new decision.</b> The two look alike as they happen, and most changes are of the first kind. Agentic robots today handle one or the other. A program written in advance reacts fast, but only as written. An agent in the loop can reconsider anything, but each decision takes seconds, and by then the target has moved again. <b>What both lack is a way to decide <em>when to reason</em>.</b></p>
+      <h3 class="r-h">When should a robot reason in a scene that keeps changing?</h3>
+      <p class="r-p">A hand reaches for a bottle, and someone slides it aside. <b>The hand only needs to follow it.</b> If the bottle is pushed behind a wall this arm cannot reach past, <b>the robot needs a new decision.</b> The two cases look alike as they happen, and most changes are of the first kind. Agentic robots today handle one or the other. A program written in advance reacts fast, but only as written. An agent in the loop can rethink anything, but each decision takes seconds. By then the target has moved again. <b>Neither can decide <em>when</em> to reason.</b></p>
     </div>
 
+    <!-- each result: the takeaway, its chart, then a short explanation -->
     <div class="r-block">
       <div class="r-kicker">Result 1 &middot; Task success</div>
-      <h3 class="r-h">ADLIB completes 80.7% of the episodes zero-shot; the best baseline reaches 36.7% only after practice</h3>
-      <p class="r-p"><b>Zero-shot, ADLIB completes 121 of the 150 episodes.</b> It reads the instruction when the episode begins, keeps nothing from earlier episodes, and when a motion stops fitting, it halts and decides again within the same episode. The code-generating agents AgP and HuGo complete 12.7% and 6.7% on a first attempt (<em>cold</em>, as ADLIB&rsquo;s always is), and 33.3% and 36.7% after their own improvement loop (<em>warm</em>, +: 5 to 11 practice episodes on separate seeds, over an hour per task). <b>Practice helps with what stays the same across episodes, such as a room&rsquo;s layout. It cannot help with what is drawn anew every time, such as where the target jumps, and that is what makes a scene a changing one.</b></p>
+      <h3 class="r-h">ADLIB completes 80.7% of the episodes on the fly; the best baseline reaches 36.7% after practice</h3>
+      <figure class="r-card" id="r-success"></figure>
+      <p class="r-p"><b>With no practice, ADLIB completes 121 of the 150 episodes.</b> It reads the instruction when an episode begins and works out the rest on the fly. It keeps nothing from earlier episodes. When a motion stops fitting, it halts and decides again within the same episode. The code-generating agents AgP and HuGo complete 12.7% and 6.7% on a first attempt (<em>cold</em>, as ADLIB always runs). After their own improvement loop (<em>warm</em>, +), they reach 33.3% and 36.7%. For each task, that loop takes 5 to 11 practice episodes on separate seeds, over an hour. <b>Practice helps with what stays the same, such as a room&rsquo;s layout. It cannot help with what changes in every episode, such as where the target jumps.</b></p>
     </div>
-    <figure class="r-card" id="r-success"></figure>
 
     <div class="r-block">
       <div class="r-kicker">Result 2 &middot; Silent re-editing</div>
-      <h3 class="r-h">Most changes must never reach the LLM</h3>
-      <p class="r-p"><b>The DM absorbs most changes itself,</b> re-editing the running motion: 79% of them in TRACK, 66% in PLAN, 98% in FAST. Sent to the LLM instead, each would cost a median 6.5&nbsp;s; a FAST episode&rsquo;s 36 re-edits alone would add four minutes to an episode that takes under three. <b>Switch silent re-editing off, and ADLIB falls to the baselines&rsquo; level:</b> 80.7% to 39.3%, with 2.6&times; the LLM calls. TRACK drops to 32.5% and FAST to 8.3%, because the target moves again before the LLM answers. <b>Rethinking remains essential where no edit can help:</b> without it, PLAN halves, from 88% to 44%.</p>
+      <h3 class="r-h">The DM handles most changes itself, without calling the LLM</h3>
+      <figure class="r-card" id="r-routing"></figure>
+      <p class="r-p"><b>The DM re-edits the running motion itself for 79% of the changes in TRACK, 66% in PLAN and 98% in FAST.</b> Otherwise, each of these would be a call to the LLM. An LLM answer takes a median 6.5&nbsp;s. A FAST episode has 36 re-edits. Asking the LLM each time would add about four minutes of waiting. The whole episode takes under three. <b>Without silent re-editing, success falls from 80.7% to 39.3%, the level of the baselines.</b> The LLM is also called 2.6 times as often. TRACK drops to 32.5% and FAST to 8.3%, because the target moves again before the LLM answers. <b>Rethinking is still needed where no edit can help.</b> Without it, PLAN success halves, from 88% to 44%.</p>
     </div>
-    <figure class="r-card" id="r-routing"></figure>
 
     <div class="r-block">
       <div class="r-kicker">Result 3 &middot; Anticipation</div>
-      <h3 class="r-h">Above 5&nbsp;cm/s, reacting falls behind; anticipation catches every target up to 15&nbsp;cm/s</h3>
-      <p class="r-p"><b>A DM that only reacts cannot keep up with fast targets.</b> It looks every 0.25&nbsp;s and the open fingers leave about 1&nbsp;cm of slack, so above about 5&nbsp;cm/s the target has moved on by the time the hand closes: at 15&nbsp;cm/s, reacting alone captures 20%. <b>Aimed at where the target will be, the same loop keeps the lag near 1&nbsp;cm and captures every target up to 15&nbsp;cm/s.</b> This is what puts the FAST tasks, from the conveyor to the swinging banana, within reach.</p>
+      <h3 class="r-h">Reacting alone starts to miss targets above 5&nbsp;cm/s; anticipating catches every target up to 15&nbsp;cm/s</h3>
+      <figure class="r-card" id="r-speed"></figure>
+      <p class="r-p">A DM that only reacts edits the motion toward where the target is now. It looks every 0.25&nbsp;s, and the open fingers leave about 1&nbsp;cm of slack. <b>Above about 5&nbsp;cm/s, the target moves on before the hand closes.</b> At 15&nbsp;cm/s, the DM catches only 20%. So we asked the DM to anticipate: to predict where the target will be when the hand arrives, and to pick its option for that point. <b>With anticipation, the DM catches every target up to 15&nbsp;cm/s, and the lag stays near 1&nbsp;cm.</b> This is what puts the FAST tasks within reach, from the conveyor to the swinging banana.</p>
     </div>
-    <figure class="r-card" id="r-speed"></figure>
   </div>
 </section>
 

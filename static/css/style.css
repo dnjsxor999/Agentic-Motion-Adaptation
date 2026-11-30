@@ -604,7 +604,7 @@ svg.mk-rethink { width: 12px; height: 12px; vertical-align: -2px; }
 .no-priv b { color: #064e47; }
 
 
-/* ════════ results: a takeaway above each chart (charts by static/js/results.js) ════════ */
+/* ════════ results: each finding is a takeaway, its chart, then a short explanation (charts by static/js/results.js) ════════ */
 .r-block { margin: 58px 0 0; }
 .r-kicker { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
 .r-h { margin: 8px 0 0; font: 700 clamp(20px, 2.1vw, 24px)/1.3 var(--sans); letter-spacing: -.01em; color: var(--ink); }
@@ -617,6 +617,8 @@ svg.mk-rethink { width: 12px; height: 12px; vertical-align: -2px; }
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 .r-nodata .r-card { display: none; }
+.r-block .r-card { margin-top: 20px; }
+.r-card + .r-p { margin-top: 22px; }
 
 .r-card {
   position: relative; margin: 26px 0 0; padding: 20px 22px 16px;
