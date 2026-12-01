@@ -18,9 +18,10 @@ import sys
 PAPER = sys.argv[1]
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'static', 'data', 'results.json')
 METHODS = ['ADLIB', 'AgP', 'AgP+', 'HuGo', 'HuGo+']
-GROUPS = [('TRACK', 'A', 'the target or the goal moves while the robot reaches for it'),
-          ('PLAN', 'B', 'the robot has to work out what must happen first'),
-          ('FAST', 'C', 'targets move too fast to follow by looking')]
+# group, its macro in the paper (\\gA ...), the prefix of its task codes (TR1 ...), what changes in it
+GROUPS = [('TRACK', 'A', 'TR', 'the target or the goal moves while the robot reaches for it'),
+          ('PLAN', 'B', 'PL', 'the robot has to work out what must happen first'),
+          ('FAST', 'C', 'FA', 'targets move too fast to follow by looking')]
 
 
 def read(p):
@@ -43,7 +44,7 @@ def wilson(k, n, z=1.96):
 main = read('tables/main.tex')
 tasks = []
 for line in main.splitlines():
-    m = re.match(r'\s*([ABC]\d)\s*&\s*([^&]+?)\s*&\s*([^&]+?)\s*&\s*(\d+)\s*&(.*?)\\\\', line)
+    m = re.match(r'\s*((?:TR|PL|FA)\d)\s*&\s*([^&]+?)\s*&\s*([^&]+?)\s*&\s*(\d+)\s*&(.*?)\\\\', line)
     if not m:
         continue
     code, name, what, limit, rest = m.groups()
@@ -66,12 +67,12 @@ for line in main.splitlines():
         key = m.group(1) or 'all'
         printed[key] = [float(re.sub(r'\\textbf\{([\d.]+)\}', r'\1', v).strip()) for v in m.group(4).split('&')]
 groups = []
-for gname, letter, what in GROUPS:
-    gt = [t for t in tasks if t['code'][0] == letter]
+for gname, letter, prefix, what in GROUPS:
+    gt = [t for t in tasks if t['code'].startswith(prefix)]
     n = 10 * len(gt)
     rate = {meth: round(100 * sum(t['success'][meth] for t in gt) / n, 1) for meth in METHODS}
     assert [rate[mm] for mm in METHODS] == printed[letter], (gname, rate, printed[letter])
-    groups.append({'name': gname, 'letter': letter, 'what': what, 'tasks': [t['code'] for t in gt], 'episodes': n,
+    groups.append({'name': gname, 'prefix': prefix, 'what': what, 'tasks': [t['code'] for t in gt], 'episodes': n,
                    'rate': rate})
 overall = {}
 for meth in METHODS:

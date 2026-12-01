@@ -9,7 +9,7 @@
  ],
  "tasks": [
   {
-   "code": "A1",
+   "code": "TR1",
    "name": "Teleporting target",
    "what": "target jumps up to three times as a hand closes in",
    "limit_s": 300,
@@ -29,7 +29,7 @@
    }
   },
   {
-   "code": "A2",
+   "code": "TR2",
    "name": "Moving goal",
    "what": "placement goal jumps as the held object nears it",
    "limit_s": 360,
@@ -49,7 +49,7 @@
    }
   },
   {
-   "code": "A3",
+   "code": "TR3",
    "name": "Wandering target",
    "what": "target drifts along a random path at 2–5 cm/s",
    "limit_s": 300,
@@ -69,7 +69,7 @@
    }
   },
   {
-   "code": "A4",
+   "code": "TR4",
    "name": "Slot wall",
    "what": "target slides through a wall slot the arm cannot follow",
    "limit_s": 300,
@@ -89,7 +89,7 @@
    }
   },
   {
-   "code": "B1",
+   "code": "PL1",
    "name": "Window and crawl",
    "what": "a crawl hole joins two rooms; object must pass a window",
    "limit_s": 3000,
@@ -109,7 +109,7 @@
    }
   },
   {
-   "code": "B2",
+   "code": "PL2",
    "name": "Blocked goal",
    "what": "goal is occupied, on a table too low to reach standing",
    "limit_s": 1500,
@@ -129,7 +129,7 @@
    }
   },
   {
-   "code": "B3",
+   "code": "PL3",
    "name": "Blocked target",
    "what": "a slab rests on the target and has to come off first",
    "limit_s": 900,
@@ -149,7 +149,7 @@
    }
   },
   {
-   "code": "B4",
+   "code": "PL4",
    "name": "Pressure plate",
    "what": "target holds a door open; a substitute must replace it",
    "limit_s": 1800,
@@ -169,7 +169,7 @@
    }
   },
   {
-   "code": "B5",
+   "code": "PL5",
    "name": "Gesture gates",
    "what": "two doors open for the body pose drawn on a sign",
    "limit_s": 600,
@@ -189,7 +189,7 @@
    }
   },
   {
-   "code": "C1",
+   "code": "FA1",
    "name": "Conveyor pick",
    "what": "a named item among twelve rides a belt at 5–20 cm/s",
    "limit_s": 300,
@@ -209,7 +209,7 @@
    }
   },
   {
-   "code": "C2",
+   "code": "FA2",
    "name": "Ball maze",
    "what": "a ball is steered to a cup by tilting a hand-held maze",
    "limit_s": 300,
@@ -229,7 +229,7 @@
    }
   },
   {
-   "code": "C3",
+   "code": "FA3",
    "name": "Balloon keep-up",
    "what": "a balloon is kept up with a paddle for 60 s",
    "limit_s": 300,
@@ -249,7 +249,7 @@
    }
   },
   {
-   "code": "C4",
+   "code": "FA4",
    "name": "Paddle return",
    "what": "at least seven of ten served balls are returned",
    "limit_s": 300,
@@ -269,7 +269,7 @@
    }
   },
   {
-   "code": "C5",
+   "code": "FA5",
    "name": "Pan toss",
    "what": "diced pieces are tossed and caught five times",
    "limit_s": 300,
@@ -289,7 +289,7 @@
    }
   },
   {
-   "code": "C6",
+   "code": "FA6",
    "name": "Swinging banana",
    "what": "a banana hangs on a string swinging at up to 0.8 m/s",
    "limit_s": 300,
@@ -312,13 +312,13 @@
  "groups": [
   {
    "name": "TRACK",
-   "letter": "A",
+   "prefix": "TR",
    "what": "the target or the goal moves while the robot reaches for it",
    "tasks": [
-    "A1",
-    "A2",
-    "A3",
-    "A4"
+    "TR1",
+    "TR2",
+    "TR3",
+    "TR4"
    ],
    "episodes": 40,
    "rate": {
@@ -331,14 +331,14 @@
   },
   {
    "name": "PLAN",
-   "letter": "B",
+   "prefix": "PL",
    "what": "the robot has to work out what must happen first",
    "tasks": [
-    "B1",
-    "B2",
-    "B3",
-    "B4",
-    "B5"
+    "PL1",
+    "PL2",
+    "PL3",
+    "PL4",
+    "PL5"
    ],
    "episodes": 50,
    "rate": {
@@ -351,15 +351,15 @@
   },
   {
    "name": "FAST",
-   "letter": "C",
+   "prefix": "FA",
    "what": "targets move too fast to follow by looking",
    "tasks": [
-    "C1",
-    "C2",
-    "C3",
-    "C4",
-    "C5",
-    "C6"
+    "FA1",
+    "FA2",
+    "FA3",
+    "FA4",
+    "FA5",
+    "FA6"
    ],
    "episodes": 60,
    "rate": {

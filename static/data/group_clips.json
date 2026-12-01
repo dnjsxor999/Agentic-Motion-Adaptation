@@ -1,7 +1,7 @@
 {
  "track": [
   {
-   "code": "A1",
+   "code": "TR1",
    "name": "Teleporting target",
    "start": 0.0,
    "end": 2.52,
@@ -9,7 +9,7 @@
    "what": "the target jumps as the hand closes in"
   },
   {
-   "code": "A2",
+   "code": "TR2",
    "name": "Moving goal",
    "start": 2.52,
    "end": 5.4,
@@ -17,7 +17,7 @@
    "what": "the goal jumps as the object nears it"
   },
   {
-   "code": "A3",
+   "code": "TR3",
    "name": "Wandering target",
    "start": 5.4,
    "end": 8.08,
@@ -25,7 +25,7 @@
    "what": "the target drifts along a random path"
   },
   {
-   "code": "A4",
+   "code": "TR4",
    "name": "Slot wall",
    "start": 8.08,
    "end": 11.72,
@@ -35,7 +35,7 @@
  ],
  "plan": [
   {
-   "code": "B1",
+   "code": "PL1",
    "name": "Window and crawl",
    "start": 0.0,
    "end": 4.12,
@@ -43,7 +43,7 @@
    "what": "two rooms joined by a window and a crawl hole"
   },
   {
-   "code": "B1",
+   "code": "PL1",
    "name": "Window and crawl",
    "start": 4.12,
    "end": 6.48,
@@ -51,7 +51,7 @@
    "what": "the robot crawls through the hole"
   },
   {
-   "code": "B4",
+   "code": "PL4",
    "name": "Pressure plate",
    "start": 6.48,
    "end": 10.16,
@@ -59,7 +59,7 @@
    "what": "two rooms; the target on a plate holds the door between them open"
   },
   {
-   "code": "B5",
+   "code": "PL5",
    "name": "Gesture gates",
    "start": 10.16,
    "end": 13.44,
@@ -67,7 +67,7 @@
    "what": "the pose on the sign opens the door"
   },
   {
-   "code": "B5",
+   "code": "PL5",
    "name": "Gesture gates",
    "start": 13.44,
    "end": 16.48,
@@ -77,7 +77,7 @@
  ],
  "fast": [
   {
-   "code": "C1",
+   "code": "FA1",
    "name": "Conveyor pick",
    "start": 0.0,
    "end": 2.12,
@@ -85,7 +85,7 @@
    "what": "items stream past at 20 cm/s"
   },
   {
-   "code": "C2",
+   "code": "FA2",
    "name": "Ball maze",
    "start": 2.12,
    "end": 4.6,
@@ -93,7 +93,7 @@
    "what": "the ball rolls as the board tilts"
   },
   {
-   "code": "C3",
+   "code": "FA3",
    "name": "Balloon keep-up",
    "start": 4.6,
    "end": 6.88,
@@ -101,7 +101,7 @@
    "what": "the balloon keeps coming down"
   },
   {
-   "code": "C4",
+   "code": "FA4",
    "name": "Paddle return",
    "start": 6.88,
    "end": 8.76,
@@ -109,7 +109,7 @@
    "what": "a served ball flies in"
   },
   {
-   "code": "C6",
+   "code": "FA6",
    "name": "Swinging banana",
    "start": 8.76,
    "end": 11.6,

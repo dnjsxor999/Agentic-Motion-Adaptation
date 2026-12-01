@@ -1,4 +1,4 @@
-"""Data for the Edit section's demo: one reach of the A3 wandering-target episode (seed 9001), as the DM edited it and
+"""Data for the Edit section's demo: one reach of the TR3 wandering-target episode (seed 9001), as the DM edited it and
 re-edited it while the object kept moving. Everything is from the recorded episode:
 
   * per frame (25 Hz, the replay clock) from just before the edit to the end of the reach: the object's centre and the
@@ -9,7 +9,7 @@ re-edited it while the object kept moving. Everything is from the recorded episo
 
     MUJOCO_GL=egl ~/sprout-sim/.venv/bin/python tools/edit_demo_data.py [episode dir]
 
-(any Python with mujoco and numpy; the episode dir defaults to the A3 episode in a sprout-sim-hud checkout in ~).
+(any Python with mujoco and numpy; the episode dir defaults to the TR3 episode in a sprout-sim-hud checkout in ~).
 
 Writes static/data/edit_demo.json (world frame: x forward of the robot, y to its left, z up; metres, seconds).
 """
@@ -55,7 +55,7 @@ def main():
         frames.append({'t': round(i / hz, 3), 'obj': r(F[i, 1 + 36:1 + 39]), 'hand': r(d.site_xpos[site])})
 
     out = {
-        'source': 'sprout-sim-hud episodes/paper_sweep_4/006_papers-a21_moving_capture_s9001_claude (A3, seed 9001)',
+        'source': 'sprout-sim-hud episodes/paper_sweep_4/006_papers-a21_moving_capture_s9001_claude (TR3, seed 9001)',
         'motion': MOTION, 'hz': hz, 'table': ep['scene']['table'],
         'object': {'radius': ep['scene']['objects'][0]['size'][0], 'half_height': ep['scene']['objects'][0]['size'][1]},
         'close': round(close, 3), 'run_end': round(run_end, 3),

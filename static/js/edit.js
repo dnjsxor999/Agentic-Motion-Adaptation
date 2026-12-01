@@ -1,4 +1,4 @@
-/* The Edit demo: one recorded reach (A3 wandering target, seed 9001), replayed at its real speed from
+/* The Edit demo: one recorded reach (TR3 wandering target, seed 9001), replayed at its real speed from
    static/data/edit_demo.json (tools/edit_demo_data.py). The motion's curve as stored (dashed), the DM's edit that moves
    its control points onto the object, and the five re-edits that follow the object while it keeps moving. The hand's
    marker rides the curve at the progress of the recorded hand; the faint rings are the DM's looks (about every 250 ms). */

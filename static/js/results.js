@@ -24,12 +24,12 @@
   };
   var GROUP_NOTE = {
     TRACK: 'HuGo+ is the strongest baseline here. Its program steers the hand toward the detected box 50 times a ' +
-      'second, so it follows a jumping or drifting target (A1–A3). But it keeps sending the same hand when the target ' +
-      'slides out of reach (A4).',
-    PLAN: 'AgP+ is the strongest baseline here. In a still scene with time to think, it reasons through B3–B5. ' +
-      'HuGo+’s program looks at no image while it runs, so it cannot read the sign of B5 (0 of 10).',
+      'second, so it follows a jumping or drifting target (TR1–TR3). But it keeps sending the same hand when the target ' +
+      'slides out of reach (TR4).',
+    PLAN: 'AgP+ is the strongest baseline here. In a still scene with time to think, it reasons through PL3–PL5. ' +
+      'HuGo+’s program looks at no image while it runs, so it cannot read the sign of PL5 (0 of 10).',
     FAST: 'This group needs both at once. AgP+ aims where the target was at its last look (11.7%). HuGo+ cannot read ' +
-      'the maze of C2 (0 of 10) and completes 33.3%. ADLIB completes 73.3%.'
+      'the maze of FA2 (0 of 10) and completes 33.3%. ADLIB completes 73.3%.'
   };
   var D;
 
@@ -521,7 +521,7 @@
     var tp = tipFor(card);
     var V = D.speed.speed_cmps;
     var SER = [['anticipating', 'anticipating', C.antic], ['non_anticipating', 'not anticipating', C.naive]];
-    ui.sub.textContent = 'A3, the target driven at a constant speed; ' + D.speed.seeds_per_point + ' seeds per point.';
+    ui.sub.textContent = 'TR3, the target driven at a constant speed; ' + D.speed.seeds_per_point + ' seeds per point.';
     legendItems(ui.legend, SER.map(function (s) { return { c: s[2], t: 'DM ' + s[1], line: true }; }));
     ui.cap.textContent = 'Lag: the distance from the grasp point to the target when the fingers close. Shaded, ' +
       '4–8 cm/s: the target moves farther between two looks of the DM (about 0.25 s) than the fingers’ slack (about 1 cm).';

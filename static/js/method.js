@@ -1,7 +1,7 @@
 /* The method figure, animated: the pipeline in eight steps (~53 s at PACE 4, then it loops), in the pipeline HUD's
    manner. A step lights the parts that act (the others dim); a message travels its arrow as a dot with two fainter dots
    trailing it, in the sender's colour; the Edit panel's confidence grows and its curve is drawn; the Watch panel's
-   curves re-edit one after another; and the timeline's playhead runs over the recorded episode (A3), in sync with the
+   curves re-edit one after another; and the timeline's playhead runs over the recorded episode (TR3), in sync with the
    steps. The Animation switch turns all of it off: the figure as in the paper, every part shown, nothing moving (the
    default under prefers-reduced-motion).
    The figure is static/figure/method.svg (built by ADLIB-figures/src/site_figure.py); its ids are fig1.py's. */

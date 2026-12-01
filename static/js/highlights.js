@@ -1,9 +1,9 @@
-/* The highlight reels: a minute of the real-robot clips under the title (tools/make_highlights.py), and the key moment
-   of each simulated task above the HUD (tools/sim_highlights.py). Each is a .reel with data-reel, the JSON its script
-   wrote: muted, it plays on its own while in view, and below it one tab per chapter (a task, or a group of tasks) jumps
-   there while a thin bar fills as it plays. The speed of the cut on screen shows in the corner (always on the sim reel;
-   on phones only for the real one, whose badges are burned in), and where the JSON names a task per cut, so does the
-   label in the other corner. data-num="letter" numbers the chapters A, B, C instead of 01, 02. */
+/* The highlight reels: a minute of the real-robot clips under the title (tools/make_highlights.py), and key moments of
+   the simulated tasks under the simulation heading (tools/sim_highlights.py). Each is a .reel with data-reel, the JSON
+   its script wrote: muted, it plays on its own while in view. Where the JSON has chapters (the real reel: one per task),
+   a tab per chapter below it jumps there while a thin bar fills as it plays. The speed of the cut on screen shows in
+   the corner (always on the sim reel; on phones only for the real one, whose badges are burned in), and where the JSON
+   names a task per cut (the sim reel), so does the label in the other corner. */
 (function () {
   'use strict';
 
@@ -16,7 +16,6 @@
     var toggle = reel.querySelector('.reel-toggle'), speedEl = reel.querySelector('.reel-speed');
     var taskEl = reel.querySelector('.reel-task');
     if (!video) return;
-    var letters = reel.getAttribute('data-num') === 'letter';
     var what = reel.getAttribute('data-name') || 'the highlights';
     var state = { chapters: [], cuts: [], tabs: [], inView: false, userPaused: REDUCED, raf: 0, current: -1,
                   speed: 0, cut: -1 };
@@ -55,7 +54,7 @@
           b.type = 'button';
           b.className = 'reel-ch';
           b.innerHTML = '<span class="reel-track"><i></i></span><span class="reel-ch-label"><span class="reel-ch-num">' +
-            (letters ? String.fromCharCode(65 + i) : String(i + 1).padStart(2, '0')) + '</span><span class="reel-ch-name">' +
+            String(i + 1).padStart(2, '0') + '</span><span class="reel-ch-name">' +
             c.name + '</span></span>';
           b.addEventListener('click', function () {
             video.currentTime = c.start + 0.05;

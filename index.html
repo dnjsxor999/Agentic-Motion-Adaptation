@@ -144,7 +144,7 @@
   <div class="wrap">
     <h2 class="h-center">Overview</h2>
     <p class="lede">
-      ADLIB splits the control of a humanoid between two models. A language model decides <em>what</em> to do: it picks a whole-body motion from a library and binds it to what the robot sees. A fast decision model decides <em>how</em>: it edits the motion to the scene, keeps watching while it runs, re-edits it whenever the scene shifts, and calls the language model back only when the motion no longer fits.
+      ADLIB splits the control of a humanoid between two models. A language model decides <em>what</em> to do: it picks a whole-body motion from a library and binds it to what the robot sees. A fast decision model decides <em>how</em>: it edits the motion to the scene, and re-edits it as the scene shifts. It thereby also decides <em>when</em> the language model is needed: only when the motion no longer fits.
     </p>
 
     <!-- the three blocks of the figure below, in its colours: what each does in one line, then the figure's own terms and
@@ -164,7 +164,7 @@
       <li class="role role-dm">
         <span class="role-tag">DM</span>
         <div class="role-body">
-          <p><b class="role-what">decides how.</b> <mark>Edit</mark> fits the motion to the scene as it is now; <mark>Watch</mark> keeps checking it while it runs.</p>
+          <p><b class="role-what">decides how and when.</b> <mark>Edit</mark> fits the motion to the scene; <mark>Watch</mark> spots when the LLM is needed.</p>
           <ul class="role-terms">
             <li><span class="rt-k">Edit</span><span><b>Ground</b> lists the ways the motion can be done here (<i>F</i><sub>t</sub> &sube; <i>D</i><sub>m</sub>, three shown): which face to grasp, how deep, at what angle. The DM gives each a <b>confidence</b>, takes the best (<i>d</i>* = arg max <i>p</i>), and moves the curve&rsquo;s control points: <span class="nw"><i class="lg lg-stored" aria-hidden="true"></i> as stored</span>, <span class="nw"><i class="lg lg-edited" aria-hidden="true"></i> edited</span>.</span></li>
             <li><span class="rt-k">Watch</span><span>every ~250&nbsp;ms, one of three: <span class="nw"><i class="mk mk-carry" aria-hidden="true"></i>carry on</span>, <span class="nw"><i class="mk mk-reedit" aria-hidden="true"></i>re-edit</span> the running motion silently, or <span class="nw"><svg class="mk mk-rethink" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.7" fill="#fff" stroke="#dc2626" stroke-width="1.5"/><path d="M6 3.3v3.3" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/><circle cx="6" cy="8.7" r=".85" fill="#dc2626"/></svg>rethink</span>: halt and call the LLM. Faded in its picture: where the object was, and the curves before.</span></li>
@@ -213,7 +213,7 @@
         <p class="mc-text" id="mc-text"></p>
       </div>
       <figcaption class="fig-note">
-        The task, LLM and Execute blocks show the window-and-crawl task (B1). The decision model's panels and the timeline below them follow one recorded episode of the wandering-target task (A3), replayed on the figure in sync.
+        The task, LLM and Execute blocks show the window-and-crawl task (PL1). The decision model's panels and the timeline below them follow one recorded episode of the wandering-target task (TR3), replayed on the figure in sync.
       </figcaption>
     </figure>
   </div>
@@ -261,7 +261,7 @@
           <div class="fact"><b>~250&nbsp;ms</b><span>per look of the DM</span></div>
           <div class="fact"><b>0</b><span>calls to the LLM meanwhile</span></div>
         </div>
-        <p class="small-note">A recorded reach from the wandering-target task (A3), replayed at real speed.</p>
+        <p class="small-note">A recorded reach from the wandering-target task (TR3), replayed at real speed.</p>
       </div>
     </div>
   </div>
@@ -272,6 +272,25 @@
 <section class="section section-soft" id="simulation">
   <div class="wrap wrap-xwide">
     <h2 class="h-center">Sim tasks in changing scenes</h2>
+    <!-- the sim highlights: key moments of the tasks in one flow, replayed from the HUD's recorded episodes (built by
+         tools/sim_highlights.py; the task on screen and its speed come from static/data/sim_highlights.json, drawn by
+         static/js/highlights.js) -->
+    <div class="reel reel-sim" data-reel="static/data/sim_highlights.json" data-name="the sim highlights">
+      <div class="eyebrow">Sim Highlights</div>
+      <div class="reel-video">
+        <video muted playsinline loop preload="none" poster="static/videos/sim_highlights.jpg"
+               aria-label="ADLIB in simulation: a reach that follows a wandering target, a carry re-aimed as its goal jumps, then a conveyor pick, a ball maze, a balloon kept up, a served ball returned, a pan toss and a swinging banana">
+          <source src="static/videos/sim_highlights.mp4" type="video/mp4">
+        </video>
+        <span class="reel-task" aria-hidden="true"></span>
+        <span class="reel-speed" aria-hidden="true"></span>
+        <button type="button" class="reel-toggle" aria-label="Pause the sim highlights">
+          <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg>
+        </button>
+      </div>
+    </div>
+
     <p class="sub-center">
       Fifteen tasks in three groups, each named for what it asks of the robot. In every task, something the first plan relied on stops being true while the robot acts, or cannot be known until the robot has looked and tried.
     </p>
@@ -280,20 +299,20 @@
       <article class="gcard">
         <div class="gc-art">
           <video class="gc-clip" data-group="track" muted playsinline loop preload="none" poster="static/videos/groups/track.jpg"
-                 aria-label="TRACK scenes: the target jumps (A1), the placement goal jumps (A2), the target drifts along a random path (A3) and slides through a wall slot (A4), each while the hand is on its way"><source src="static/videos/groups/track.mp4" type="video/mp4"></video>
+                 aria-label="TRACK scenes: the target jumps (TR1), the placement goal jumps (TR2), the target drifts along a random path (TR3) and slides through a wall slot (TR4), each while the hand is on its way"><source src="static/videos/groups/track.mp4" type="video/mp4"></video>
           <span class="gc-now" aria-hidden="true"></span>
           <span class="gc-stats"><span>4 tasks</span><span>5&ndash;6 min each</span></span>
-          <div class="gc-name"><small>Group A</small>TRACK</div>
+          <div class="gc-name">TRACK</div>
         </div>
         <div class="gc-body">
           <p class="gc-tag">The target moves while the hand is on its way.</p>
           <p class="gc-text">The target or the goal jumps, drifts, or slides out of reach mid-motion. The motion must stay on it, or the robot must switch hands or step.</p>
           <p class="gc-change"><b>What changes</b>where the target or the goal is</p>
           <div class="gc-tasks">
-            <button type="button" class="gc-task" data-hud-task="A1"><span class="code">A1</span>Teleporting target</button>
-            <button type="button" class="gc-task" data-hud-task="A2"><span class="code">A2</span>Moving goal</button>
-            <button type="button" class="gc-task" data-hud-task="A3"><span class="code">A3</span>Wandering target</button>
-            <button type="button" class="gc-task" data-hud-task="A4"><span class="code">A4</span>Slot wall</button>
+            <button type="button" class="gc-task" data-hud-task="TR1"><span class="code">TR1</span>Teleporting target</button>
+            <button type="button" class="gc-task" data-hud-task="TR2"><span class="code">TR2</span>Moving goal</button>
+            <button type="button" class="gc-task" data-hud-task="TR3"><span class="code">TR3</span>Wandering target</button>
+            <button type="button" class="gc-task" data-hud-task="TR4"><span class="code">TR4</span>Slot wall</button>
           </div>
         </div>
       </article>
@@ -301,21 +320,21 @@
       <article class="gcard">
         <div class="gc-art">
           <video class="gc-clip" data-group="plan" muted playsinline loop preload="none" poster="static/videos/groups/plan.jpg"
-                 aria-label="PLAN scenes: a view around the two rooms of the window-and-crawl task (B1), the robot crawling through the hole, a view around the two rooms of the pressure-plate task (B4), and the gesture gates (B5)"><source src="static/videos/groups/plan.mp4" type="video/mp4"></video>
+                 aria-label="PLAN scenes: a view around the two rooms of the window-and-crawl task (PL1), the robot crawling through the hole, a view around the two rooms of the pressure-plate task (PL4), and the gesture gates (PL5)"><source src="static/videos/groups/plan.mp4" type="video/mp4"></video>
           <span class="gc-now" aria-hidden="true"></span>
           <span class="gc-stats"><span>5 tasks</span><span>10&ndash;50 min each</span></span>
-          <div class="gc-name"><small>Group B</small>PLAN</div>
+          <div class="gc-name">PLAN</div>
         </div>
         <div class="gc-body">
           <p class="gc-tag">Work out what has to happen first.</p>
           <p class="gc-text">The way is blocked, and the instruction does not say how to clear it. The robot must find the step that has to come first.</p>
           <p class="gc-change"><b>What changes</b>what the robot can do next</p>
           <div class="gc-tasks">
-            <button type="button" class="gc-task" data-hud-task="B1"><span class="code">B1</span>Window and crawl</button>
-            <button type="button" class="gc-task" data-hud-task="B2"><span class="code">B2</span>Blocked goal</button>
-            <button type="button" class="gc-task" data-hud-task="B3"><span class="code">B3</span>Blocked target</button>
-            <button type="button" class="gc-task" data-hud-task="B4"><span class="code">B4</span>Pressure plate</button>
-            <button type="button" class="gc-task" data-hud-task="B5"><span class="code">B5</span>Gesture gates</button>
+            <button type="button" class="gc-task" data-hud-task="PL1"><span class="code">PL1</span>Window and crawl</button>
+            <button type="button" class="gc-task" data-hud-task="PL2"><span class="code">PL2</span>Blocked goal</button>
+            <button type="button" class="gc-task" data-hud-task="PL3"><span class="code">PL3</span>Blocked target</button>
+            <button type="button" class="gc-task" data-hud-task="PL4"><span class="code">PL4</span>Pressure plate</button>
+            <button type="button" class="gc-task" data-hud-task="PL5"><span class="code">PL5</span>Gesture gates</button>
           </div>
         </div>
       </article>
@@ -323,22 +342,22 @@
       <article class="gcard">
         <div class="gc-art">
           <video class="gc-clip" data-group="fast" muted playsinline loop preload="none" poster="static/videos/groups/fast.jpg"
-                 aria-label="FAST scenes: a banana swinging on a string (C6), items riding a conveyor (C1), the ball maze (C2), a balloon falling (C3), and a served ball flying in (C4)"><source src="static/videos/groups/fast.mp4" type="video/mp4"></video>
+                 aria-label="FAST scenes: a banana swinging on a string (FA6), items riding a conveyor (FA1), the ball maze (FA2), a balloon falling (FA3), and a served ball flying in (FA4)"><source src="static/videos/groups/fast.mp4" type="video/mp4"></video>
           <span class="gc-now" aria-hidden="true"></span>
           <span class="gc-stats"><span>6 tasks</span><span>5 min each</span></span>
-          <div class="gc-name"><small>Group C</small>FAST</div>
+          <div class="gc-name">FAST</div>
         </div>
         <div class="gc-body">
           <p class="gc-tag">Too fast to follow by looking.</p>
           <p class="gc-text">Belts, served balls, a falling balloon and a swinging banana move faster than a look-then-react loop. The DM must aim where the target will be.</p>
           <p class="gc-change"><b>What changes</b>where the target will be by the time the hand arrives</p>
           <div class="gc-tasks">
-            <button type="button" class="gc-task" data-hud-task="C1"><span class="code">C1</span>Conveyor pick</button>
-            <button type="button" class="gc-task" data-hud-task="C2"><span class="code">C2</span>Ball maze</button>
-            <button type="button" class="gc-task" data-hud-task="C3"><span class="code">C3</span>Balloon keep-up</button>
-            <button type="button" class="gc-task" data-hud-task="C4"><span class="code">C4</span>Paddle return</button>
-            <button type="button" class="gc-task" data-hud-task="C5"><span class="code">C5</span>Pan toss</button>
-            <button type="button" class="gc-task" data-hud-task="C6"><span class="code">C6</span>Swinging banana</button>
+            <button type="button" class="gc-task" data-hud-task="FA1"><span class="code">FA1</span>Conveyor pick</button>
+            <button type="button" class="gc-task" data-hud-task="FA2"><span class="code">FA2</span>Ball maze</button>
+            <button type="button" class="gc-task" data-hud-task="FA3"><span class="code">FA3</span>Balloon keep-up</button>
+            <button type="button" class="gc-task" data-hud-task="FA4"><span class="code">FA4</span>Paddle return</button>
+            <button type="button" class="gc-task" data-hud-task="FA5"><span class="code">FA5</span>Pan toss</button>
+            <button type="button" class="gc-task" data-hud-task="FA6"><span class="code">FA6</span>Swinging banana</button>
           </div>
         </div>
       </article>
@@ -348,25 +367,6 @@
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10S4.6 4.5 10 4.5 18.5 10 18.5 10 15.4 15.5 10 15.5 1.5 10 1.5 10z"/><circle cx="10" cy="10" r="2.6"/></svg>
       <span><b>No privileged information.</b> In every replay, the LLM and the DM see the scene only through the robot&rsquo;s head camera: the RGB-D image and the 3-D boxes detected in it, plus the robot&rsquo;s own state. Neither reads the simulator&rsquo;s true object poses, and the instruction never lists the steps. What the camera does not see is not perceived.</span>
     </p>
-
-    <!-- the key moment of each task, replayed from the HUD's recorded episodes (built by tools/sim_highlights.py; the
-         chapters, the task on screen and its speed come from static/data/sim_highlights.json, static/js/highlights.js) -->
-    <div class="reel reel-sim" data-reel="static/data/sim_highlights.json" data-num="letter" data-name="the task highlights">
-      <div class="eyebrow">Highlights from each task</div>
-      <div class="reel-video">
-        <video muted playsinline loop preload="none" poster="static/videos/sim_highlights.jpg"
-               aria-label="About a minute and a half of ADLIB in the fifteen simulated tasks: hands that follow a jumping target, a moving goal, a wandering target and a target sliding out of reach; an object passed through a window before a crawl, a blocker cleared off a goal, a slab lifted off a target, a pressure plate swapped, a gesture that opens a door; and a conveyor, a ball maze, a balloon, a served ball, a pan toss and a swinging banana">
-          <source src="static/videos/sim_highlights.mp4" type="video/mp4">
-        </video>
-        <span class="reel-task" aria-hidden="true"></span>
-        <span class="reel-speed" aria-hidden="true"></span>
-        <button type="button" class="reel-toggle" aria-label="Pause the task highlights">
-          <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
-          <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg>
-        </button>
-      </div>
-      <div class="reel-bar" role="group" aria-label="Jump to a group of tasks"></div>
-    </div>
 
     <p class="sub-center hud-intro">
       Pick a task and watch a recorded episode in our pipeline HUD: the simulated world in 3-D, the LLM, the DM and the controllers at work, the motion library, and the timeline. Drag to orbit, scroll to zoom, scrub the time bar.

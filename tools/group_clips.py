@@ -6,7 +6,7 @@ sub-clip is replayed from an episode's own MuJoCo model (model.mjb) and its reco
 the playback clock), the way the HUD replays it; doors that open and goals that jump are set from the episode's timeline.
 
     MUJOCO_GL=egl ~/sprout-sim/.venv/bin/python tools/group_clips.py ~/sprout-sim-hud/episodes [track|plan|fast ...]
-    ... tools/group_clips.py EPISODES --probe A1 [t ...]     stills of one sub-clip (its first, middle and last frames, or
+    ... tools/group_clips.py EPISODES --probe TR1 [t ...]     stills of one sub-clip (its first, middle and last frames, or
                                                              the times given) in the scratch folder, for framing a camera
 
 Writes static/videos/groups/<group>.mp4 (960x640, H.264, no sound, loops: the end dissolves into the start) with a
@@ -43,54 +43,54 @@ FOVY = 40                        # the HUD's field of view
 #   was when it jumps or opens; ('trail', object, seconds) draws the path the object took over the last seconds on the
 #   table; ('trail3d', object, seconds) a short streak behind a flying object.
 # hide: geom names (prefixes) not drawn, e.g. a ceiling the camera would look through.
-# floor='light_gray': the floor drawn in the plain light grey of B1 and B5 (B4's rooms have a wood floor; the HUD draws
+# floor='light_gray': the floor drawn in the plain light grey of PL1 and PL5 (PL4's rooms have a wood floor; the HUD draws
 #   its own light floor for every scene).
 CLIPS = {
     'track': [
-        dict(code='A1', name='Teleporting target', what='the target jumps as the hand closes in',
+        dict(code='TR1', name='Teleporting target', what='the target jumps as the hand closes in',
              ep='paper_sweep_4/000_papers-a11_teleport_grasp_s9001_claude', t=(94.4, 97.4), speed=1,
              cam=dict(look=(0.27, 0.03, 0.76), dist=1.42, az=30, el=30), fx=[('ghost', 'target')]),
-        dict(code='A2', name='Moving goal', what='the goal jumps as the object nears it',
+        dict(code='TR2', name='Moving goal', what='the goal jumps as the object nears it',
              ep='paper_sweep_4/004_papers-a12_moving_goal_s9002_claude', t=(93.7, 96.9), speed=1,
              cam=dict(look=(0.27, 0.0, 0.74), dist=1.42, az=30, el=40), fx=[('ghost', 'goal_0')]),
-        dict(code='A3', name='Wandering target', what='the target drifts along a random path',
+        dict(code='TR3', name='Wandering target', what='the target drifts along a random path',
              ep='paper_sweep_4/000_papers-a21_moving_capture_s9004_claude', t=(58.6, 64.6), speed=2,
              cam=dict(look=(0.3, 0.0, 0.78), dist=1.25, az=30, el=40), fx=[('trail', 'target', 10.0)]),
-        dict(code='A4', name='Slot wall', what='the target slides through the wall slot',
+        dict(code='TR4', name='Slot wall', what='the target slides through the wall slot',
              ep='paper_sweep_4/009_papers-a22_slot_wall_s9001_claude', t=(73.5, 77.3), speed=1,
              cam=dict(look=(0.27, 0.05, 0.74), dist=1.42, az=34, el=32), fx=[('trail', 'target', 4.0)]),
     ],
     'plan': [
-        dict(code='B1', name='Window and crawl', what='two rooms joined by a window and a crawl hole',
+        dict(code='PL1', name='Window and crawl', what='two rooms joined by a window and a crawl hole',
              ep='paper_sweep_4/013_papers-b1_window_crawl_s9006_claude', t=(0.0, 4.6), speed=1,
              cam=dict(look=(-0.4, -0.15, 0.3), dist=5.5, az=(200, 520), el=62, ease=False)),
-        dict(code='B1', name='Window and crawl', what='the robot crawls through the hole',
+        dict(code='PL1', name='Window and crawl', what='the robot crawls through the hole',
              ep='paper_sweep_4/013_papers-b1_window_crawl_s9006_claude', t=(566.2, 574.3), speed=3,
              cam=dict(look=(0.45, 1.4, 0.35), dist=3.4, az=-30, el=24)),
-        dict(code='B4', name='Pressure plate', what='two rooms; the target on a plate holds the door between them open',
+        dict(code='PL4', name='Pressure plate', what='two rooms; the target on a plate holds the door between them open',
              ep='paper_sweep_4/022_papers-b3_pressure_plate_s9002_claude', t=(0.0, 4.0), speed=1,
              cam=dict(look=(-0.3, 0.55, 0.3), dist=5.8, az=(250, 530), el=62, ease=False), floor='light_gray'),
-        dict(code='B5', name='Gesture gates', what='the pose on the sign opens the door',
+        dict(code='PL5', name='Gesture gates', what='the pose on the sign opens the door',
              ep='paper_sweep_4/025_papers-b4_gesture_gates_s9002_claude', t=(49.0, 52.6), speed=1,
              cam=dict(look=(-2.25, -0.05, 1.05), dist=3.3, az=172, el=14), fx=[('ghost', 'door_1')]),
-        dict(code='B5', name='Gesture gates', what='through the open door, hand still raised',
+        dict(code='PL5', name='Gesture gates', what='through the open door, hand still raised',
              ep='paper_sweep_4/025_papers-b4_gesture_gates_s9002_claude', t=(73.5, 83.1), speed=3,
              cam=dict(look=((-2.5, -0.15, 1.0), (-1.2, -0.3, 1.0)), dist=3.4, az=185, el=14)),
     ],
     'fast': [
-        dict(code='C1', name='Conveyor pick', what='items stream past at 20 cm/s',
+        dict(code='FA1', name='Conveyor pick', what='items stream past at 20 cm/s',
              ep='group_c_v8/c1_conveyor_pick_v020_s9009', t=(20.0, 22.6), speed=1,
              cam=dict(look=(0.3, 0.0, 0.66), dist=2.1, az=18, el=26)),
-        dict(code='C2', name='Ball maze', what='the ball rolls as the board tilts',
+        dict(code='FA2', name='Ball maze', what='the ball rolls as the board tilts',
              ep='group_c_v8/c2_ball_maze_s9001_plane', t=(120.4, 123.2), speed=1,
              cam=dict(look=(0.31, 0.0, 0.86), dist=0.85, az=0, el=62)),
-        dict(code='C3', name='Balloon keep-up', what='the balloon keeps coming down',
+        dict(code='FA3', name='Balloon keep-up', what='the balloon keeps coming down',
              ep='group_c_v8/c3_balloon_keepup_s9001_sphere', t=(25.0, 27.6), speed=1,
              cam=dict(look=(0.2, -0.05, 1.1), dist=3.0, az=-40, el=12)),
-        dict(code='C4', name='Paddle return', what='a served ball flies in',
+        dict(code='FA4', name='Paddle return', what='a served ball flies in',
              ep='group_c_v8/c4_paddle_return_L0_s9001', t=(32.9, 35.1), speed=1,
              cam=dict(look=(0.8, 0.0, 0.6), dist=2.7, az=-145, el=28), fx=[('trail3d', 'ball_0', 0.3)]),
-        dict(code='C6', name='Swinging banana', what='the banana swings on its string',
+        dict(code='FA6', name='Swinging banana', what='the banana swings on its string',
              ep='group_c_v8/c6_banana_swing_wide_s9001', t=(1.4, 4.4), speed=1,
              cam=dict(look=(0.3, 0.03, 0.86), dist=1.75, az=25, el=12)),
     ],
@@ -141,7 +141,7 @@ class Episode:
         self.changes.sort(key=lambda c: c[0])
 
     def light_floor(self):
-        """Draw the floor as B1 and B5 have it: their 'floor_light_gray' texture (140 grey), not reflective."""
+        """Draw the floor as PL1 and PL5 have it: their 'floor_light_gray' texture (140 grey), not reflective."""
         m = self.m
         g = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, 'floor')
         mat = m.geom_matid[g] if g >= 0 else -1

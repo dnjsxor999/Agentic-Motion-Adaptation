@@ -1,189 +1,74 @@
 {
- "duration": 102.96,
- "chapters": [
-  {
-   "name": "TRACK",
-   "start": 0.0,
-   "end": 21.08
-  },
-  {
-   "name": "PLAN",
-   "start": 21.08,
-   "end": 69.24
-  },
-  {
-   "name": "FAST",
-   "start": 69.24,
-   "end": 102.96
-  }
- ],
+ "duration": 43.2,
  "cuts": [
   {
-   "task": "A1",
-   "name": "Teleporting target",
+   "task": "TR3",
+   "name": "Wandering target",
    "start": 0.0,
    "end": 4.8,
    "speed": 2
   },
   {
-   "task": "A2",
+   "task": "TR2",
    "name": "Moving goal",
    "start": 4.8,
    "end": 9.4,
    "speed": 2
   },
   {
-   "task": "A3",
-   "name": "Wandering target",
-   "start": 9.4,
-   "end": 14.0,
-   "speed": 2
-  },
-  {
-   "task": "A4",
-   "name": "Slot wall",
-   "start": 14.0,
-   "end": 17.6,
-   "speed": 2
-  },
-  {
-   "task": "A4",
-   "name": "Slot wall",
-   "start": 17.6,
-   "end": 21.08,
-   "speed": 4
-  },
-  {
-   "task": "B1",
-   "name": "Window and crawl",
-   "start": 21.08,
-   "end": 25.6,
-   "speed": 4
-  },
-  {
-   "task": "B1",
-   "name": "Window and crawl",
-   "start": 25.6,
-   "end": 29.2,
-   "speed": 6
-  },
-  {
-   "task": "B1",
-   "name": "Window and crawl",
-   "start": 29.2,
-   "end": 33.28,
-   "speed": 4
-  },
-  {
-   "task": "B2",
-   "name": "Blocked goal",
-   "start": 33.28,
-   "end": 37.88,
-   "speed": 4
-  },
-  {
-   "task": "B2",
-   "name": "Blocked goal",
-   "start": 37.88,
-   "end": 42.48,
-   "speed": 8
-  },
-  {
-   "task": "B3",
-   "name": "Blocked target",
-   "start": 42.48,
-   "end": 48.08,
-   "speed": 4
-  },
-  {
-   "task": "B3",
-   "name": "Blocked target",
-   "start": 48.08,
-   "end": 53.48,
-   "speed": 2
-  },
-  {
-   "task": "B4",
-   "name": "Pressure plate",
-   "start": 53.48,
-   "end": 58.08,
-   "speed": 4
-  },
-  {
-   "task": "B4",
-   "name": "Pressure plate",
-   "start": 58.08,
-   "end": 61.68,
-   "speed": 4
-  },
-  {
-   "task": "B5",
-   "name": "Gesture gates",
-   "start": 61.68,
-   "end": 65.28,
-   "speed": 2
-  },
-  {
-   "task": "B5",
-   "name": "Gesture gates",
-   "start": 65.28,
-   "end": 69.24,
-   "speed": 4
-  },
-  {
-   "task": "C1",
+   "task": "FA1",
    "name": "Conveyor pick",
-   "start": 69.24,
-   "end": 74.04,
+   "start": 9.4,
+   "end": 14.28,
    "speed": 1
   },
   {
-   "task": "C2",
+   "task": "FA2",
    "name": "Ball maze",
-   "start": 74.04,
-   "end": 77.96,
+   "start": 14.28,
+   "end": 18.2,
    "speed": 3
   },
   {
-   "task": "C2",
+   "task": "FA2",
    "name": "Ball maze",
-   "start": 77.96,
-   "end": 80.56,
+   "start": 18.2,
+   "end": 20.8,
    "speed": 2
   },
   {
-   "task": "C2",
+   "task": "FA2",
    "name": "Ball maze",
-   "start": 80.56,
-   "end": 83.76,
+   "start": 20.8,
+   "end": 24.0,
    "speed": 1
   },
   {
-   "task": "C3",
+   "task": "FA3",
    "name": "Balloon keep-up",
-   "start": 83.76,
-   "end": 88.36,
+   "start": 24.0,
+   "end": 28.6,
    "speed": 1
   },
   {
-   "task": "C4",
+   "task": "FA4",
    "name": "Paddle return",
-   "start": 88.36,
-   "end": 91.96,
+   "start": 28.6,
+   "end": 32.2,
    "speed": 1
   },
   {
-   "task": "C5",
+   "task": "FA5",
    "name": "Pan toss",
-   "start": 91.96,
-   "end": 97.16,
+   "start": 32.2,
+   "end": 37.4,
    "speed": 1
   },
   {
-   "task": "C6",
+   "task": "FA6",
    "name": "Swinging banana",
-   "start": 97.16,
-   "end": 102.96,
+   "start": 37.4,
+   "end": 43.2,
    "speed": 1
   }
  ]

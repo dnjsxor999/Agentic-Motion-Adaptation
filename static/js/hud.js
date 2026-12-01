@@ -13,43 +13,43 @@
   // the paper's tasks (Table I) and, for each, the recorded episode shown here (one per task for now)
   var GROUPS = [
     { name: 'TRACK', what: 'the target or the goal moves while the robot reaches', tasks: [
-      { code: 'A1', name: 'Teleporting target', what: 'the target jumps up to three times as a hand closes in',
+      { code: 'TR1', name: 'Teleporting target', what: 'the target jumps up to three times as a hand closes in',
         ep: 'paper_sweep_4/000_papers-a11_teleport_grasp_s9001_claude' },
-      { code: 'A2', name: 'Moving goal', what: 'the placement goal jumps as the held object nears it',
+      { code: 'TR2', name: 'Moving goal', what: 'the placement goal jumps as the held object nears it',
         ep: 'paper_sweep_4/004_papers-a12_moving_goal_s9002_claude' },
-      { code: 'A3', name: 'Wandering target', what: 'the target drifts along a random path at 2–5 cm/s',
+      { code: 'TR3', name: 'Wandering target', what: 'the target drifts along a random path at 2–5 cm/s',
         ep: 'paper_sweep_4/006_papers-a21_moving_capture_s9001_claude' },
-      { code: 'A4', name: 'Slot wall', what: 'the target slides through a wall slot the arm cannot follow',
+      { code: 'TR4', name: 'Slot wall', what: 'the target slides through a wall slot the arm cannot follow',
         ep: 'paper_sweep_4/009_papers-a22_slot_wall_s9001_claude' }
     ] },
     { name: 'PLAN', what: 'the robot has to work out what must happen first', tasks: [
-      { code: 'B1', name: 'Window and crawl', what: 'a crawl hole joins two rooms; the object must pass a window',
+      { code: 'PL1', name: 'Window and crawl', what: 'a crawl hole joins two rooms; the object must pass a window',
         ep: 'paper_sweep_4/013_papers-b1_window_crawl_s9006_claude' },
-      { code: 'B2', name: 'Blocked goal', what: 'the goal is occupied, on a table too low to reach standing',
+      { code: 'PL2', name: 'Blocked goal', what: 'the goal is occupied, on a table too low to reach standing',
         ep: 'paper_sweep_4/015_papers-b2a_clear_goal_s9002_claude' },
-      { code: 'B3', name: 'Blocked target', what: 'a slab rests on the target and has to come off first',
+      { code: 'PL3', name: 'Blocked target', what: 'a slab rests on the target and has to come off first',
         ep: 'paper_sweep_4/018_papers-b2b_clear_access_s9001_claude' },
-      { code: 'B4', name: 'Pressure plate', what: 'the target holds a door open; a substitute must replace it',
+      { code: 'PL4', name: 'Pressure plate', what: 'the target holds a door open; a substitute must replace it',
         ep: 'paper_sweep_4/022_papers-b3_pressure_plate_s9002_claude' },
-      { code: 'B5', name: 'Gesture gates', what: 'two doors open for the body pose drawn on a sign',
+      { code: 'PL5', name: 'Gesture gates', what: 'two doors open for the body pose drawn on a sign',
         ep: 'paper_sweep_4/025_papers-b4_gesture_gates_s9002_claude' }
     ] },
     { name: 'FAST', what: 'targets move too fast to follow by looking', tasks: [
-      { code: 'C1', name: 'Conveyor pick', what: 'a named item among twelve rides a belt at 5–20 cm/s',
+      { code: 'FA1', name: 'Conveyor pick', what: 'a named item among twelve rides a belt at 5–20 cm/s',
         ep: 'group_c_v8/c1_conveyor_pick_v012_s9002' },
-      { code: 'C2', name: 'Ball maze', what: 'a ball is steered to a cup by tilting a hand-held maze',
+      { code: 'FA2', name: 'Ball maze', what: 'a ball is steered to a cup by tilting a hand-held maze',
         ep: 'group_c_v8/c2_ball_maze_s9001_plane' },
-      { code: 'C3', name: 'Balloon keep-up', what: 'a balloon is kept up with a paddle for 60 s',
+      { code: 'FA3', name: 'Balloon keep-up', what: 'a balloon is kept up with a paddle for 60 s',
         ep: 'group_c_v8/c3_balloon_keepup_s9001_sphere' },
-      { code: 'C4', name: 'Paddle return', what: 'served balls are returned over the net, ten in a row',
+      { code: 'FA4', name: 'Paddle return', what: 'served balls are returned over the net, ten in a row',
         ep: 'group_c_v8/c4_paddle_return_L0_s9001' },
-      { code: 'C5', name: 'Pan toss', what: 'diced pieces are tossed and caught five times',
+      { code: 'FA5', name: 'Pan toss', what: 'diced pieces are tossed and caught five times',
         ep: 'group_c_v8/c5_pan_toss_s9003' },
-      { code: 'C6', name: 'Swinging banana', what: 'a banana hangs on a string swinging at up to 0.8 m/s',
+      { code: 'FA6', name: 'Swinging banana', what: 'a banana hangs on a string swinging at up to 0.8 m/s',
         ep: 'group_c_v8/c6_banana_swing_wide_s9001' }
     ] }
   ];
-  var DEFAULT = 'A3';
+  var DEFAULT = 'TR3';
 
   var $ = function (id) { return document.getElementById(id); };
   var rail = $('hud-rail'), shell = $('hud-shell'), view = $('hud-view'), scaler = $('hud-scaler'), frame = $('hud-frame');
@@ -153,12 +153,12 @@
   }, { rootMargin: '600px 0px' });
   io.observe(shell);
 
-  // ?task=C6 (or #simulation-C6) opens the page with that replay selected: a link to share one task
+  // ?task=FA6 (or #simulation-FA6) opens the page with that replay selected: a link to share one task
   var want = (new URLSearchParams(location.search).get('task') || (location.hash.match(/^#simulation-(\w+)$/) || [])[1] || DEFAULT).toUpperCase();
   select(all.filter(function (t) { return t.code === want; })[0] || all[0], false);
   $('hud-home').href = HUD;
 
-  // the task chips on the group cards above (data-hud-task="A1"): pick that replay and bring the HUD into view
+  // the task chips on the group cards above (data-hud-task="TR1"): pick that replay and bring the HUD into view
   document.addEventListener('click', function (e) {
     var chip = e.target.closest && e.target.closest('[data-hud-task]');
     if (!chip) return;

@@ -20,17 +20,17 @@ Sections, top to bottom:
 5. **Method**: Figure 1 (window-and-crawl variant), animated in eight steps (~53 s, looping; `PACE` in `method.js`
    sets the speed) in the style of the pipeline HUD: the acting block lights up, messages travel the arrows as dots,
    the Edit panel's confidence and curve draw themselves, the Watch panel re-edits, and a playhead runs the timeline of
-   the recorded A3 episode in sync. The **Animation** switch turns it off: the figure as in the paper.
+   the recorded TR3 episode in sync. The **Animation** switch turns it off: the figure as in the paper.
 6. **Edit**: a small copy of the figure with the DM's Edit and Watch panels lit and a zoom from them to a canvas that
-   replays the recorded A3 reach at its real speed: the motion as stored, the DM's edit, the five re-edits that follow
+   replays the recorded TR3 reach at its real speed: the motion as stored, the DM's edit, the five re-edits that follow
    the moving object, and the catch.
-7. **Sim tasks in changing scenes**: three cards introduce the task groups (TRACK, PLAN, FAST: a looping clip of
-   what changes in their scenes, with the task on screen named in the corner and its chip lit; what changes; the
-   tasks, whose chips open their replays), a note that no privileged information is used, a highlight reel of the
-   tasks (1:43: the key moment of each, replayed from the HUD's episodes, TRACK then PLAN then FAST, with the task and
-   its speed named on the video and a chapter bar per group), then the pipeline HUD
+7. **Sim tasks in changing scenes**: the sim highlights first (43 s, replayed from the HUD's episodes: TR3 and TR2,
+   then FA1-FA6 in one flow, with the task and its speed named on the video), then three cards introduce the task
+   groups (TRACK, PLAN, FAST: a looping clip of what changes in their scenes, with the task on screen named in the
+   corner and its chip lit; what changes; the tasks, whose chips open their replays), a note that no privileged
+   information is used, then the pipeline HUD
    (`dnjsxor999.github.io/sprout-sim-hud`) embedded with `?embed=1` (no episode picker, Record or Connect), scaled to the
-   page, with the paper's tasks in a list beside it (TRACK A1-A4, PLAN B1-B5, FAST C1-C6).
+   page, with the paper's tasks in a list beside it (TRACK TR1-TR4, PLAN PL1-PL5, FAST FA1-FA6, the paper's codes).
 8. **Results**: the problem, then three findings, each a one-line takeaway, its chart, then a short explanation: task
    success (Table I: all 150 episodes, or per task by group, warm or cold baselines), silent re-editing and the two
    ablations (Table IV), and anticipation against target speed (Fig. 4). Charts grow in when scrolled into view, have
@@ -54,7 +54,7 @@ static/figure/method.svg    the figure (built by ADLIB-figures/src/site_figure.p
 static/data/edit_demo.json  the recorded reach for the Edit demo (built by tools/edit_demo_data.py)
 static/data/results.json    the numbers of Table I, Table IV and Fig. 4 (built by tools/results_data.py)
 static/data/highlights.json the reel's chapters and cuts, in reel seconds (built by tools/make_highlights.py)
-static/data/sim_highlights.json  the sim reel's chapters (groups) and cuts (built by tools/sim_highlights.py)
+static/data/sim_highlights.json  the sim reel's cuts: task, span, speed (built by tools/sim_highlights.py)
 static/data/group_clips.json  the cards' clips: which task is on screen when (built by tools/group_clips.py)
 static/videos/              the real-robot clips (H.264, no sound) and their posters (built by tools/encode_videos.sh),
                             highlights.mp4 (tools/make_highlights.py), groups/ (the cards' clips, tools/group_clips.py),
@@ -97,7 +97,7 @@ have it for the embedded replays to hide the picker, Record and Connect.
   renders them from the HUD's recorded episodes (the list of sub-clips is at the top of the script).
 * **The sim reel**: `MUJOCO_GL=egl ~/sprout-sim/.venv/bin/python tools/sim_highlights.py ~/sprout-sim-hud/episodes`
   renders it from the same episodes. Its cuts (task, episode, times, speed, camera) are in `CUTS` at the top; `--sheet`
-  renders stills of every cut, and `--probe A1` of one, for framing a camera.
+  renders stills of every cut, and `--probe TR3` of one, for framing a camera.
 * **Videos**: `tools/encode_videos.sh <folder> [name ...]` (the list of clips with their start, poster and end times
   is in the script: the banana's takes start at 0:28 and 1:25 of the recordings, the maze's at 1:50 and 1:58; the
   handheld plate ends at 2:08 and the hand-over at 1:57); the texts and starting speeds are in `static/js/showcase.js`.
