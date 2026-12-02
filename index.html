@@ -292,7 +292,7 @@
     </div>
 
     <p class="sub-center">
-      Fifteen tasks in three groups, each named for what it asks of the robot. In every task, something the first plan relied on stops being true while the robot acts, or cannot be known until the robot has looked and tried.
+      The fifteen tasks are built around one decision: when to reason. TRACK tests that decision directly. PLAN and FAST sit at its two extremes. In PLAN, no edit of a motion can finish the task, so progress depends on rethinking. In FAST, edits are enough but must arrive in time.
     </p>
 
     <div class="groups">
@@ -306,7 +306,7 @@
         </div>
         <div class="gc-body">
           <p class="gc-tag">The target moves while the hand is on its way.</p>
-          <p class="gc-text">The target or the goal jumps, drifts, or slides out of reach mid-motion. The motion must stay on it, or the robot must switch hands or step.</p>
+          <p class="gc-text">The target or the goal jumps, drifts, or slides away mid-motion. An edit can follow some of these changes. Others put the target out of reach, and the robot must choose another action. It is not told which kind it faces.</p>
           <p class="gc-change"><b>What changes</b>where the target or the goal is</p>
           <div class="gc-tasks">
             <button type="button" class="gc-task" data-hud-task="TR1"><span class="code">TR1</span>Teleporting target</button>
@@ -327,8 +327,8 @@
         </div>
         <div class="gc-body">
           <p class="gc-tag">Work out what has to happen first.</p>
-          <p class="gc-text">The way is blocked, and the instruction does not say how to clear it. The robot must find the step that has to come first.</p>
-          <p class="gc-change"><b>What changes</b>what the robot can do next</p>
+          <p class="gc-text">Adjusting one motion cannot finish the task, and the instruction does not give the steps. The agent must work out which steps are needed and in what order, while the robot walks, kneels, and crawls.</p>
+          <p class="gc-change"><b>What has to be found out</b>the steps, and their order</p>
           <div class="gc-tasks">
             <button type="button" class="gc-task" data-hud-task="PL1"><span class="code">PL1</span>Window and crawl</button>
             <button type="button" class="gc-task" data-hud-task="PL2"><span class="code">PL2</span>Blocked goal</button>
@@ -349,7 +349,7 @@
         </div>
         <div class="gc-body">
           <p class="gc-tag">Too fast to follow by looking.</p>
-          <p class="gc-text">Belts, served balls, a falling balloon and a swinging banana move faster than a look-then-react loop. The DM must aim where the target will be.</p>
+          <p class="gc-text">Belts, served balls, a falling balloon and a swinging banana do not wait for the motion. Edits are enough here, but they must arrive in time, so the DM anticipates where the target will be.</p>
           <p class="gc-change"><b>What changes</b>where the target will be by the time the hand arrives</p>
           <div class="gc-tasks">
             <button type="button" class="gc-task" data-hud-task="FA1"><span class="code">FA1</span>Conveyor pick</button>

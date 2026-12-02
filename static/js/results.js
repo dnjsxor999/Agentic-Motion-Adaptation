@@ -28,8 +28,9 @@
       'slides out of reach (TR4).',
     PLAN: 'AgP+ is the strongest baseline here. In a still scene with time to think, it reasons through PL3–PL5. ' +
       'HuGo+’s program looks at no image while it runs, so it cannot read the sign of PL5 (0 of 10).',
-    FAST: 'This group needs both at once. AgP+ aims where the target was at its last look (11.7%). HuGo+ cannot read ' +
-      'the maze of FA2 (0 of 10) and completes 33.3%. ADLIB completes 73.3%.'
+    FAST: 'HuGo+ is the strongest baseline here, at 33.3% against 11.7% for AgP+. Its program reads no images, so it ' +
+      'cannot read the maze of FA2 (0 of 10). AgP+ aims each motion where the target was at its last look. ADLIB ' +
+      'completes 73.3%.'
   };
   var D;
 

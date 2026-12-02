@@ -12,7 +12,7 @@
 
   // the paper's tasks (Table I) and, for each, the recorded episode shown here (one per task for now)
   var GROUPS = [
-    { name: 'TRACK', what: 'the target or the goal moves while the robot reaches', tasks: [
+    { name: 'TRACK', what: 'the target or the goal moves while the robot reaches for it', tasks: [
       { code: 'TR1', name: 'Teleporting target', what: 'the target jumps up to three times as a hand closes in',
         ep: 'paper_sweep_4/000_papers-a11_teleport_grasp_s9001_claude' },
       { code: 'TR2', name: 'Moving goal', what: 'the placement goal jumps as the held object nears it',
@@ -34,14 +34,14 @@
       { code: 'PL5', name: 'Gesture gates', what: 'two doors open for the body pose drawn on a sign',
         ep: 'paper_sweep_4/025_papers-b4_gesture_gates_s9002_claude' }
     ] },
-    { name: 'FAST', what: 'targets move too fast to follow by looking', tasks: [
+    { name: 'FAST', what: 'advanced tasks whose targets move too fast to follow by looking', tasks: [
       { code: 'FA1', name: 'Conveyor pick', what: 'a named item among twelve rides a belt at 5–20 cm/s',
         ep: 'group_c_v8/c1_conveyor_pick_v012_s9002' },
       { code: 'FA2', name: 'Ball maze', what: 'a ball is steered to a cup by tilting a hand-held maze',
         ep: 'group_c_v8/c2_ball_maze_s9001_plane' },
       { code: 'FA3', name: 'Balloon keep-up', what: 'a balloon is kept up with a paddle for 60 s',
         ep: 'group_c_v8/c3_balloon_keepup_s9001_sphere' },
-      { code: 'FA4', name: 'Paddle return', what: 'served balls are returned over the net, ten in a row',
+      { code: 'FA4', name: 'Paddle return', what: 'at least seven of ten served balls are returned',
         ep: 'group_c_v8/c4_paddle_return_L0_s9001' },
       { code: 'FA5', name: 'Pan toss', what: 'diced pieces are tossed and caught five times',
         ep: 'group_c_v8/c5_pan_toss_s9003' },
