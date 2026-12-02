@@ -67,7 +67,7 @@ CLIPS = {
         dict(code='PL1', name='Window and crawl', what='the robot crawls through the hole',
              ep='paper_sweep_4/013_papers-b1_window_crawl_s9006_claude', t=(566.2, 574.3), speed=3,
              cam=dict(look=(0.45, 1.4, 0.35), dist=3.4, az=-30, el=24)),
-        dict(code='PL4', name='Pressure plate', what='two rooms; the target on a plate holds the door between them open',
+        dict(code='PL4', name='Pressure plate', what='two rooms, and the target on a plate holds the door between them open',
              ep='paper_sweep_4/022_papers-b3_pressure_plate_s9002_claude', t=(0.0, 4.0), speed=1,
              cam=dict(look=(-0.3, 0.55, 0.3), dist=5.8, az=(250, 530), el=62, ease=False), floor='light_gray'),
         dict(code='PL5', name='Gesture gates', what='the pose on the sign opens the door',

@@ -215,7 +215,7 @@ button { font: inherit; color: inherit; }
 .roles { list-style: none; margin: 30px auto 0; padding: 0; max-width: 840px; display: grid; gap: 10px; }
 .role {
   --c: var(--dm); --c-ink: var(--dm-ink); --c-soft: var(--dm-soft);
-  display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 6px 14px; align-items: baseline;
+  display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 6px 14px; align-items: baseline;
   padding: 14px 20px 14px 16px; border-radius: 14px; background: var(--c-soft);
   border: 1px solid color-mix(in srgb, var(--c) 34%, transparent);
 }

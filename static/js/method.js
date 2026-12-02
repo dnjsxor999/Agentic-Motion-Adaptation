@@ -29,11 +29,11 @@
     { key: 'decide', label: 'Decide what', c: C.llm, dur: 1.7, te: [12.9, 50.2],
       on: ['agent', 'library'], half: ['task'], lit: { agent: 'llm' },
       pulses: [['flow-lib-agent', 0.15, C.mem], ['flow-action', 1.05, C.llm]],
-      text: '<b>The LLM decides what.</b> It picks a motion <i>m</i> from the library, binds it (<i>b</i>) to something it sees, and adds a one-line hint <i>h</i>.' },
+      text: '<b>The language agent decides what.</b> It picks a motion <i>m</i> from the library, binds it (<i>b</i>) to something it sees, and adds a one-line hint <i>h</i>.' },
     { key: 'ground', label: 'Ground', c: C.dm, dur: 1.2, te: [50.2, 55.3],
       on: ['dm'], half: ['library'], sub: { 'dm-ground': 'on', 'dm-edit': 'half', 'dm-watch': 'half' }, lit: { 'dm-ground': 'dm' },
       pulses: [['flow-lib-dm', 0.0, C.mem]], fx: 'ground',
-      text: '<b>Ground.</b> The DM lists the ways the motion can be done in this scene: from which side, with which grip, how high, at what angle.' },
+      text: '<b>Ground.</b> The DM lists the options for the motion in this scene: from which side, with which grip, how high, at what angle.' },
     { key: 'edit', label: 'Edit', c: C.dm, dur: 1.6, te: [55.3, 56.94],
       on: ['dm'], sub: { 'dm-ground': 'half', 'dm-edit': 'on', 'dm-watch': 'half' }, lit: { 'dm-edit': 'dm' }, fx: 'edit',
       text: '<b>Edit.</b> It takes the option it is most confident in and moves the motion\'s control points onto the object.' },
@@ -44,7 +44,7 @@
     { key: 'watch', label: 'Watch & re-edit', c: C.dm, dur: 3.5, te: [58.8, 68.19],
       on: ['dm', 'robot'], sub: { 'dm-ground': 'half', 'dm-edit': 'half', 'dm-watch': 'on' }, lit: { 'dm-watch': 'dm' },
       pulses: [['flow-state', 0.2, C.eng], ['flow-state', 1.3, C.eng], ['flow-state', 2.4, C.eng]], fx: 'watch',
-      text: '<b>Watch.</b> The object keeps moving. The DM re-edits the running motion five times, on its own: the LLM is not called.' },
+      text: '<b>Watch.</b> The object keeps moving. The DM re-edits the running motion five times on its own, without calling the agent.' },
     { key: 'keep', label: 'Keep', c: C.ok, dur: 1.3, te: [68.19, 76.2],
       on: ['robot', 'library'], half: ['dm'], lit: { 'lib-kept': 'ok', robot: 'eng' },
       pulses: [['flow-kept', 0.1, C.ok]],
@@ -52,7 +52,7 @@
     { key: 'rethink', label: 'Rethink', c: C.fail, dur: 2.0, te: [76.2, 76.2],
       on: ['dm', 'agent'], lit: { agent: 'llm' },
       pulses: [['flow-rethink', 0.15, C.fail]],
-      text: '<b>Rethink, on demand.</b> Only when no option fits does the DM halt the motion and ask the LLM to decide again. In this episode it never had to.' }
+      text: '<b>Rethink, on demand.</b> Only when no option fits does the DM halt the motion and ask the agent to decide again. In this episode it never had to.' }
   ];
   var t0 = 0;
   STEPS.forEach(function (s) { s.t0 = t0; t0 += s.dur; });

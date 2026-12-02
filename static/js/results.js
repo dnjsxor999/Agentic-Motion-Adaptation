@@ -294,7 +294,7 @@
 
     function drawAll() {
       var W = Math.max(300, ui.body.clientWidth), narrow = W < 620;
-      ui.sub.textContent = '15 tasks × 10 seeds, judged by the environment. Bars: share of episodes completed; whiskers: 95% intervals.';
+      ui.sub.textContent = '15 tasks × 10 seeds, judged by the environment. Bars: share of episodes completed. Whiskers: 95% intervals.';
       legendItems(ui.legend, []);
       ui.cap.textContent = 'Cold: a first attempt. ADLIB always runs cold. Warm (+): after the baseline’s own improvement ' +
         'loop on separate development seeds, then frozen. That practice is not counted. All methods share the language ' +
@@ -521,7 +521,7 @@
     var tp = tipFor(card);
     var V = D.speed.speed_cmps;
     var SER = [['anticipating', 'anticipating', C.antic], ['non_anticipating', 'not anticipating', C.naive]];
-    ui.sub.textContent = 'TR3, the target driven at a constant speed; ' + D.speed.seeds_per_point + ' seeds per point.';
+    ui.sub.textContent = 'TR3 with the target driven at a constant speed, ' + D.speed.seeds_per_point + ' seeds per point.';
     legendItems(ui.legend, SER.map(function (s) { return { c: s[2], t: 'DM ' + s[1], line: true }; }));
     ui.cap.textContent = 'Lag: the distance from the grasp point to the target when the fingers close. Shaded, ' +
       '4–8 cm/s: the target moves farther between two looks of the DM (about 0.25 s) than the fingers’ slack (about 1 cm).';
