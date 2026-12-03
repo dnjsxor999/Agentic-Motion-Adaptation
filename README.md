@@ -18,10 +18,12 @@ Sections, top to bottom:
    DM: decides how, Edit and Watch; Execute: the robot's controllers), each with a short key to the figure's own terms
    and marks for that block (a_k = (m, b, h), I_t and G_t, Ground and confidence, as stored / edited, carry on /
    re-edit / rethink, x_t, kept on success), taken from the paper's caption of the figure.
-5. **Method**: Figure 1 (window-and-crawl variant), animated in eight steps (~53 s, looping; `PACE` in `method.js`
-   sets the speed) in the style of the pipeline HUD: the acting block lights up, messages travel the arrows as dots,
-   the Edit panel's confidence and curve draw themselves, the Watch panel re-edits, and a playhead runs the timeline of
-   the recorded TR3 episode in sync. The **Animation** switch turns it off: the figure as in the paper.
+5. **System**: the paper's Figure 2 (ADLIB-figures paper_figure.configure: the Language Agent (LA), the DM that decides
+   how and when, Edit and Watch tagged how and when, the edited motion from Edit to Execute), animated in eight steps
+   (~53 s, looping; `PACE` in `method.js` sets the speed) in the style of the pipeline HUD: the acting block lights up,
+   messages travel the arrows as dots, the Edit panel's confidence and curve draw themselves, the Watch panel re-edits,
+   the last step shows the on-demand calls (a hint from Ground, a rethink from Watch), and a playhead runs the timeline
+   of the recorded TR3 episode in sync. The **Animation** switch turns it off: the figure as in the paper.
 6. **Edit**: a small copy of the figure with the DM's Edit and Watch panels lit and a zoom from them to a canvas that
    replays the recorded TR3 reach at its real speed: the motion as stored, the DM's edit, the five re-edits that follow
    the moving object, and the catch.
