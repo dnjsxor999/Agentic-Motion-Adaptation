@@ -1,5 +1,5 @@
 {
- "source": "Table I (tables/main.tex), Table IV (tables/routing.tex), Fig. 4 (figures/speed.tex) of the paper",
+ "source": "Table I (tables/main.tex), Table IV (tables/routing.tex) and the target-speed figure (figures/tikz/speed.tex) of the paper",
  "methods": [
   "ADLIB",
   "AgP",
@@ -500,20 +500,38 @@
   },
   "lag_cm": {
    "anticipating": [
-    0.3,
-    0.5,
-    0.6,
-    0.8,
-    1.1,
-    1.9
+    0.61,
+    0.72,
+    0.83,
+    0.96,
+    1.17,
+    1.95
    ],
    "non_anticipating": [
-    0.3,
-    0.7,
-    1.4,
-    2.9,
-    4.6,
-    6.2
+    0.57,
+    0.98,
+    1.39,
+    2.53,
+    3.77,
+    4.93
+   ]
+  },
+  "lag_sd_cm": {
+   "anticipating": [
+    0.19,
+    0.19,
+    0.21,
+    0.29,
+    0.33,
+    0.58
+   ],
+   "non_anticipating": [
+    0.16,
+    0.23,
+    0.31,
+    0.51,
+    0.55,
+    0.66
    ]
   },
   "seeds_per_point": 5

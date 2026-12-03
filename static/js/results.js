@@ -1,5 +1,6 @@
 /* Results: three findings of the paper, each a takeaway, a chart, then a short explanation. The charts are drawn here as SVG from
-   static/data/results.json, which tools/results_data.py reads off the paper's own sources (Table I, Table IV, Fig. 4).
+   static/data/results.json, which tools/results_data.py reads off the paper's own sources (Table I, Table IV, the target-speed
+   figure).
    After MeMoREval's page: a chart waits until it scrolls into view, then its bars grow from the baseline and its lines
    draw; every mark has a hover and keyboard-focus tooltip; every card has a table view with all of its numbers.
    Colours were checked for colour-blind separation with the dataviz validator: ADLIB teal, AgP blue, HuGo orange
@@ -524,12 +525,19 @@
     var SER = [['anticipating', 'anticipating', C.antic], ['non_anticipating', 'not anticipating', C.naive]];
     ui.sub.textContent = 'TR3 with the target driven at a constant speed, ' + D.speed.seeds_per_point + ' seeds per point.';
     legendItems(ui.legend, SER.map(function (s) { return { c: s[2], t: 'DM ' + s[1], line: true }; }));
-    ui.cap.textContent = 'Lag: the distance from the grasp point to the target when the fingers close. Shaded, ' +
-      '4–8 cm/s: the target moves farther between two looks of the DM (about 0.25 s) than the fingers’ slack (about 1 cm).';
+    ui.cap.textContent = 'Lag: the distance from the grasp point to the target when the fingers close, the mean over ' +
+      'the seeds with a bar of one standard deviation to either side. Shaded, 4–8 cm/s: the target moves farther between ' +
+      'two looks of the DM (about 0.25 s) than the fingers’ slack (about 1 cm).';
+    // the lag at one speed as the paper gives it: mean ± standard deviation (cm)
+    var SD = D.speed.lag_sd_cm || null;
+    function lagText(k, i) {
+      var m = D.speed.lag_cm[k][i];
+      return m.toFixed(2) + (SD ? ' ± ' + SD[k][i].toFixed(2) : '');
+    }
     tableFrom(ui.table, ['Target speed (cm/s)', 'Captured, anticipating', 'Captured, not anticipating',
-      'Lag at closure, anticipating (cm)', 'Lag at closure, not anticipating (cm)'], V.map(function (v, i) {
+      'Lag at closure, anticipating (cm, mean ± SD)', 'Lag at closure, not anticipating (cm, mean ± SD)'], V.map(function (v, i) {
       return { cells: [String(v), D.speed.captured_pct.anticipating[i] + '%', D.speed.captured_pct.non_anticipating[i] + '%',
-        f1(D.speed.lag_cm.anticipating[i]), f1(D.speed.lag_cm.non_anticipating[i])] };
+        lagText('anticipating', i), lagText('non_anticipating', i)] };
     }));
     var grid = H('div', 'r-panels two', null, ui.body);
     var pa = H('div', 'r-panel', null, grid), pb = H('div', 'r-panel', null, grid);
@@ -538,7 +546,7 @@
     var sa = H('div', 'rp-svg', null, pa), sb = H('div', 'rp-svg', null, pb);
     var redraw = redrawer(card, function () {
       line(sa, 'captured_pct', [0, 100], [0, 50, 100], function (v) { return v + '%'; }, true);
-      line(sb, 'lag_cm', [0, 7], [0, 2, 4, 6], function (v) { return f1(v) + ' cm'; }, false);
+      line(sb, 'lag_cm', [0, 7], [0, 2, 4, 6], function (v, k, i) { return lagText(k, i) + ' cm'; }, false);
     });
     watch(card);
     redraw(false);
@@ -560,6 +568,14 @@
       SER.slice().reverse().forEach(function (s, ri) {    // anticipating drawn last: on top where the two coincide
         var si = SER.length - 1 - ri;
         var vals = D.speed[key][s[0]];
+        if (key === 'lag_cm' && SD) {             // one standard deviation to either side of each mean, under the line
+          var bars = S('g', { stroke: s[2], 'stroke-width': 1.4, 'stroke-linecap': 'round', opacity: 0.6 }, svg);
+          vals.forEach(function (v, i) {
+            var e = SD[s[0]][i], xi = x(V[i]).toFixed(1), y0 = y(v - e).toFixed(1), y1 = y(v + e).toFixed(1);
+            S('path', { d: 'M' + xi + ' ' + y0 + 'V' + y1 + 'M' + (xi - 4) + ' ' + y0 + 'h8M' + (xi - 4) + ' ' + y1 + 'h8' }, bars);
+          });
+          anim(bars, 'fade', 900 + si * 250);
+        }
         var d = vals.map(function (v, i) { return (i ? 'L' : 'M') + x(V[i]).toFixed(1) + ' ' + y(v).toFixed(1); }).join('');
         var p = S('path', { d: d, fill: 'none', stroke: s[2], 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
         var len = p.getTotalLength();
@@ -585,7 +601,7 @@
         cross.classList.add('on');
         dots.forEach(function (ds) { ds.forEach(function (c, k) { c.setAttribute('r', k === idx ? 5.5 : 4); }); });
         tp.show(evt, [{ head: true, t: V[idx] + ' cm/s' }].concat(SER.map(function (s) {
-          return { c: s[2], v: fmt(D.speed[key][s[0]][idx]), t: s[1] };
+          return { c: s[2], v: fmt(D.speed[key][s[0]][idx], s[0], idx), t: s[1] };
         })), dots[0][idx]);
       }
       function nearest(evt) {

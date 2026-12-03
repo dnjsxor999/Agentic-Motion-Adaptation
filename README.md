@@ -36,7 +36,7 @@ Sections, top to bottom:
    page, with the paper's tasks in a list beside it (TRACK TR1-TR4, PLAN PL1-PL5, FAST FA1-FA6, the paper's codes).
 8. **Results**: the problem, then three findings, each a one-line takeaway, its chart, then a short explanation: task
    success (Table I: all 150 episodes, or per task by group, warm or cold baselines), silent re-editing and the two
-   ablations (Table IV), and anticipation against target speed (Fig. 4). Charts grow in when scrolled into view, have
+   ablations (Table IV), and anticipation against target speed (the target-speed figure: capture, and the lag at closure as mean ± SD). Charts grow in when scrolled into view, have
    tooltips, and a table view.
 9. **Citation**: coming soon.
 
@@ -55,7 +55,7 @@ static/js/groups.js         the task-group cards' clips: play while in view, nam
 static/js/results.js        the Results charts (SVG, no library), drawn from static/data/results.json
 static/figure/method.svg    the figure (built by ADLIB-figures/src/site_figure.py) and its pictures (img/)
 static/data/edit_demo.json  the recorded reach for the Edit demo (built by tools/edit_demo_data.py)
-static/data/results.json    the numbers of Table I, Table IV and Fig. 4 (built by tools/results_data.py)
+static/data/results.json    the numbers of Table I, Table IV and the target-speed figure (built by tools/results_data.py)
 static/data/highlights.json the reel's chapters and cuts, in reel seconds (built by tools/make_highlights.py)
 static/data/sim_highlights.json  the sim reel's cuts: task, span, speed (built by tools/sim_highlights.py)
 static/data/group_clips.json  the cards' clips: which task is on screen when (built by tools/group_clips.py)

@@ -2,7 +2,8 @@
 
   tables/main.tex     Table I: successes out of ten per task and method, mean times, the improvement loops
   tables/routing.tex  Table IV: silent re-edits and rethinks per episode, and the two ablations
-  figures/speed.tex   Fig. 4: capture and lag at closure against target speed (read off the TikZ coordinates)
+  figures/tikz/speed.tex  the target-speed figure: capture (read off the TikZ coordinates) and the lag at closure
+                          (mean and standard deviation per speed, from its \spdbar lists)
 
     python3 tools/results_data.py /path/to/the/paper
 
@@ -105,8 +106,8 @@ assert abl['ADLIB']['All'] == overall['ADLIB']['rate']
 routing_out = {g[0]: {'reedits': reedits[i], 'rethinks': rethinks[i], 'handled_pct': int(handled[i])}
                for i, g in enumerate(GROUPS)}
 
-# ---- Fig. 4 ----
-speed = read('figures/speed.tex')
+# ---- the target-speed figure (its TikZ source; figures/speed.tex only includes the rendered PDF) ----
+speed = read('figures/tikz/speed.tex')
 scopes = re.findall(r'\\begin\{scope\}(.*?)\\end\{scope\}', speed, re.S)
 assert len(scopes) == 2
 
@@ -118,16 +119,26 @@ def series(scope, style):
 
 xs = float(re.search(r'\\v\*([\d.]+)', scopes[0]).group(1))           # cm/s -> TikZ x
 ys = [float(re.search(r'\\(?:p|l)\*([\d.]+)', s).group(1)) for s in scopes]   # value -> TikZ y, per panel
-fig4 = {'speed_cmps': [], 'captured_pct': {}, 'lag_cm': {}}
+
+
+def mean_sd(scope, style):
+    """The lag panel's points, (speed, mean, standard deviation): '\\foreach \\v/\\m/\\s in {0/0.57/0.16, ...} {\\spdbar{fo}...}'."""
+    m = re.search(r'\\foreach \\v/\\m/\\s in \{([^}]*)\}\s*\{\\spdbar\{' + style + r'\}', scope)
+    return [tuple(float(v) for v in t.split('/')) for t in m.group(1).replace(' ', '').split(',')]
+
+
+fig4 = {'speed_cmps': [], 'captured_pct': {}, 'lag_cm': {}, 'lag_sd_cm': {}}
 for key, style in (('anticipating', 'an'), ('non_anticipating', 'fo')):
-    cap, lag = series(scopes[0], style), series(scopes[1], style)
+    cap, lag = series(scopes[0], style), mean_sd(scopes[1], style)
     fig4['speed_cmps'] = [round(x / xs, 2) for x, _ in cap]
+    assert [v for v, _, _ in lag] == fig4['speed_cmps'], (lag, fig4['speed_cmps'])
     fig4['captured_pct'][key] = [round(y / ys[0]) for _, y in cap]
-    fig4['lag_cm'][key] = [round(y / ys[1], 1) for _, y in lag]
+    fig4['lag_cm'][key] = [m for _, m, _ in lag]
+    fig4['lag_sd_cm'][key] = [sd for _, _, sd in lag]
 fig4['seeds_per_point'] = 5
 
 data = {
-    'source': 'Table I (tables/main.tex), Table IV (tables/routing.tex), Fig. 4 (figures/speed.tex) of the paper',
+    'source': 'Table I (tables/main.tex), Table IV (tables/routing.tex) and the target-speed figure (figures/tikz/speed.tex) of the paper',
     'methods': METHODS, 'tasks': tasks, 'groups': groups, 'overall': overall, 'improvement_loop': loops,
     'routing': routing_out, 'ablation': abl, 'speed': fig4,
 }
