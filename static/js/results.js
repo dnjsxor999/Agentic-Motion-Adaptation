@@ -410,16 +410,16 @@
     var A = [['ADLIB', 'ADLIB', C.adlib], ['no_reedit', 'without silent re-editing', C.noReedit],
       ['no_rethink', 'without rethinking', C.noRethink]];
     ui.sub.textContent = 'Per episode, on the same ten seeds as above.';
-    ui.cap.textContent = 'Without silent re-editing: the DM still watches, but every change goes to the LLM. ' +
+    ui.cap.textContent = 'Without silent re-editing: the DM still watches, but every change goes to the LA. ' +
       'Without rethinking: the DM keeps editing, and a motion that no longer fits simply fails.';
     var rows = G.map(function (g) {
       var r = D.routing[g];
       return { cells: [g, String(r.reedits), String(r.rethinks), r.handled_pct + '%'] };
     });
     var t2 = H('div', null, null, ui.table);
-    tableFrom(t2, ['Group', 'Silent re-edits per episode', 'Rethinks per episode', 'Changes handled without the LLM'], rows);
+    tableFrom(t2, ['Group', 'Silent re-edits per episode', 'Rethinks per episode', 'Changes handled without the LA'], rows);
     var t3 = H('div', null, null, ui.table);
-    tableFrom(t3, ['', 'TRACK', 'PLAN', 'FAST', 'All', 'LLM decisions per episode'], A.map(function (a) {
+    tableFrom(t3, ['', 'TRACK', 'PLAN', 'FAST', 'All', 'LA decisions per episode'], A.map(function (a) {
       var v = D.ablation[a[0]];
       return { cells: [a[1], f1(v.TRACK) + '%', f1(v.PLAN) + '%', f1(v.FAST) + '%', f1(v.All) + '%', String(v.decisions)] };
     }));
@@ -428,10 +428,10 @@
     var pa = H('div', 'r-panel wide', null, grid), pb = H('div', 'r-panel', null, grid), pc = H('div', 'r-panel', null, grid);
     H('div', 'rp-t', '(a) Who handles a change while a motion runs', pa);
     H('div', 'rp-t', '(b) Success rate with one part switched off', pb);
-    H('div', 'rp-t', '(c) LLM decisions per episode', pc);
+    H('div', 'rp-t', '(c) LA decisions per episode', pc);
     var la = H('div', 'legend-row', null, pa), lb = H('div', 'legend-row', null, pb);
     H('div', 'legend-row spacer', ' ', pc);            // keeps (c) level with (b), whose legend sits above it
-    legendItems(la, [{ c: C.reedit, t: 're-edited by the DM, without the LLM' }, { c: C.rethink, t: 'halted: the LLM is asked to rethink' }]);
+    legendItems(la, [{ c: C.reedit, t: 're-edited by the DM, without the LA' }, { c: C.rethink, t: 'halted: the LA is asked to rethink' }]);
     legendItems(lb, A.map(function (a) { return { c: a[2], t: a[1] }; }));
     var sa = H('div', 'rp-svg', null, pa), sb = H('div', 'rp-svg', null, pb), sc = H('div', 'rp-svg', null, pc);
 
@@ -460,8 +460,8 @@
         else anim(T(svg, x1 + 16, y0 + 14.5, note, 'lb-sub'), 'fade', delay + 500);
         hover(hg, tp, function () {
           return [{ head: true, t: g + ', per episode' }, { c: C.reedit, v: String(r.reedits), t: 'silent re-edits by the DM' },
-            { c: C.rethink, v: String(r.rethinks), t: 'rethinks by the LLM' }, { t: p + '% of the changes handled without the LLM' }];
-        }, g + ': ' + p + ' percent of changes handled without the LLM');
+            { c: C.rethink, v: String(r.rethinks), t: 'rethinks by the LA' }, { t: p + '% of the changes handled without the LA' }];
+        }, g + ': ' + p + ' percent of changes handled without the LA');
       });
     }
     function drawB() {
@@ -496,7 +496,7 @@
       var W = Math.max(220, sc.clientWidth), labW = 8, valW = 34, x0 = labW, x1 = W - valW;
       var x = lin(0, 35, x0, x1), bh = 20, pitch = 46;
       var Hh = A.length * pitch + 22;
-      var svg = newSvg(sc, W, Hh, 'LLM decisions per episode for ADLIB and the two ablations');
+      var svg = newSvg(sc, W, Hh, 'LA decisions per episode for ADLIB and the two ablations');
       [0, 10, 20, 30].forEach(function (v) {      // no zero line: the bars' square bases make it, and it would cross the labels
         if (v) S('line', { x1: x(v), x2: x(v), y1: 0, y2: Hh - 22, 'class': 'grid' }, svg);
         T(svg, x(v), Hh - 6, String(v), 'ax', { 'text-anchor': 'middle' });
@@ -509,8 +509,8 @@
         anim(S('path', { d: rowPath(x0, x(v), y, bh), fill: a[2], 'class': 'bar' }, hg), 'gx', delay);
         var vl = T(svg, x(v) + 7, y + 15, '', 'vl' + (i ? '' : ' strong'));
         countUp(card, vl, v, function (z) { return String(Math.round(z)); }, delay);
-        hover(hg, tp, function () { return [{ c: a[2], v: String(v), t: 'LLM decisions per episode, ' + a[1] }]; },
-          a[1] + ': ' + v + ' LLM decisions per episode');
+        hover(hg, tp, function () { return [{ c: a[2], v: String(v), t: 'LA decisions per episode, ' + a[1] }]; },
+          a[1] + ': ' + v + ' LA decisions per episode');
       });
     }
   }

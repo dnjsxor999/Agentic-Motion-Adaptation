@@ -14,7 +14,7 @@ Sections, top to bottom:
    takes for the banana and the ball maze, each starting where the run does), with a playback-speed switch (the three
    loco-manipulation clips start at 4×, the others at 1×) and the speed in large type in the video's corner. The clips
    are muted, so they start on their own when in view.
-4. **Overview**: three sentences, then the figure's three blocks in a line each, in their colours (LLM: decides what;
+4. **Overview**: three sentences, then the figure's three blocks in a line each, in their colours (LA: decides what;
    DM: decides how, Edit and Watch; Execute: the robot's controllers), each with a short key to the figure's own terms
    and marks for that block (a_k = (m, b, h), I_t and G_t, Ground and confidence, as stored / edited, carry on /
    re-edit / rethink, x_t, kept on success), taken from the paper's caption of the figure.

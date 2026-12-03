@@ -399,7 +399,7 @@
     // the corner readouts
     var nre = D.reedits.filter(function (r) { return r.t <= tc; }).length;
     clockEl.textContent = 't = ' + tc.toFixed(1) + ' s';
-    countEl.innerHTML = 're-edits <b>' + nre + '</b> / ' + D.reedits.length + '<br>LLM calls <span class="zero">0</span>';
+    countEl.innerHTML = 're-edits <b>' + nre + '</b> / ' + D.reedits.length + '<br>LA calls <span class="zero">0</span>';
     progEl.style.width = (100 * (t - T0) / (T1 - T0)).toFixed(1) + '%';
   }
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ADLIB: Agentic Motion Adaptation on Demand for Humanoid Loco-Manipulation with Improvised Behaviors</title>
-  <meta name="description" content="ADLIB: a language model decides what a humanoid does, and a fast decision model decides how. It edits each whole-body motion to the scene and re-edits it in flight. The language model is called only when a motion no longer fits.">
+  <meta name="description" content="ADLIB: a language agent decides what a humanoid does, and a fast decision model decides how and when. It edits each whole-body motion to the scene and re-edits it in flight. The language agent is called only when a motion no longer fits.">
   <meta name="keywords" content="humanoid, loco-manipulation, agentic control, LLM agent, motion editing, on-demand reasoning, robot learning">
   <meta name="theme-color" content="#ffffff">
 
@@ -14,13 +14,13 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dnjsxor999.github.io/Agentic-Motion-Adaptation/">
   <meta property="og:title" content="ADLIB: Agentic Motion Adaptation on Demand for Humanoid Loco-Manipulation with Improvised Behaviors">
-  <meta property="og:description" content="The LLM decides what. A fast decision model decides how, and re-edits the motion in flight.">
+  <meta property="og:description" content="A language agent decides what. A fast decision model decides how and when, and re-edits the motion in flight.">
   <meta property="og:image" content="https://dnjsxor999.github.io/Agentic-Motion-Adaptation/static/images/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ADLIB: Agentic Motion Adaptation on Demand for Humanoid Loco-Manipulation with Improvised Behaviors">
-  <meta name="twitter:description" content="The LLM decides what. A fast decision model decides how, and re-edits the motion in flight.">
+  <meta name="twitter:description" content="A language agent decides what. A fast decision model decides how and when, and re-edits the motion in flight.">
   <meta name="twitter:image" content="https://dnjsxor999.github.io/Agentic-Motion-Adaptation/static/images/og.png">
   <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
 
@@ -152,19 +152,19 @@
   <div class="wrap">
     <h2 class="h-center">Overview</h2>
     <p class="lede">
-      ADLIB splits the control of a humanoid between two models. A language agent (LLM) decides <em>what</em> to do: it picks a whole-body motion from a library and binds it to what the robot sees. A fast decision model (DM), a compact vision-language model, decides <em>how</em>: it edits the motion to fit the scene and silently re-edits it as the scene changes. It thereby also decides <em>when</em> the agent is needed: only when the motion no longer fits.
+      ADLIB splits the control of a humanoid between two models. A language agent (LA) decides <em>what</em> to do: it picks a whole-body motion from a library and binds it to what the robot sees. A fast decision model (DM), a compact vision-language model, decides <em>how</em>: it edits the motion to fit the scene and silently re-edits it as the scene changes. It thereby also decides <em>when</em> the LA is needed: only when the motion no longer fits.
     </p>
 
     <!-- the three blocks of the figure below, in its colours: what each does in one line, then the figure's own terms and
          marks for that block, so that the figure reads from here -->
     <ul class="roles" aria-label="The three parts of ADLIB">
       <li class="role role-llm">
-        <span class="role-tag">Language Agent</span>
+        <span class="role-tag">LA</span>
         <div class="role-body">
           <p class="role-lead"><b class="role-what">decides what.</b><span>Picks the next <mark>motion</mark> from the library (reach, carry, crawl, &hellip;) and <mark>binds it</mark> to something the camera sees.</span></p>
           <ul class="role-terms">
             <li><span class="rt-k"><i>a</i><sub>k</sub> = (<i>m</i>, <i>b</i>, <i>h</i>)</span><span>its action: a motion <i>m</i> from the library <i>&#8499;</i>, bound (<i>b</i>) to an object or region it sees, with an optional one-sentence hint <i>h</i>.</span></li>
-            <li><span class="rt-k"><i>I</i><sub>t</sub>, <i>G</i><sub>t</sub></span><span>what the head camera sees: the image, and the scene geometry, a 3-D box for each object it detects. The agent reads them with the instruction, and the DM sees the same.</span></li>
+            <li><span class="rt-k"><i>I</i><sub>t</sub>, <i>G</i><sub>t</sub></span><span>what the head camera sees: the image, and the scene geometry, a 3-D box for each object it detects. The LA reads them with the instruction, and the DM sees the same.</span></li>
             <li><span class="rt-k"><svg class="rt-arrow" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5h18" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 2.4"/><path d="M18.5 1.6 24.5 5l-6 3.4z" fill="#dc2626"/></svg>on demand</span><span>the DM calls it back only to rethink, or to ask for a hint.</span></li>
           </ul>
         </div>
@@ -172,10 +172,10 @@
       <li class="role role-dm">
         <span class="role-tag">DM</span>
         <div class="role-body">
-          <p class="role-lead"><b class="role-what">decides how<br>and when.</b><span><mark>Edit</mark> fits the motion to the scene, and <mark>Watch</mark> spots when the agent is needed.</span></p>
+          <p class="role-lead"><b class="role-what">decides how<br>and when.</b><span><mark>Edit</mark> fits the motion to the scene, and <mark>Watch</mark> spots when the LA is needed.</span></p>
           <ul class="role-terms">
             <li><span class="rt-k">Edit</span><span><b>Ground</b> lists the feasible options for the motion here (<i>F</i><sub>t</sub> &sube; <i>D</i><sub>m</sub>, three shown): which face to grasp, how deep, at what angle. The DM gives each a <b>confidence</b>, takes the best (<i>d</i>* = arg max <i>p</i>), and moves the curve&rsquo;s control points: <span class="nw"><i class="lg lg-stored" aria-hidden="true"></i> as stored</span>, <span class="nw"><i class="lg lg-edited" aria-hidden="true"></i> edited</span>.</span></li>
-            <li><span class="rt-k">Watch</span><span>every ~250&nbsp;ms, one of three: <span class="nw"><i class="mk mk-carry" aria-hidden="true"></i>carry on</span>, <span class="nw"><i class="mk mk-reedit" aria-hidden="true"></i>re-edit</span> the running motion silently, or <span class="nw"><svg class="mk mk-rethink" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.7" fill="#fff" stroke="#dc2626" stroke-width="1.5"/><path d="M6 3.3v3.3" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/><circle cx="6" cy="8.7" r=".85" fill="#dc2626"/></svg>rethink</span>: halt and call the agent. Its picture shows, faded, where the object was and the curves before.</span></li>
+            <li><span class="rt-k">Watch</span><span>every ~250&nbsp;ms, one of three: <span class="nw"><i class="mk mk-carry" aria-hidden="true"></i>carry on</span>, <span class="nw"><i class="mk mk-reedit" aria-hidden="true"></i>re-edit</span> the running motion silently, or <span class="nw"><svg class="mk mk-rethink" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.7" fill="#fff" stroke="#dc2626" stroke-width="1.5"/><path d="M6 3.3v3.3" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/><circle cx="6" cy="8.7" r=".85" fill="#dc2626"/></svg>rethink</span>: halt and call the LA. Its picture shows, faded, where the object was and the curves before.</span></li>
           </ul>
         </div>
       </li>
@@ -221,7 +221,7 @@
         <p class="mc-text" id="mc-text"></p>
       </div>
       <figcaption class="fig-note">
-        The task, language agent and Execute blocks show the window-and-crawl task (PL1). The decision model's panels and the timeline below them follow one recorded episode of the wandering-target task (TR3), replayed on the figure in sync.
+        The task, LA and Execute blocks show the window-and-crawl task (PL1). The decision model's panels and the timeline below them follow one recorded episode of the wandering-target task (TR3), replayed on the figure in sync.
       </figcaption>
     </figure>
   </div>
@@ -262,12 +262,12 @@
         <div class="eyebrow eyebrow-left">The core of ADLIB</div>
         <h2>Edit: the motion bends to the scene</h2>
         <p class="prose">
-          A motion is a curve through a few control points. The DM places them in the scene: which side to come in from, where to grip. When the target drifts mid-reach, the DM re-edits the rest of the curve without pausing the reach or calling the LLM.
+          A motion is a curve through a few control points. The DM places them in the scene: which side to come in from, where to grip. When the target drifts mid-reach, the DM re-edits the rest of the curve without pausing the reach or calling the LA.
         </p>
         <div class="facts">
           <div class="fact"><b>5</b><span>re-edits in one 11 s reach</span></div>
           <div class="fact"><b>~250&nbsp;ms</b><span>per look of the DM</span></div>
-          <div class="fact"><b>0</b><span>calls to the LLM meanwhile</span></div>
+          <div class="fact"><b>0</b><span>calls to the LA meanwhile</span></div>
         </div>
         <p class="small-note">A recorded reach from the wandering-target task (TR3), replayed at real speed.</p>
       </div>
@@ -335,7 +335,7 @@
         </div>
         <div class="gc-body">
           <p class="gc-tag">Work out what has to happen first.</p>
-          <p class="gc-text">Adjusting one motion cannot finish the task, and the instruction does not give the steps. The agent must work out which steps are needed and in what order, while the robot walks, kneels, and crawls.</p>
+          <p class="gc-text">Adjusting one motion cannot finish the task, and the instruction does not give the steps. The LA must work out which steps are needed and in what order, while the robot walks, kneels, and crawls.</p>
           <p class="gc-change"><b>What has to be found out</b>the steps, and their order</p>
           <div class="gc-tasks">
             <button type="button" class="gc-task" data-hud-task="PL1"><span class="code">PL1</span>Window and crawl</button>
@@ -373,11 +373,11 @@
 
     <p class="no-priv">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10S4.6 4.5 10 4.5 18.5 10 18.5 10 15.4 15.5 10 15.5 1.5 10 1.5 10z"/><circle cx="10" cy="10" r="2.6"/></svg>
-      <span><b>No privileged information.</b> In every replay, the LLM and the DM see the scene only through the robot&rsquo;s head camera: the RGB-D image and the 3-D boxes detected in it, plus the robot&rsquo;s own state. Neither reads the simulator&rsquo;s true object poses, and the instruction never lists the steps. What the camera does not see is not perceived.</span>
+      <span><b>No privileged information.</b> In every replay, the LA and the DM see the scene only through the robot&rsquo;s head camera: the RGB-D image and the 3-D boxes detected in it, plus the robot&rsquo;s own state. Neither reads the simulator&rsquo;s true object poses, and the instruction never lists the steps. What the camera does not see is not perceived.</span>
     </p>
 
     <p class="sub-center hud-intro">
-      Pick a task and watch a recorded episode in our pipeline HUD: the simulated world in 3-D, the LLM, the DM and the controllers at work, the motion library, and the timeline. Drag to orbit, scroll to zoom, scrub the time bar.
+      Pick a task and watch a recorded episode in our pipeline HUD: the simulated world in 3-D, the LA, the DM and the controllers at work, the motion library, and the timeline. Drag to orbit, scroll to zoom, scrub the time bar.
       <a class="inline-link" id="hud-home" href="https://dnjsxor999.github.io/sprout-sim-hud/" target="_blank" rel="noopener">Open the HUD on its own&nbsp;↗</a>
     </p>
 
@@ -441,9 +441,9 @@
 
     <div class="r-block">
       <div class="r-kicker">Result 2 &middot; Silent re-editing</div>
-      <h3 class="r-h">The DM handles most changes itself, without calling the LLM</h3>
+      <h3 class="r-h">The DM handles most changes itself, without calling the LA</h3>
       <figure class="r-card" id="r-routing"></figure>
-      <p class="r-p"><b>The DM re-edits the running motion itself for 79% of the changes in TRACK, 66% in PLAN and 98% in FAST.</b> Otherwise, each of these would be a call to the LLM. An LLM answer takes a median 6.5&nbsp;s. A FAST episode has 36 re-edits. Asking the LLM each time would add about four minutes of waiting. The whole episode takes under three. <b>Without silent re-editing, success falls from 80.7% to 39.3%, the level of the baselines.</b> The LLM is also called 2.6 times as often. TRACK drops to 32.5% and FAST to 8.3%, because the target moves again before the LLM answers. <b>Rethinking is still needed where no edit can help.</b> Without it, PLAN success halves, from 88% to 44%.</p>
+      <p class="r-p"><b>The DM re-edits the running motion itself for 79% of the changes in TRACK, 66% in PLAN and 98% in FAST.</b> Otherwise, each of these would be a call to the LA. An answer from the LA takes a median 6.5&nbsp;s. A FAST episode has 36 re-edits. Asking the LA each time would add about four minutes of waiting. The whole episode takes under three. <b>Without silent re-editing, success falls from 80.7% to 39.3%, the level of the baselines.</b> The LA is also called 2.6 times as often. TRACK drops to 32.5% and FAST to 8.3%, because the target moves again before the LA answers. <b>Rethinking is still needed where no edit can help.</b> Without it, PLAN success halves, from 88% to 44%.</p>
     </div>
 
     <div class="r-block">

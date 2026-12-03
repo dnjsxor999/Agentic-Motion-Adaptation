@@ -1,6 +1,6 @@
 /* The simulated tasks, each replayed in the pipeline HUD (https://dnjsxor999.github.io/sprout-sim-hud) inside the
    page: the HUD runs in an iframe at its own desktop size (1440 x 1080 CSS px, where all of it shows: the world, the
-   LLM, the DM, Execute, the motion memory and the time bar) and is scaled to the width of the page. ?embed=1 hides its
+   LA, the DM, Execute, the motion memory and the time bar) and is scaled to the width of the page. ?embed=1 hides its
    episode picker, Record and Connect; the task list here picks the episode instead. Full screen shows it at its own
    size. A cover keeps the page scrolling until the visitor clicks into the replay.
    Local testing: ?hud=http://127.0.0.1:8792/ points the page at a local copy of the HUD. */
