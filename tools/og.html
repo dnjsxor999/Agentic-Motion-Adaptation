@@ -7,17 +7,18 @@
   .row { display: flex; align-items: center; gap: 12px; }
   .mark { display: inline-grid; grid-template-columns: repeat(3, 12px); gap: 5px; }
   .mark i { width: 12px; height: 12px; border-radius: 50%; }
-  h1 { margin: 18px 0 6px; font-size: 52px; line-height: 1.05; letter-spacing: -.03em; font-weight: 800; }
+  h1 { margin: 14px 0 8px; font-size: 40px; line-height: 1.08; letter-spacing: -.03em; font-weight: 500; }
+  h1 span, h1 b { font-weight: 800; }           /* the name and the letters it is made of */
   h1 span { background: linear-gradient(transparent 64%, #fbf0b4 64%, #fbf0b4 92%, transparent 92%); }
   p { margin: 0; font-size: 25px; color: #3a3f46; font-weight: 500; letter-spacing: -.01em; }
-  .fig { position: absolute; left: 52px; right: 52px; bottom: -6px; height: 372px; overflow: hidden;
+  .fig { position: absolute; left: 52px; right: 52px; bottom: -6px; height: 338px; overflow: hidden;
          border: 1px solid #e8e8e2; border-bottom: 0; border-radius: 18px 18px 0 0; padding: 16px 16px 0; background: #fff;
          box-shadow: 0 24px 60px -28px rgba(21,23,26,.28); }
   .fig img { width: 100%; display: block; }
 </style></head>
 <body><div class="card">
   <div class="row"><span class="mark"><i style="background:#a78bfa"></i><i style="background:#2dd4bf"></i><i style="background:#f59e0b"></i></span></div>
-  <h1><span>ADLIB</span>: Agentic Motion Adaptation<br>with On-Demand Reasoning</h1>
+  <h1><span>ADLIB</span><b>:</b> <b>A</b>gentic Motion Adaptation on <b>D</b>emand<br>for Humanoid <b>L</b>oco-Manipulation<br>with <b>I</b>mprovised <b>B</b>ehaviors</h1>
   <p>The LLM decides what. A fast decision model decides how, and re-edits the motion in flight.</p>
   <div class="fig"><img src="og_figure.png"></div>
 </div></body></html>

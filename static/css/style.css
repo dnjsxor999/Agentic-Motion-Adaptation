@@ -95,21 +95,27 @@ button { font: inherit; color: inherit; }
 /* ════════ hero ════════ */
 .hero { padding: 52px 0 26px; text-align: center; }
 .title {
-  margin: 0 auto 22px; max-width: 900px;
-  font-weight: 750; font-size: clamp(28px, 4.1vw, 46px); line-height: 1.12; letter-spacing: -.025em;
+  margin: 0 auto 22px; max-width: 980px;
+  font-weight: 500; font-size: clamp(28px, 4vw, 44px); line-height: 1.12; letter-spacing: -.025em;
 }
+/* the name and the letters it is made of (A, D, L, I, B) are bold, the rest of the title lighter */
+.title-name, .title-colon, .title b { font-weight: 800; }
 .title-name {
   position: relative; display: inline-block;
   background: linear-gradient(transparent 64%, var(--sprout-soft) 64%, var(--sprout-soft) 92%, transparent 92%);
   padding: 0 .02em 0 .06em;
 }
 .title-colon { margin-right: 0; }
-.title-line { display: block; text-wrap: balance; }   /* three lines: the name, "with ...", "for ..." */
+.title-line { display: block; text-wrap: balance; }   /* three lines: the name, "for ...", "with ..." */
 .authors {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px;
   font-size: 17.5px; font-weight: 500; color: var(--ink);
 }
-.affiliation { margin-top: 6px; font-size: 15px; color: var(--muted); }
+.author sup { margin-left: 1px; font-size: .62em; font-weight: 500; line-height: 0; color: var(--muted); }
+.affiliation, .author-notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 20px; }
+.affiliation { margin-top: 8px; font-size: 15px; color: var(--muted); }
+.author-notes { margin-top: 3px; font-size: 13px; color: var(--faint); }
+.affiliation sup, .author-notes sup { margin-right: 2px; font-size: .72em; line-height: 0; }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
 .pill {
   display: inline-flex; align-items: center; gap: 8px;
@@ -226,7 +232,10 @@ button { font: inherit; color: inherit; }
   font: 700 13px/1.6 var(--sans); letter-spacing: .02em; white-space: nowrap;
 }
 .role p { margin: 0; font: 400 16.5px/1.55 var(--sans); color: var(--ink-2); }
-.role-what { margin-right: 3px; font-weight: 750; color: var(--c-ink); }
+/* two columns in every card: the lead ("decides what.") and the terms' keys on the left, the sentences on the right */
+.role-body { --key: 140px; }
+.role-lead { display: grid; grid-template-columns: var(--key) minmax(0, 1fr); gap: 4px 14px; align-items: baseline; }
+.role-what { font-weight: 750; color: var(--c-ink); }
 .role mark {
   padding: 0 .12em; color: var(--ink); font-weight: 600; white-space: nowrap;
   background: linear-gradient(transparent 56%, color-mix(in srgb, var(--c) 40%, transparent) 56%,
@@ -238,7 +247,7 @@ button { font: inherit; color: inherit; }
   list-style: none; margin: 10px 0 0; padding: 10px 0 0; display: grid; gap: 7px;
   border-top: 1px dashed color-mix(in srgb, var(--c) 45%, transparent);
 }
-.role-terms li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: baseline; font: 400 14.5px/1.5 var(--sans); color: var(--ink-2); }
+.role-terms li { display: grid; grid-template-columns: var(--key) minmax(0, 1fr); gap: 14px; align-items: baseline; font: 400 14.5px/1.5 var(--sans); color: var(--ink-2); }
 .role-terms b { font-weight: 650; color: var(--ink); }
 .role-terms i { font-family: var(--serif); font-size: 1.06em; }
 .role-terms sub { font-size: .7em; line-height: 0; }
@@ -779,6 +788,8 @@ svg.mk-rethink { width: 12px; height: 12px; vertical-align: -2px; }
   .role { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; }
   .role p { font-size: 15.5px; }
   .role-terms li { grid-template-columns: minmax(0, 1fr); gap: 1px; }
+  .role-lead { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .role-what br { display: none; }
   .ed-where { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 30px; }
   .ed-where-fig { width: 78%; }
   .ed-where-note { order: -1; }   /* above the small figure, so that the zoom does not cross it */

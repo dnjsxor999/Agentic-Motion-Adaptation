@@ -1,11 +1,12 @@
 # ADLIB project page
 
-The project page of *ADLIB: Agentic Motion Adaptation with On-Demand Reasoning for Humanoid Loco-Manipulation*
-(Georgia Institute of Technology). A static site: no build step, any static host serves it as it is.
+The project page of *ADLIB: Agentic Motion Adaptation on Demand for Humanoid Loco-Manipulation with Improvised Behaviors*
+(Georgia Institute of Technology and Neuromeka). A static site: no build step, any static host serves it as it is.
 
 Sections, top to bottom:
 
-1. **Title, authors, links** (Paper and GitHub marked *coming soon*).
+1. **Title, authors, links**: the title with the letters of ADLIB in bold, the paper's author list and affiliations
+   (Paper and GitHub marked *coming soon*).
 2. **Highlights**: a one-minute reel cut from the real-robot clips (the ball maze, its third take shown whole; the
    banana snatch; the crawl; the handheld plate), muted and playing while in view, with a speed badge burned in (×2 on
    yellow where sped up, ×1 where real time) and a chapter bar below it (one tab per task: a click jumps there).
