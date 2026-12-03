@@ -5,8 +5,9 @@ The project page of *ADLIB: Agentic Motion Adaptation on Demand for Humanoid Loc
 
 Sections, top to bottom:
 
-1. **Title, authors, links**: the title with the letters of ADLIB in bold, the paper's author list and affiliations
-   (Paper and GitHub marked *coming soon*).
+1. **Title, authors, links**: the title with the letters of ADLIB in bold, the paper's author list and affiliations,
+   and the links: **Paper (PDF)** (`static/pdfs/adlib-arxiv.pdf`), **arXiv** (the same PDF until the arXiv page is
+   up) and GitHub (*coming soon*).
 2. **Highlights**: a one-minute reel cut from the real-robot clips (the ball maze, its third take shown whole; the
    banana snatch; the crawl; the handheld plate), muted and playing while in view, with a speed badge burned in (×2 on
    yellow where sped up, ×1 where real time) and a chapter bar below it (one tab per task: a click jumps there).
@@ -109,9 +110,10 @@ have it for the embedded replays to hide the picker, Record and Connect.
   and the per-group notes in `GROUP_NOTE` at the top of `static/js/results.js`.
 * **The figure**: rebuild it in ADLIB-figures (`.venv/bin/python src/site_figure.py /path/to/ADLIB-website`); its ids
   stay the same, so the animation keeps working.
-* **Paper and code links**: in `index.html`, replace a `pill pill-soon` span by a link, e.g.
-  `<a class="pill" href="https://arxiv.org/abs/..."> ... Paper</a>`; the template's PDF viewer is kept
-  (`openPDF('static/pdfs/paper.pdf', 'ADLIB')`).
+* **Paper and code links**: in `index.html`, the hero's `links`. The arXiv button points at the PDF for now: set its
+  `href` to `https://arxiv.org/abs/...` when the page is up. For the code, replace the GitHub `pill pill-soon` span by a
+  link (`<a class="pill pill-dark" href="..."> ... GitHub</a>`). A newer PDF replaces `static/pdfs/adlib-arxiv.pdf`. The
+  template's PDF viewer is kept (`openPDF('static/pdfs/adlib-arxiv.pdf', 'ADLIB')`) but not used.
 
 ## Credits
 
