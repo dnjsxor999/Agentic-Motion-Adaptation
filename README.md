@@ -6,8 +6,8 @@ The project page of *ADLIB: Agentic Motion Adaptation on Demand for Humanoid Loc
 Sections, top to bottom:
 
 1. **Title, authors, links**: the title with the letters of ADLIB in bold, the paper's author list and affiliations,
-   and the links: **Paper (PDF)** (`static/pdfs/adlib-arxiv.pdf`), **arXiv** (the same PDF until the arXiv page is
-   up) and GitHub (*coming soon*).
+   and the links: **Paper (PDF)** (`static/pdfs/adlib-arxiv.pdf`), **arXiv** (arXiv:2612.05833) and GitHub
+   (*coming soon*).
 2. **Highlights**: a one-minute reel cut from the real-robot clips (the ball maze, its third take shown whole; the
    banana snatch; the crawl; the handheld plate), muted and playing while in view, with a speed badge burned in (×2 on
    yellow where sped up, ×1 where real time) and a chapter bar below it (one tab per task: a click jumps there).
@@ -39,7 +39,7 @@ Sections, top to bottom:
    success (Table I: all 150 episodes, or per task by group, warm or cold baselines), silent re-editing and the two
    ablations (Table IV), and anticipation against target speed (the target-speed figure: capture, and the lag at closure as mean ± SD). Charts grow in when scrolled into view, have
    tooltips, and a table view.
-9. **Citation**: coming soon.
+9. **Citation**: the BibTeX entry of the arXiv version, with a Copy button.
 
 ## Files
 
@@ -110,8 +110,8 @@ have it for the embedded replays to hide the picker, Record and Connect.
   and the per-group notes in `GROUP_NOTE` at the top of `static/js/results.js`.
 * **The figure**: rebuild it in ADLIB-figures (`.venv/bin/python src/site_figure.py /path/to/ADLIB-website`); its ids
   stay the same, so the animation keeps working.
-* **Paper and code links**: in `index.html`, the hero's `links`. The arXiv button points at the PDF for now: set its
-  `href` to `https://arxiv.org/abs/...` when the page is up. For the code, replace the GitHub `pill pill-soon` span by a
+* **Paper and code links**: in `index.html`, the hero's `links`. The BibTeX entry is in the Citation section, one
+  `<span class="bl">` per line. For the code, replace the GitHub `pill pill-soon` span by a
   link (`<a class="pill pill-dark" href="..."> ... GitHub</a>`). A newer PDF replaces `static/pdfs/adlib-arxiv.pdf`. The
   template's PDF viewer is kept (`openPDF('static/pdfs/adlib-arxiv.pdf', 'ADLIB')`) but not used.
 

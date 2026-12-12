@@ -82,9 +82,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
         <span>Paper (PDF)</span>
       </a>
-      <!-- arXiv: for now this opens the same PDF. Once the arXiv page is up, set href="https://arxiv.org/abs/..." and
-           drop the title. -->
-      <a class="pill" href="static/pdfs/adlib-arxiv.pdf" target="_blank" rel="noopener" title="The arXiv page is on its way: this opens the paper's PDF for now">
+      <a class="pill" href="https://arxiv.org/abs/2612.05833" target="_blank" rel="noopener" title="The paper on arXiv">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5 18.5 20.5M18.5 3.5l-5 6.5M10.5 14l-5 6.5"/></svg>
         <span>arXiv</span>
       </a>
@@ -466,9 +464,19 @@
 <section class="section section-soft" id="citation">
   <div class="wrap">
     <h2 class="h-center">Citation</h2>
-    <div class="cite-card">
-      <span class="cite-soon">Coming soon!</span>
-      <p>The BibTeX entry will be here once the paper is out.</p>
+    <div class="bibtex-block">
+      <button class="copy-btn" type="button" id="bibtexCopy" aria-label="Copy the BibTeX entry">Copy</button>
+      <div class="bibtex" id="bibtex" role="group" aria-label="BibTeX entry">
+        <span class="bl">@misc{kim2026adlibagenticmotionadaptation,</span>
+        <span class="bl">  title={ADLIB: Agentic Motion Adaptation on Demand for Humanoid Loco-Manipulation with Improvised Behaviors},</span>
+        <span class="bl">  author={Wontaek Kim and Daesol Cho and Jeongeun Park and Minjung Kim and Chan Lee and Jennifer G. Kim and Sehoon Ha},</span>
+        <span class="bl">  year={2026},</span>
+        <span class="bl">  eprint={2612.05833},</span>
+        <span class="bl">  archivePrefix={arXiv},</span>
+        <span class="bl">  primaryClass={cs.RO},</span>
+        <span class="bl">  url={https://arxiv.org/abs/2612.05833},</span>
+        <span class="bl">}</span>
+      </div>
     </div>
   </div>
 </section>

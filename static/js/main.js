@@ -28,17 +28,28 @@ document.getElementById('pdfOverlay').addEventListener('click', function (e) {
   if (e.target === e.currentTarget) closePDF();
 });
 
-// ── BibTeX copy (template) ── for a block <div class="bibtex-block" id="bibtex"> once the paper is out
-function copyBibtex() {
-  var el = document.getElementById('bibtex');
-  if (!el) return;
-  var bib = el.innerText.replace('Copy', '').trim();
-  navigator.clipboard.writeText(bib).then(function () {
-    var btn = document.querySelector('.copy-btn');
-    btn.textContent = 'Copied!';
-    setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+// ── BibTeX copy ── the entry is one <span class="bl"> per line inside #bibtex
+(function () {
+  var el = document.getElementById('bibtex'), btn = document.getElementById('bibtexCopy');
+  if (!el || !btn) return;
+  function entry() {
+    return Array.prototype.map.call(el.querySelectorAll('.bl'), function (l) { return l.textContent; }).join('\n') + '\n';
+  }
+  function done(ok) {
+    btn.textContent = ok ? 'Copied' : 'Select and copy';
+    btn.classList.toggle('is-done', ok);
+    setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('is-done'); }, 2000);
+  }
+  function selectAll() {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(entry()).then(function () { done(true); }, function () { selectAll(); done(false); });
+    } else { selectAll(); done(false); }
   });
-}
+})();
 
 // ── scroll fade-in (template) ──
 (function () {

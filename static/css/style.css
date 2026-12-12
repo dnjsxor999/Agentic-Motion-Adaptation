@@ -754,12 +754,27 @@ svg.mk-rethink { width: 12px; height: 12px; vertical-align: -2px; }
 @keyframes r-draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
 
 /* citation */
-.cite-card {
-  max-width: 760px; margin: 22px auto 0; padding: 26px 24px; text-align: center;
-  border: 1px dashed var(--hair-2); border-radius: var(--radius); background: var(--surface);
+.bibtex-block {
+  position: relative; max-width: 860px; margin: 22px auto 0; padding: 20px 22px;
+  border: 1px solid var(--hair-2); border-radius: var(--radius); background: var(--surface);
 }
-.cite-soon { display: inline-block; padding: 6px 15px; border-radius: 999px; background: var(--sprout-soft); color: var(--ink); font: 700 15px/1.3 var(--sans); }
-.cite-card p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.bibtex { font: 400 13px/1.7 var(--mono); color: var(--ink); text-align: left; }
+/* one block per line of the entry: a long line wraps under its own value, not back to the margin */
+.bibtex .bl { display: block; white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 4ch; text-indent: -4ch; }
+.bibtex .bl:first-child { padding-right: 76px; }
+.copy-btn {
+  position: absolute; top: 12px; right: 12px; padding: 5px 13px; border: 1px solid var(--hair-2); border-radius: 999px;
+  background: var(--bg-soft); color: var(--ink-2); font: 600 12.5px/1.4 var(--sans); cursor: pointer;
+  transition: border-color .15s ease, color .15s ease;
+}
+.copy-btn:hover { border-color: var(--ink-2); color: var(--ink); }
+.copy-btn.is-done { border-color: var(--ok); color: var(--ok-ink); }
+/* phones: the button gets its own row, and the type shrinks so the key and the URL each stay on one line */
+@media (max-width: 560px) {
+  .bibtex-block { padding: 50px 16px 18px; }
+  .bibtex { font-size: 11px; }
+  .bibtex .bl:first-child { padding-right: 0; }
+}
 
 
 /* ════════ narrow screens ════════ */
